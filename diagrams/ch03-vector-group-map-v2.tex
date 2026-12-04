@@ -1,0 +1,201 @@
+% 新版：三框 + 关系/工具层 + 族间圆图（不全展开 v2）
+% 不覆盖旧图；用 xelatex 编译。
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[fontset=windows]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{tikzpicture}[
+  hub/.style={draw=blue!55!black, fill=blue!10, rounded corners=2pt, align=center, font=\small, inner sep=3pt, minimum height=9mm, text width=3.5cm, thick},
+  hubB/.style={hub, fill=gray!8, draw=gray!55},
+  subhub/.style={hub, fill=blue!4, draw=blue!35},
+  ch/.style={draw=gray!55, fill=white, rounded corners=1pt, align=center, font=\tiny, inner sep=1pt, text width=3.0cm},
+  chB/.style={ch, fill=gray!5},
+  tr/.style={draw=gray!60, thin},
+  def/.style={-{Stealth[length=1.6mm]}, draw=blue!65, thick},
+  defboth/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, draw=blue!65, thick},
+  inf/.style={-{Stealth[length=1.6mm]}, draw=red!65, thick, dashed},
+  ring/.style={draw=gray!60, thin},
+  glab/.style={font=\tiny, fill=white, inner sep=1pt, align=center, text width=3.0cm},
+]
+\node[font=\large\bfseries, anchor=west] at (-1.5,2.2) {A. 三个概念族与刻画（55 条局部线）};
+\draw[draw=blue!25, fill=blue!2, dashed, rounded corners=5pt] (0.2,1.2) rectangle (9.6,-6.9);
+\draw[draw=blue!25, fill=blue!2, dashed, rounded corners=5pt] (11.4,1.2) rectangle (22.6,-11.2);
+\draw[draw=blue!25, fill=blue!2, dashed, rounded corners=5pt] (24.4,1.2) rectangle (35.6,-11.2);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (0.5,1.1) {相关};
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (11.7,1.1) {极大无关};
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (24.7,1.1) {无关};
+\node[hub] (H4) at (4.9,0) {线性相关};
+\node[hub] (H8) at (16.9,0) {极大无关组};
+\node[hub] (H5) at (29.9,0) {线性无关};
+\node[subhub] (H6) at (29.9,-8.3) {表出唯一};
+\node[ch] (CH4_1) at (2.60,-2.30) {存在非平凡关系};
+\node[ch] (CH4_2) at (7.20,-2.30) {某向量可由其余表出};
+\node[ch] (CH4_3) at (2.60,-3.75) {不是无关};
+\node[ch] (CH4_4) at (7.20,-3.75) {$|\Phi|>\rank$};
+\node[ch] (CH4_5) at (2.60,-5.20) {含零向量};
+\node[ch] (CH4_6) at (7.20,-5.20) {延伸组相关};
+\draw[tr] (H4.south) -- (4.90,-5.65);
+\draw[tr] (4.90,-2.30) -- (CH4_1.east);
+\draw[tr] (4.90,-2.30) -- (CH4_2.west);
+\draw[tr] (4.90,-3.75) -- (CH4_3.east);
+\draw[tr] (4.90,-3.75) -- (CH4_4.west);
+\draw[tr] (4.90,-5.20) -- (CH4_5.east);
+\draw[tr] (4.90,-5.20) -- (CH4_6.west);
+\node[ch] (CH8_1) at (14.60,-2.30) {无关 + 表出所有};
+\node[ch] (CH8_2) at (19.20,-2.30) {无关 + $\langle\Phi\rangle=\langle W\rangle$};
+\node[ch] (CH8_3) at (14.60,-3.75) {无关 + 不可加};
+\node[ch] (CH8_4) at (19.20,-3.75) {无关 + 加任意 $\beta$ 相关};
+\node[ch] (CH8_5) at (14.60,-5.20) {无关 + 任意无关组 $\le|\Phi|$};
+\node[ch] (CH8_6) at (19.20,-5.20) {按包含极大};
+\node[ch] (CH8_7) at (14.60,-6.65) {无关 + $|\Phi|=\rank$};
+\node[ch] (CH8_8) at (19.20,-6.65) {无关 + $|\Phi|=\dim$};
+\node[ch] (CH8_9) at (14.60,-8.10) {子空间情形 = 基};
+\node[ch] (CH8_10) at (19.20,-8.10) {$e_i$};
+\node[ch] (CH8_11) at (14.60,-9.55) {相对性};
+\draw[tr] (H8.south) -- (16.90,-10.00);
+\draw[tr] (16.90,-2.30) -- (CH8_1.east);
+\draw[tr] (16.90,-2.30) -- (CH8_2.west);
+\draw[tr] (16.90,-3.75) -- (CH8_3.east);
+\draw[tr] (16.90,-3.75) -- (CH8_4.west);
+\draw[tr] (16.90,-5.20) -- (CH8_5.east);
+\draw[tr] (16.90,-5.20) -- (CH8_6.west);
+\draw[tr] (16.90,-6.65) -- (CH8_7.east);
+\draw[tr] (16.90,-6.65) -- (CH8_8.west);
+\draw[tr] (16.90,-8.10) -- (CH8_9.east);
+\draw[tr] (16.90,-8.10) -- (CH8_10.west);
+\draw[tr] (16.90,-9.55) -- (CH8_11.east);
+\node[ch] (CH5_1) at (27.60,-2.30) {只有零关系};
+\node[ch] (CH5_2) at (32.20,-2.30) {任一向量不能由其余表出};
+\node[ch] (CH5_3) at (27.60,-3.75) {$|\Phi|=\rank$};
+\node[ch] (CH5_4) at (32.20,-3.75) {任意子组无关};
+\node[ch] (CH5_5) at (27.60,-5.20) {$n$ 个 $n$ 维向量 $\det\neq0$};
+\node[ch] (CH5_6) at (32.20,-5.20) {单非零 / 空集};
+\node[ch] (CH5_7) at (27.60,-6.65) {任意无关组 $\le\rank$};
+\node[ch] (CH5_8) at (32.20,-6.65) {$n+1$ 个向量相关（悬置）};
+\draw[tr] (H5.south) -- (29.90,-7.10);
+\draw[tr] (29.90,-2.30) -- (CH5_1.east);
+\draw[tr] (29.90,-2.30) -- (CH5_2.west);
+\draw[tr] (29.90,-3.75) -- (CH5_3.east);
+\draw[tr] (29.90,-3.75) -- (CH5_4.west);
+\draw[tr] (29.90,-5.20) -- (CH5_5.east);
+\draw[tr] (29.90,-5.20) -- (CH5_6.west);
+\draw[tr] (29.90,-6.65) -- (CH5_7.east);
+\draw[tr] (29.90,-6.65) -- (CH5_8.west);
+\node[ch] (CH6_1) at (27.6,-9.45) {无关 + 可表出 $\Rightarrow$ 系数唯一};
+\node[ch] (CH6_2) at (32.2,-9.45) {$\iff$ 无关};
+\draw[tr] (H6.south) -- (29.9,-8.9) -- (27.6,-8.9) -- (CH6_1.north);
+\draw[tr] (29.9,-8.9) -- (32.2,-8.9) -- (CH6_2.north);
+\draw[draw=green!40!black, fill=green!3, dashed, rounded corners=4pt] (0.2,-11.9) rectangle (35.6,-13.9);
+\node[hub, fill=green!8, draw=green!40!black] (H7) at (17.9,-12.9) {缩短 / 延伸};
+\node[ch] (CH7_1) at (13.0,-12.9) {相关不变};
+\node[ch] (CH7_2) at (22.8,-12.9) {无关不变};
+\draw[tr] (H7.west) -- (CH7_1.east);
+\draw[tr] (H7.east) -- (CH7_2.west);
+\draw[draw=blue!25, fill=blue!2, rounded corners=4pt] (0.2,-14.5) rectangle (35.6,-20.6);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (0.5,-14.6) {关系层：表出 / 等价（生成空间翻译）};
+\node[hub] (H2) at (6.5,-16.0) {向量表出};
+\node[hub] (H1) at (17.0,-16.0) {生成空间 $\langle W\rangle$};
+\node[hub] (H3) at (24.5,-16.0) {组间表出};
+\node[hub] (H10) at (31.5,-16.0) {等价向量组};
+\node[ch] (CRH2_1) at (4.8,-18.1) {$\gamma\in\langle W\rangle$};
+\draw[tr] (H2.south) -- (CRH2_1.north);
+\node[ch] (CRH2_2) at (8.2,-18.1) {$\langle W\cup\{\gamma\}\rangle=\langle W\rangle$};
+\draw[tr] (H2.south) -- (CRH2_2.north);
+\node[ch] (CRH2_3) at (4.8,-19.6) {$\rank(W\cup\{\gamma\})=\rank W$};
+\draw[tr] (H2.south) -- (CRH2_3.north);
+\node[ch] (CRH2_4) at (8.2,-19.6) {任一极大组可表出 $\gamma$};
+\draw[tr] (H2.south) -- (CRH2_4.north);
+\node[ch] (CRH1_1) at (15.4,-18.1) {所有线性组合};
+\draw[tr] (H1.south) -- (CRH1_1.north);
+\node[ch] (CRH1_2) at (18.6,-18.1) {是子空间（3.9）};
+\draw[tr] (H1.south) -- (CRH1_2.north);
+\node[ch] (CRH3_1) at (23,-18.1) {$\iff\langle W_1\rangle\subseteq\langle W_2\rangle$};
+\draw[tr] (H3.south) -- (CRH3_1.north);
+\node[ch] (CRH3_2) at (26,-18.1) {可传递};
+\draw[tr] (H3.south) -- (CRH3_2.north);
+\node[ch] (CRH10_1) at (29.6,-18.1) {互相表出};
+\draw[tr] (H10.south) -- (CRH10_1.north);
+\node[ch] (CRH10_2) at (31.5,-18.1) {同生成空间};
+\draw[tr] (H10.south) -- (CRH10_2.north);
+\node[ch] (CRH10_3) at (33.4,-18.1) {同秩};
+\draw[tr] (H10.south) -- (CRH10_3.north);
+\node[ch] (CRH10_4) at (30.5,-19.6) {同秩 + 包含 $\Rightarrow$ 等价};
+\draw[tr] (H10.south) -- (CRH10_4.north);
+\node[ch] (CRH10_5) at (32.5,-19.6) {同秩不充分};
+\draw[tr] (H10.south) -- (CRH10_5.north);
+\draw[draw=orange!35, fill=orange!3, rounded corners=4pt] (0.2,-21.4) rectangle (35.6,-29.4);
+\node[font=\scriptsize, text=orange!60!black, anchor=north west] at (0.5,-21.5) {工具 / 边界层：秩、行列式、基与维数};
+\node[hub, fill=orange!8, draw=orange!55!black] (H9) at (13.0,-22.6) {秩};
+\node[hub, fill=orange!8, draw=orange!55!black] (H12) at (28.0,-22.6) {行列式判据};
+\node[hubB, fill=gray!8, draw=gray!55] (H11) at (20.8,-21.9) {基 / 维数\\（3.9）};
+\node[ch] (C9_1) at (10,-24.6) {任一极大组大小};
+\draw[tr] (H9.south) -- (C9_1.north);
+\node[ch] (C9_2) at (13,-24.6) {最大无关组大小};
+\draw[tr] (H9.south) -- (C9_2.north);
+\node[ch] (C9_3) at (16,-24.6) {最小生成组大小};
+\draw[tr] (H9.south) -- (C9_3.north);
+\node[ch] (C9_4) at (10,-26.1) {$\dim\langle W\rangle$};
+\draw[tr] (H9.south) -- (C9_4.north);
+\node[ch] (C9_5) at (13,-26.1) {秩不等式};
+\draw[tr] (H9.south) -- (C9_5.north);
+\node[ch] (C9_6) at (16,-26.1) {表出 $\iff$ 秩不变};
+\draw[tr] (H9.south) -- (C9_6.north);
+\node[ch] (C9_7) at (10,-27.6) {等价 $\Rightarrow$ 同秩};
+\draw[tr] (H9.south) -- (C9_7.north);
+\node[ch] (C9_8) at (13,-27.6) {同秩 + 包含 $\Rightarrow$ 等价};
+\draw[tr] (H9.south) -- (C9_8.north);
+\node[ch] (C9_9) at (16,-27.6) {同秩不充分};
+\draw[tr] (H9.south) -- (C9_9.north);
+\node[ch] (C12_1) at (26.5,-24.6) {$\det\neq0\iff$ 无关};
+\node[ch] (C12_2) at (29.5,-24.6) {$\det=0\iff$ 相关};
+\draw[tr] (H12.south) -- (C12_1.north);
+\draw[tr] (H12.south) -- (C12_2.north);
+\node[ch] (C11_1) at (19.2,-24.6) {极大组 = 基};
+\node[ch] (C11_2) at (22.4,-24.6) {$\rank=\dim$};
+\draw[tr] (H11.south) -- (C11_1.north);
+\draw[tr] (H11.south) -- (C11_2.north);
+\node[font=\large\bfseries, anchor=west] at (41.5,2.2) {B. 族间关系（25 条线，hub 级别）};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH4) at (56.00,-4.00) {线性相关};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH8) at (61.00,-5.34) {极大无关组};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH5) at (64.66,-9.00) {线性无关};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH6) at (66.00,-14.00) {表出唯一};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH2) at (64.66,-19.00) {向量表出};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH1) at (61.00,-22.66) {生成空间 $\langle W\rangle$};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH3) at (56.00,-24.00) {组间表出};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH10) at (51.00,-22.66) {等价向量组};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH9) at (47.34,-19.00) {秩};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH11) at (46.00,-14.00) {基 / 维数\\（3.9）};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH7) at (47.34,-9.00) {缩短 / 延伸};
+\node[hub, minimum height=7mm, text width=2.6cm, font=\scriptsize] (GH12) at (51.00,-5.34) {行列式判据};
+\draw[defboth] (GH2) -- node[glab,pos=0.5] {$\gamma\in\langle W\rangle$} (GH1);
+\draw[defboth] (GH3) -- node[glab,pos=0.5] {$\langle W_1\rangle\subseteq\langle W_2\rangle$} (GH1);
+\draw[defboth] (GH4) -- node[glab,pos=0.5] {定义 / 排中律} (GH5);
+\draw[def] (GH8) -- node[glab,pos=0.5] {极大 $\Rightarrow$ 无关} (GH5);
+\draw[def] (GH8) -- node[glab,pos=0.5] {$\langle\Phi\rangle=\langle W\rangle$} (GH1);
+\draw[defboth] (GH8) -- node[glab,pos=0.5] {$|\Phi|=\rank$} (GH9);
+\draw[defboth] (GH10) -- node[glab,pos=0.5] {互相表出} (GH3);
+\draw[defboth] (GH10) -- node[glab,pos=0.5] {同生成空间} (GH1);
+\draw[defboth] (GH9) -- node[glab,pos=0.5] {$\rank=\dim$} (GH11);
+\draw[inf] (GH2) -- node[glab,pos=0.5] {加一个向量} (GH4);
+\draw[inf] (GH4) -- node[glab,pos=0.5] {原组无关时} (GH2);
+\draw[inf] (GH4) -- node[glab,pos=0.5] {删冗余} (GH8);
+\draw[inf] (GH5) -- node[glab,pos=0.5] {扩充（需存在性）} (GH8);
+\draw[inf] (GH8) -- node[glab,pos=0.5] {极大组 $\Rightarrow$ 表出唯一} (GH6);
+\draw[inf] (GH8) -- node[glab,pos=0.5] {加任意 $\beta$} (GH4);
+\draw[inf] (GH5) -- node[glab,pos=0.5] {无关组 $\le\rank$} (GH9);
+\draw[inf] (GH4) -- node[glab,pos=0.5] {相关组 $>\rank$} (GH9);
+\draw[inf] (GH3) -- node[glab,pos=0.5] {$\rank W_1\le\rank W_2$} (GH9);
+\draw[inf] (GH10) -- node[glab,pos=0.5] {$\Rightarrow$ 同秩} (GH9);
+\draw[inf] (GH9) -- node[glab,pos=0.5] {同秩 + 包含} (GH10);
+\draw[inf] (GH5) -- node[glab,pos=0.5] {可表出时} (GH6);
+\draw[inf] (GH8) to[loop above, looseness=8] node[glab] {替换引理} (GH8);
+\draw[inf] (GH8) to[loop above, looseness=8] node[glab] {逐步替换} (GH8);
+\draw[inf] (GH8) to[loop above, looseness=8] node[glab] {Steinitz} (GH8);
+\draw[inf] (GH8) to[loop above, looseness=8] node[glab] {等势 / 存在性（悬置）} (GH8);
+\node[font=\scriptsize, anchor=west, align=left] at (41.5,-29.8) {蓝实线：定义/等价；红虚线：推出。\\ 圆图只画 hub 级别，不重复 55 个刻画框。};
+\node[font=\scriptsize, anchor=west, align=left] at (-1.5,-30.6) {灰线：hub 到刻画框；框内 55 条局部线。\\ 三框只表示概念族，不表示框内等价。};
+\end{tikzpicture}
+\end{document}

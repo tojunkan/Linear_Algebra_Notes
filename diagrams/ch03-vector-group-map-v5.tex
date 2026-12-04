@@ -1,0 +1,193 @@
+% v5：v4 骨架 + 55 个刻画小框
+% 每个刻画仍是独立框；用矩阵面板挂在对应节点旁。
+% 不覆盖 v1–v4。
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[fontset=windows]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc,matrix}
+
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\begin{document}
+\begin{tikzpicture}[
+  outer/.style={draw=green!45!black, fill=green!3, dashed, rounded corners=10pt},
+  layer/.style={draw=blue!45, fill=blue!2, dashed, rounded corners=6pt},
+  sublayer/.style={draw=gray!40, fill=gray!2, dashed, rounded corners=4pt},
+  node/.style={draw=blue!50!black, fill=white, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  core/.style={node, draw=orange!60!black, fill=orange!8, thick},
+  side/.style={draw=green!45!black, fill=green!6, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  small/.style={node, font=\scriptsize, minimum height=7mm},
+  tinybox/.style={draw=gray!50, fill=gray!3, dashed, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=3pt},
+  ch/.style={draw=gray!55, fill=white, rounded corners=1pt,
+    align=center, font=\tiny, inner sep=1.2pt, text width=2.7cm},
+  edge/.style={-{Stealth[length=2mm]}, thick, draw=blue!60},
+  both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=blue!60},
+  tr/.style={draw=gray!55, thin},
+  dsh/.style={-{Stealth[length=2mm]}, thick, dashed, draw=gray!65},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+]
+
+% ================= 外层“表出” =================
+\draw[outer] (-24,2.5) rectangle (24,-27.0);
+\node[font=\small, text=green!45!black, anchor=north west] at (-23.8,2.4) {表出（外层：两个侧栏 + 两簇 + 刻画）};
+
+% ================= 上簇：线性空间 =================
+\draw[layer] (-7,1) rectangle (20,-9.8);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-6.8,0.9) {线性空间（上簇）};
+
+\draw[sublayer] (-6.5,-0.2) rectangle (6.5,-8.6);
+\node[font=\scriptsize, anchor=north west] at (-6.3,-0.3) {空间};
+\node[small, text width=3.4cm] (gen) at (-3.0,-2.0) {生成空间 \(\langle W\rangle\)};
+\node[small, text width=3.4cm] (sub) at (-3.0,-5.0) {子空间};
+\draw[both] (gen) -- node[lab,right] {显然 / 需证} (sub);
+
+\node[node, text width=3.0cm] (basis) at (10.0,-2.5) {基\\（极大组的对应）};
+\node[node, text width=3.0cm] (dim)  at (16.5,-2.5) {维数\\（秩的对应）};
+
+% S7/S8 面板
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PS) at (1.2,-1.2) {
+  所有线性组合\\
+  是子空间（3.9）\\
+};
+\node[font=\scriptsize, anchor=south west] at (1.2,-1.0) {生成空间刻画};
+\draw[tr] (gen.east) -- node[lab,above] {刻画} (PS.west);
+
+% ================= 下簇：向量组 =================
+\draw[layer] (-7,-10.8) rectangle (21,-24.0);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-6.8,-10.9) {向量组（下簇）};
+
+\draw[sublayer] (-6.5,-11.8) rectangle (7.0,-23.0);
+\node[font=\scriptsize, anchor=north west] at (-6.3,-11.9) {向量组};
+\node[small, text width=3.4cm] (dep) at (-3.0,-13.2) {相关};
+\node[small, text width=3.4cm] (ind) at (-3.0,-19.0) {无关};
+\draw[both] (dep) -- node[lab,right] {定义 / 排中律} (ind);
+
+\node[node, text width=3.2cm, minimum height=18mm] (max) at (11.0,-13.2) {极大无关组\\ 无关 + 表出所有};
+\node[core, text width=3.4cm, minimum height=18mm] (rank) at (17.5,-13.2) {秩\\ 信息量 / 不变量\\（任意极大组等势）};
+
+% 三栏竖直对应
+\draw[both] (-3.0,-8.6) -- node[lab,right] {对应：向量组 \(\leftrightarrow\) 空间} (-3.0,-11.8);
+\draw[both] (11.0,-4.0) -- node[lab,right] {对应：极大 \(\leftrightarrow\) 基} (11.0,-11.8);
+\draw[both] (17.5,-4.0) -- node[lab,right] {对应：秩 \(\leftrightarrow\) 维数} (17.5,-11.8);
+
+% ================= 侧栏（上下叠放） =================
+\node[side, text width=5.4cm, minimum height=18mm] (grpExp) at (-15.0,-3.0)
+  {向量组被表出\\ \(W_1\) 由 \(W_2\) 表出\\ 预序（自反、传递）\(\to\) 对称化得等价};
+
+\node[side, text width=5.4cm] (vecExp) at (-15.0,-13.0)
+  {向量被表出};
+
+\node[side, text width=5.4cm] (vecSpace) at (-15.0,-15.5)
+  {空间里任意向量\\ 能否表出（张成）/ 是否唯一（基）};
+
+\node[side, text width=5.8cm] (vecGroup) at (-15.0,-18.0)
+  {向量组内的向量\\ 零向量表出唯一 \(\iff\) \mbox{无关}；不唯一 \(\iff\) \mbox{相关}};
+
+\draw[edge] (vecExp.south) -- (vecSpace.north);
+\draw[edge] (vecExp.west) -- (-18.2,-13.0) -- (-18.2,-18.0) -- (vecGroup.west);
+
+% 侧栏到两簇
+\draw[edge] (grpExp.east) -- node[lab,above] {生成空间包含 / 秩不等式} (gen.west);
+\draw[edge] (vecSpace.east) -- (-8.5,-15.5) -- (-8.5,-5.0) --
+  node[lab,right] {张成 / 唯一表出} (sub.west);
+\draw[edge] (vecGroup.east) -- (-8.0,-18.0) -- (-8.0,-19.0) --
+  node[lab,right] {组内表出 \(\iff\) 相关/无关} (ind.west);
+
+% ================= 刻画面板 =================
+% 相关 6
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PR) at (1.0,-12.2) {
+  存在非平凡关系 & 某向量可由其余表出\\
+  不是无关 & $|\Phi|>\rank$\\
+  含零向量 & 延伸组相关\\
+};
+\node[font=\scriptsize, anchor=south west] at (1.0,-12.0) {相关刻画};
+\draw[tr] (dep.east) -- node[lab,above] {刻画} (PR.west);
+
+% 无关 10
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PI) at (1.0,-17.8) {
+  只有零关系 & 任一向量不能由其余表出\\
+  $|\Phi|=\rank$ & 任意子组无关\\
+  $n$ 个向量 $\det\neq0$ & 单非零 / 空集\\
+  任意无关组 $\le\rank$ & $n+1$ 个相关（悬置）\\
+  无关 + 可表出 $\Rightarrow$ 唯一 & 表出唯一 \(\iff\) 无关\\
+};
+\node[font=\scriptsize, anchor=south west] at (1.0,-17.6) {无关刻画};
+\draw[tr] (ind.east) -- node[lab,above] {刻画} (PI.west);
+
+% 极大 11
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PM) at (8.8,-15.8) {
+  无关 + 表出所有 & 无关 + $\langle\Phi\rangle=\langle W\rangle$\\
+  无关 + 不可加 & 无关 + 加任意 $\beta$ 相关\\
+  无关 + 任意无关组 $\le|\Phi|$ & 按包含极大\\
+  无关 + $|\Phi|=\rank$ & 无关 + $|\Phi|=\dim$\\
+  子空间情形 = 基 & $e_i$\\
+  相对性 & \\
+};
+\node[font=\scriptsize, anchor=south west] at (8.8,-15.6) {极大无关组刻画};
+\draw[tr] (max.south) -- node[lab,right] {刻画} (PM.north);
+
+% 秩 9
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PK) at (15.0,-15.8) {
+  任一极大组大小 & 最大无关组大小\\
+  最小生成组大小 & $\dim\langle W\rangle$\\
+  秩不等式 & 表出 \(\iff\) 秩不变\\
+  等价 $\Rightarrow$ 同秩 & 同秩 + 包含 $\Rightarrow$ 等价\\
+  同秩不充分 & \\
+};
+\node[font=\scriptsize, anchor=south west] at (15.0,-15.6) {秩刻画};
+\draw[tr] (rank.south) -- node[lab,right] {刻画} (PK.north);
+
+% 生成空间/表出侧栏 7
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PG) at (-21.0,-6.0) {
+  $W_1$ 由 $W_2$ 表出 $\iff\langle W_1\rangle\subseteq\langle W_2\rangle$ & 表出可传递\\
+  互相表出 & 同生成空间\\
+  同秩 & 同秩 + 包含 $\Rightarrow$ 等价\\
+  同秩不充分 & \\
+};
+\node[font=\scriptsize, anchor=south west] at (-21.0,-5.8) {向量组被表出 / 等价刻画};
+\draw[tr] (grpExp.south) -- node[lab,right] {刻画} (PG.north);
+
+% 向量被表出 4
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PV) at (-21.0,-20.2) {
+  $\gamma\in\langle W\rangle$ & $\langle W\cup\{\gamma\}\rangle=\langle W\rangle$\\
+  $\rank(W\cup\{\gamma\})=\rank W$ & 任一极大组可表出 $\gamma$\\
+};
+\node[font=\scriptsize, anchor=south west] at (-21.0,-20.0) {空间里任意向量刻画};
+\draw[tr] (vecSpace.south) -- node[lab,right] {刻画} (PV.north);
+
+% ================= 边缘概念 =================
+\node[tinybox] (short) at (-21.0,-23.5) {缩短 / 延伸};
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PD) at (-21.0,-25.5) {
+  相关不变\\
+  无关不变\\
+};
+\draw[tr] (short.south) -- (PD.north);
+
+\node[tinybox] (det) at (18.0,-23.5) {行列式判据};
+\matrix[matrix of nodes, nodes={ch}, row sep=1.5pt, column sep=1.5pt,
+  anchor=north west] (PT) at (18.0,-25.5) {
+  $\det\neq0\iff$ 无关\\
+  $\det=0\iff$ 相关\\
+};
+\draw[tr] (det.south) -- (PT.north);
+% 边缘概念的连线暂略：缩短/延伸、行列式只与相关/无关有关；
+% 放到边缘，待下一轮再规划走线。
+
+% ================= 图例 =================
+\node[font=\scriptsize, anchor=west, align=left] at (-23.8,-28.0)
+  {蓝实线：定义 / 对应；灰虚线：子问题 / 边缘；灰细线：节点到刻画面板。\\
+   外层“表出”包住两个侧栏、两簇与全部刻画；每个刻画仍是独立小框。};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1147 @@
+% chapters/ch04-matrix-operations.tex
+
+\newpage
+
+\section{矩阵的运算}
+
+\subsection{线性方程组之解与矩阵乘积}
+
+方程 \(ax=b\)（\(a\neq 0\)）之解为 \(x=a^{-1}b\)：
+\[
+    ax=b
+    \iff a^{-1}(ax)=a^{-1}b
+    \iff (a^{-1}a)x=a^{-1}b
+    \iff x=a^{-1}b.
+\]
+
+可将此表达形式推广至线性方程组吗？
+
+设线性方程组 \(E\)，系数矩阵为 \(A=(\beta_1,\dots,\beta_n)\)，常项向量为 \(\rho\)。依第 1 章\hyperref[解集]{Definition~\ref{解集}}，
+\[
+    \gamma\in S_E \iff \sum_{i=1}^n \gamma(i)\beta_i=\rho.
+\]
+将左端整体记作 \(A\gamma\)，则 \(E\) 化为
+\[
+    A\gamma=\rho,
+\]
+与 \(ax=b\) 同形。
+
+\begin{Definition}[矩阵与列向量之积]\label{矩阵与列向量之积}
+    对任意 \(s,n\in\N\)，定义映射
+    \[
+        m_1\colon M_{s\times n}(\K)\times{}^n\K\to{}^s\K,\qquad
+        m_1(A,\beta)=\sum_{i=1}^n \beta(i)\,A\begin{pmatrix}1\cdots s\\ i\end{pmatrix}.
+    \]
+    称 \(m_1(A,\beta)\) 为矩阵 \(A\) 与列向量 \(\beta\) 之积，简记为 \(A\beta\)。此处 \(A\) 的列数与 \(\beta\) 的维数相等。
+\end{Definition}
+
+\begin{Example}\label{单位矩阵与列向量}
+    \(I_n\beta=\beta\)，\(\forall\beta\in{}^n\K\)。
+\end{Example}
+
+\begin{Definition}[矩阵的乘积]\label{矩阵的乘积}
+    对任意 \(s,n,l\in\N\)，定义映射
+    \[
+        m_2\colon M_{s\times n}(\K)\times M_{n\times l}(\K)\to M_{s\times l}(\K),
+    \]
+    \[
+        m_2(A,B)=\left(
+        m_1\!\left(A,B\begin{pmatrix}1\cdots n\\1\end{pmatrix}\right),
+        \dots,
+        m_1\!\left(A,B\begin{pmatrix}1\cdots n\\l\end{pmatrix}\right)
+        \right),
+    \]
+    并称 \(m_2(A,B)\) 为 \(A,B\) 之乘积（矩阵），简记为 \(AB\)。
+\end{Definition}
+
+\begin{Example}\label{单位矩阵与矩阵}
+    \(I_sA=A\)，\(BI_l=B\)。且
+    \[
+        (AB)\begin{pmatrix}1\cdots s\\ j\end{pmatrix}
+        =A\left(B\begin{pmatrix}1\cdots n\\ j\end{pmatrix}\right)
+        \qquad(\text{此即定义}).
+    \]
+\end{Example}
+
+\begin{Example}[三个因子相乘]\label{三因子相乘}
+    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times l}(\K)\)，\(\gamma\in{}^l\K\)，则
+    \[
+        (AB)\gamma=A(B\gamma).
+    \]
+\end{Example}
+\begin{proof}
+    由\hyperref[单位矩阵与矩阵]{Example~\ref{单位矩阵与矩阵}}，\((AB)\) 的第 \(i\) 列为
+    \(A\left(B\begin{pmatrix}1\cdots n\\ i\end{pmatrix}\right)\)。于是
+    \begin{align*}
+        (AB)\gamma
+        &=\sum_{i=1}^{l}\gamma(i)\,(AB)\begin{pmatrix}1\cdots s\\ i\end{pmatrix}\\
+        &=\sum_{i=1}^{l}\gamma(i)\,A\left(B\begin{pmatrix}1\cdots n\\ i\end{pmatrix}\right)\\
+        &=A\sum_{i=1}^{l}\gamma(i)\,B\begin{pmatrix}1\cdots n\\ i\end{pmatrix}\\
+        &=A(B\gamma).
+    \end{align*}
+\end{proof}
+
+\begin{Convention}[可连乘]\label{可连乘}
+    若 \(A\) 与 \(B\) 可做乘积，即乘积有定义，则称 \(A,B\) 为可连乘矩阵。
+\end{Convention}
+
+\begin{Remark}
+    更多矩阵连乘之定义，可见后文\hyperref[多矩阵连乘]{Convention~\ref{多矩阵连乘}}。
+\end{Remark}
+
+\begin{Definition}[同型矩阵]\label{同型矩阵}
+    若 \(A\) 与 \(B\) 的行数、列数分别相等，则称 \(A,B\) 为同型矩阵。
+\end{Definition}
+
+\begin{Example}\label{矩阵乘积的元素}
+    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times l}(\K)\)，则
+    \[
+        (AB)(i,j)=\sum_{k=1}^n A(i,k)B(k,j).
+    \]
+\end{Example}
+\begin{proof}
+    \[
+        AB(i,j)
+        =\left(AB\begin{pmatrix}1\cdots s\\ j\end{pmatrix}\right)(i)
+        =\left(\sum_{k=1}^n B(k,j)A\begin{pmatrix}1\cdots s\\ k\end{pmatrix}\right)(i)
+        =\sum_{k=1}^n A(i,k)B(k,j).
+    \]
+\end{proof}
+
+\begin{Example}\label{乘积的转置}
+    若 \(A,B\) 可连乘，则
+    \[
+        (AB)^T=B^TA^T
+    \]
+    （显然 \(B^T,A^T\) 可连乘）。
+\end{Example}
+\begin{proof}
+    \[
+        (AB)^T(i,j):=(AB)(j,i)
+        =\sum_{k=1}^n A(j,k)B(k,i)
+        =\sum_{k=1}^n A^T(k,j)B^T(i,k)
+        =(B^TA^T)(i,j).
+    \]
+\end{proof}
+
+\begin{Example}[]\label{乘积的行}
+    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times l}(\K)\)。则 \(AB\) 的第 \(i\) 行（\(i=1,\dots,s\)）为
+    \[
+        (AB)\begin{pmatrix}i\\1\cdots l\end{pmatrix}
+        =\sum_{j=1}^{n}A(i,j)B\begin{pmatrix}j\\1\cdots l\end{pmatrix}
+        =A\begin{pmatrix}i\\1\cdots n\end{pmatrix}B.
+    \]
+    即：以 \(A\) 的第 \(i\) 行为系数，线性组合 \(B\) 的各行。
+\end{Example}
+\begin{proof}
+    由于乘法最初是对列向量定义的，行的情形需借转置。对第 \(i\) 行，
+    \begin{align*}
+        \left((AB)\begin{pmatrix}i\\1\cdots l\end{pmatrix}\right)^T
+        &=(AB)^T\begin{pmatrix}1\cdots l\\ i\end{pmatrix}
+        =(B^TA^T)\begin{pmatrix}1\cdots l\\ i\end{pmatrix}\\
+        &=B^T\left(A^T\begin{pmatrix}1\cdots n\\ i\end{pmatrix}\right)
+        =\sum_{j=1}^{n}A^T(j,i)B^T\begin{pmatrix}1\cdots l\\ j\end{pmatrix}.
+    \end{align*}
+    转置回去，
+    \[
+        (AB)\begin{pmatrix}i\\1\cdots l\end{pmatrix}
+        =\sum_{j=1}^{n}A(i,j)B\begin{pmatrix}j\\1\cdots l\end{pmatrix}.
+    \]
+\end{proof}
+
+\begin{Convention}[矩阵形式的线性方程组]\label{矩阵形式的线性方程组}
+    记 \(X=(x_1,\dots,x_n)^T\)，\(A\in M_{s\times n}(\K)\)，\(\rho\in{}^s\K\)。则
+    \[
+        AX=\rho
+    \]
+    表示以 \(A\) 为系数矩阵、\(\rho\) 为常项向量的线性方程组。
+\end{Convention}
+
+\begin{Remark}
+    严格来说，\(X\) 不是一个变量，而是 \({}^n\K\) 中的一个元素。
+\end{Remark}
+
+\begin{Question}
+    仿照解 \(ax=b\) 的做法，在 \(AX=\rho\) 两边左乘 \(B\)。由结合律，
+    \[
+        B(AX)=(BA)X=B\rho.
+    \]
+    若 \(BA=I_n\)，便有 \(X=B\rho\)。这样的 \(B\) 是否存在？
+\end{Question}
+
+\begin{Example}[]\label{解向量的矩阵形式}
+    \(\gamma\) 为 \(AX=\rho\) 的解向量 \(\iff A\gamma=\rho\)。
+\end{Example}
+
+\begin{Example}[]\label{解的矩阵形式}
+    设 \(\gamma_i\) 为 \(AX=\rho_i\) 的解向量（\(i=1,\dots,l\)），\(\Gamma=(\gamma_1,\dots,\gamma_l)\)，\(P=(\rho_1,\dots,\rho_l)\)。则
+    \[
+        A\Gamma=(A\gamma_1,\dots,A\gamma_l)=(\rho_1,\dots,\rho_l)=P.
+    \]
+\end{Example}
+
+\begin{Remark}
+    如何给出 \(BA=I_n\) 的一个解？若 \(A\) 为 \(n\) 阶方阵且 \(|A|\neq0\)，由 Cramer 法则，\(AX=\rho\) 对任意 \(\rho\in{}^n\K\) 有解。取 \(\rho=e_j\)，得 \(A\Gamma=I_n\)，故 \(\Gamma\) 为 \(A\) 的右逆。再对 \(A^T\) 做同样操作，并由 \((AB)^T=B^TA^T\)，可得左逆 \(B\)，即 \(BA=I_n\)。
+\end{Remark}
+
+设 \(A\in M_n(\K)\)，\(|A|\neq0\)。要找 \(B\in M_n(\K)\)，使
+\[
+    BA=I_n.
+\]
+先确认结合律
+\[
+    B(A\gamma)=(BA)\gamma,\qquad\forall\gamma\in{}^n\K.
+\]
+（更强的版本见\hyperref[三因子相乘]{Example~\ref{三因子相乘}}。）
+
+\begin{proof}
+    由\hyperref[三因子相乘]{Example~\ref{三因子相乘}}，取其中的 \(A\) 为 \(B\)、\(B\) 为 \(A\)，即得。另可直接展开验证：
+    \[
+        B(A\gamma)=\sum_{i=1}^{n}B\begin{pmatrix}1\cdots n\\ i\end{pmatrix}(A\gamma)(i)
+        =\sum_{i=1}^{n}\sum_{j=1}^{n}B\begin{pmatrix}1\cdots n\\ i\end{pmatrix}A(i,j)\gamma(j),
+    \]
+    \[
+        (BA)\gamma=\sum_{i=1}^{n}(BA)\begin{pmatrix}1\cdots n\\ i\end{pmatrix}\gamma(i)
+        =\sum_{i=1}^{n}\sum_{j=1}^{n}B\begin{pmatrix}1\cdots n\\ j\end{pmatrix}A(j,i)\gamma(i),
+    \]
+    两者只差哑变量 \(i,j\) 的记号。
+\end{proof}
+
+\begin{Definition}[左逆、右逆]\label{左逆右逆}
+    设 \(A,B\in M_n(\K)\)。若
+    \[
+        BA=I_n,
+    \]
+    则称 \(B\) 为 \(A\) 的左逆（矩阵），\(A\) 为 \(B\) 的右逆矩阵。
+\end{Definition}
+
+\begin{Remark}
+    关于逆，要考虑：何时存在左、右逆，以及左、右逆之间有何关系。
+\end{Remark}
+
+\begin{Example}[]\label{左逆的转置}
+    \(B\) 为 \(A\) 的左逆 \(\iff B^T\) 为 \(A^T\) 的右逆。（因为 \(BA=I_n\iff A^TB^T=I_n\)。）
+\end{Example}
+
+\begin{Proposition}\label{乘积的秩不等式}
+    对任意可连乘矩阵 \(A,B\)，有
+    \[
+        \rank(AB)\le\rank A,\qquad \rank(AB)\le\rank B.
+    \]
+\end{Proposition}
+\begin{proof}
+    记 \(A\in M_{s\times n}(\K)\)，\(A=(\alpha_1\cdots\alpha_s)^T\)，\(\alpha_i\in\K^n\)；\(B\in M_{n\times l}(\K)\)，\(B=(\beta_1\cdots\beta_l)\)，\(\beta_j\in{}^n\K\)。则
+    \[
+        AB=(A\beta_1\cdots A\beta_l)=(\alpha_1B\cdots\alpha_sB).
+    \]
+    按矩阵与列向量之积的定义，\(A\beta_j\) 是 \(A\) 的列向量的线性组合；同理，\(\alpha_iB\) 是 \(B\) 的行向量的线性组合。因此 \(AB\) 的列秩不超过 \(A\) 的列秩，\(AB\) 的行秩不超过 \(B\) 的行秩，即
+    \[
+        \rank(AB)\le\rank A,\qquad \rank(AB)\le\rank B.
+    \]
+\end{proof}
+
+\begin{Corollary}\label{左逆与行列式}
+    若 \(A\) 存在左逆，则 \(|A|\neq0\)。
+\end{Corollary}
+\begin{proof}
+    设 \(B\) 为 \(A\) 的左逆，即 \(BA=I_n\)。由\hyperref[乘积的秩不等式]{Proposition~\ref{乘积的秩不等式}}，
+    \[
+        n=\rank I_n=\rank(BA)\le\rank A\le n,
+    \]
+    故 \(\rank A=n\)，从而 \(|A|\neq0\)。
+\end{proof}
+
+\begin{Remark}\label{长矩阵的左右逆}
+    设 \(A\in M_{m\times n}(\K)\) 且 \(m<n\)。仍可定义左、右逆，但此时左、右逆不唯一。
+\end{Remark}
+\begin{proof}
+    以 \(AB=I_m\) 为例（\(m>n\) 时转置同理）。由\hyperref[乘积的秩不等式]{Proposition~\ref{乘积的秩不等式}}，
+    \[
+        m=\rank I_m=\rank(AB)\le\rank A\le m,
+    \]
+    故 \(\rank A=m\)，即 \(A\) 行满秩。于是 \(A\) 中有 \(m\) 列 \(i_1,\dots,i_m\) 线性无关，构成 \({}^m\K\) 的一组基。对每个 \(e_i\)，方程 \(A\beta=e_i\) 在这组基上有解；其余列可由这组基线性表出，因而也可分到非零系数，解不唯一。故右逆不唯一；左逆同理。
+\end{proof}
+
+\begin{Proposition}\label{右逆存在唯一}
+    若 \(|A|\neq0\)，则 \(A\) 的右逆存在且唯一。
+\end{Proposition}
+\begin{proof}
+    设 \(B=(\gamma_1,\dots,\gamma_n)\)，并令 \(E_i\) 表示线性方程组 \(AX=e_i\)（\(i=1,\dots,n\)）。则
+    \[
+        AB=I_n
+        \iff A(\gamma_1,\dots,\gamma_n)=(e_1,\dots,e_n)
+        \iff \gamma_i \text{ 为 } E_i \text{ 的解}\quad(i=1,\dots,n).
+    \]
+    由 Cramer 法则，\(|A|\neq0\) 时每个 \(E_i\) 有唯一解，故这样的 \(B\) 存在且唯一。
+\end{proof}
+
+\begin{Corollary}\label{左逆存在唯一}
+    若 \(|A|\neq0\)，则 \(A\) 的左逆存在且唯一。
+\end{Corollary}
+\begin{proof}
+    对 \(A^T\) 用\hyperref[右逆存在唯一]{Proposition~\ref{右逆存在唯一}}，得唯一的 \(C\) 使 \(A^TC=I_n\)。转置得 \(C^TA=I_n\)，故 \(C^T\) 为 \(A\) 的左逆；唯一性同样由 \(A^T\) 的右逆唯一性得到。
+\end{proof}
+
+下面把 Cramer 给出的解用 \(A\) 的余子式写出，为此引入：
+
+\begin{Definition}[伴随矩阵]\label{伴随矩阵}
+    对方阵 \(A\)，定义
+    \[
+        A^*(i,j)=|A|_{ji},\qquad i,j=1,\dots,n,
+    \]
+    称 \(A^*\) 为 \(A\) 的伴随矩阵。
+\end{Definition}
+
+\begin{Proposition}\label{右逆即左逆}
+    设 \(B\) 为 \(A\) 的右逆，则 \(B\) 亦为 \(A\) 的左逆；等价地，\(AB=I_n\iff BA=I_n\)。
+\end{Proposition}
+\begin{proof}
+    由 \(AB=I_n\) 得 \(|A||B|=1\)，故 \(|A|\neq0\)。对每个 \(j\)，\(B\) 的第 \(j\) 列 \(B\begin{pmatrix}1\cdots n\\ j\end{pmatrix}\) 是 \(E_j\) 的解。由 Cramer 法则，
+    \[
+        B(i,j)=\frac{\Delta_{ij}}{|A|},
+    \]
+    其中 \(\Delta_{ij}\) 是将 \(A\) 的第 \(i\) 列替换为 \(e_j\) 所得矩阵的行列式，即 \(\Delta_{ij}=|A|_{ji}=A^*(i,j)\)。故
+    \[
+        B=\frac{A^*}{|A|}.
+    \]
+    又
+    \[
+        (AA^*)(i,k)=\sum_{j=1}^{n}A(i,j)A^*(j,k)=\sum_{j=1}^{n}A(i,j)|A|_{kj}=\delta_{ik}|A|,
+    \]
+    \[
+        (A^*A)(i,j)=\sum_{k=1}^{n}A^*(i,k)A(k,j)=\sum_{k=1}^{n}|A|_{ki}A(k,j)=\delta_{ij}|A|.
+    \]
+    故 \(AA^*=A^*A=|A|I_n\)，从而
+    \[
+        AB=A\frac{A^*}{|A|}=I_n,\qquad BA=\frac{A^*}{|A|}A=I_n.
+    \]
+    即 \(B\) 也是 \(A\) 的左逆。反之同理；且任何左、右逆都等于 \(A^*/|A|\)，故唯一。
+\end{proof}
+
+\begin{Definition}[逆矩阵]\label{逆矩阵}
+    设 \(|A|\neq0\)，则称 \(A\) 的左逆（亦即右逆）为 \(A\) 的逆，记为 \(A^{-1}\)。并且
+    \[
+        A^{-1}=\frac{A^*}{|A|}.
+    \]
+\end{Definition}
+
+\begin{Remark}\label{逆与伴随的等式}
+    关于逆与伴随矩阵，有（逆的等式要求相应矩阵可逆，且 \(\lambda\neq0\)）：
+    \begin{align*}
+        (\lambda A)^{-1}&=\frac{1}{\lambda}A^{-1}, & (\lambda A)^*&=\lambda^{n-1}A^*;\\
+        (AB)^{-1}&=B^{-1}A^{-1}, & (AB)^*&=B^*A^*;\\
+        (A^T)^{-1}&=(A^{-1})^T, & (A^T)^*&=(A^*)^T.
+    \end{align*}
+    其中 \((AB)^*=B^*A^*\) 在 \(A,B\) 不可逆时证明比较困难。
+\end{Remark}
+
+\begin{Definition}[左乘变换、右乘变换]\label{左乘右乘变换}
+    设 \(P\in M_s(\K)\)，\(Q\in M_n(\K)\)。定义
+    \[
+        L_P\colon M_{s\times n}(\K)\to M_{s\times n}(\K),\quad A\mapsto PA,
+    \]
+    \[
+        R_Q\colon M_{s\times n}(\K)\to M_{s\times n}(\K),\quad A\mapsto AQ,
+    \]
+    分别称为左乘变换与右乘变换。
+\end{Definition}
+
+由定义，\(BA=I_n\) 即 \(L_B(A)=I_n\)，\(B=BI_n\) 即 \(L_B(I_n)=B\)。因此形式上，左乘 \(B\) 把 \(A\) 变成 \(I_n\)，也把 \(I_n\) 变成 \(B=A^{-1}\)（当 \(A\) 可逆时）。
+
+\begin{Question}
+    左乘变换能否落实为具体的行变换？也就是说，能否不通过伴随矩阵，而用初等行变换把 \(A\) 化为 \(I_n\)，同时把 \(I_n\) 化为 \(A^{-1}\)？如果所有行变换 \(\mathcal H\) 均可视为左乘变换，而所有列变换 \(\mathcal L\) 均可视为右乘变换，那么求逆是否可以完全转化为行变换？
+\end{Question}
+
+\begin{Example}[]\label{乘积的逆}
+    若 \(A,B\) 为同阶方阵，且 \(A^{-1},B^{-1}\) 存在，则 \(AB\) 可逆，且
+    \[
+        (AB)^{-1}=B^{-1}A^{-1}.
+    \]
+\end{Example}
+\begin{proof}
+    由结合律，
+    \[
+        (AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AI_nA^{-1}=AA^{-1}=I_n.
+    \]
+    由逆的唯一性，\((AB)^{-1}=B^{-1}A^{-1}\)。
+\end{proof}
+
+\begin{Example}[]\label{转置的逆}
+    若 \(A\) 可逆，则 \(A^T\) 可逆，且
+    \[
+        (A^T)^{-1}=(A^{-1})^T.
+    \]
+\end{Example}
+\begin{proof}
+    \[
+        A^T(A^{-1})^T=(A^{-1}A)^T=I_n,
+    \]
+    故由逆的唯一性，\((A^T)^{-1}=(A^{-1})^T\)。
+\end{proof}
+
+\subsection{矩阵的基本运算}
+
+\begin{Definition}[矩阵的加法与数乘]\label{矩阵的加法与数乘}
+    对 \(A,B\in M_{s\times n}(\K)\)，\(k\in\K\)，定义
+    \[
+        (A+B)(i,j)=A(i,j)+B(i,j),\qquad (kA)(i,j)=kA(i,j).
+    \]
+\end{Definition}
+
+\begin{Proposition}\label{矩阵线性空间}
+    \(M_{s\times n}(\K)\) 为 \(\K\) 上的线性空间。
+\end{Proposition}
+\begin{proof}
+    加法与数乘均逐分量定义，线性空间的各条公理可由 \(\K\) 中的相应公理逐分量得到。
+\end{proof}
+
+\begin{Remark}\label{矩阵乘法的分配律}
+    矩阵乘法对加法满足分配律：对可连乘的矩阵，
+    \[
+        (A_1+A_2)B=A_1B+A_2B,\qquad A(B_1+B_2)=AB_1+AB_2.
+    \]
+    等价地，对固定的 \(P\in M_s(\K)\)，左乘变换 \(L_P\) 是线性的；对固定的 \(Q\in M_n(\K)\)，右乘变换 \(R_Q\) 是线性的：
+    \[
+        L_P(A_1+A_2)=L_P(A_1)+L_P(A_2),\qquad L_P(kA)=kL_P(A),
+    \]
+    \[
+        R_Q(A_1+A_2)=R_Q(A_1)+R_Q(A_2),\qquad R_Q(kA)=kR_Q(A).
+    \]
+\end{Remark}
+
+\begin{Example}[]\label{单位元的唯一性}
+    设 \(P\in M_s(\K)\) 满足 \(\forall A\in M_{s\times n}(\K)\)，\(PA=A\)，则 \(P=I_s\)；设 \(Q\in M_n(\K)\) 满足 \(\forall A\in M_{s\times n}(\K)\)，\(AQ=A\)，则 \(Q=I_n\)。（\(Q=I_n\) 也可由转置推出。）即 \(I_s,I_n\) 是矩阵乘法的单位元（存在性见\hyperref[单位矩阵与矩阵]{Example~\ref{单位矩阵与矩阵}}）。
+\end{Example}
+
+\begin{Convention}[可连乘]\label{多矩阵连乘}
+    设 \(A_i\in M_{s_i\times n_i}(\K)\)（\(i=1,\dots,l\)）。若 \(n_i=s_{i+1}\)（\(i=1,\dots,l-1\)），则称 \(A_1,\dots,A_l\) 可连乘；此时
+    \[
+        A_1\cdots A_l\in M_{s_1\times n_l}(\K).
+    \]
+\end{Convention}
+
+\begin{Proposition}\label{矩阵乘法的结合律}
+    设 \(A,B,C\) 可连乘，则
+    \[
+        A(BC)=(AB)C.
+    \]
+\end{Proposition}
+\begin{proof}
+    设 \(A\in M_{a\times b}(\K)\)，\(B\in M_{b\times c}(\K)\)，\(C\in M_{c\times d}(\K)\)。显然 \(A(BC)\) 与 \((AB)C\) 同型。对第 \(l\) 列（\(l=1,\dots,d\)），
+    \begin{align*}
+        [A(BC)]\begin{pmatrix}1\cdots a\\ l\end{pmatrix}
+        &=A\left[BC\begin{pmatrix}1\cdots b\\ l\end{pmatrix}\right]\\
+        &=A\left(\sum_{k=1}^{c}C(k,l)B\begin{pmatrix}1\cdots b\\ k\end{pmatrix}\right)
+        =\sum_{k=1}^{c}A\left(B\begin{pmatrix}1\cdots b\\ k\end{pmatrix}\right)C(k,l),
+    \end{align*}
+    \begin{align*}
+        [(AB)C]\begin{pmatrix}1\cdots a\\ l\end{pmatrix}
+        &=(AB)\left[C\begin{pmatrix}1\cdots c\\ l\end{pmatrix}\right]\\
+        &=\sum_{k=1}^{c}(AB)\begin{pmatrix}1\cdots a\\ k\end{pmatrix}C(k,l)
+        =\sum_{k=1}^{c}A\left(B\begin{pmatrix}1\cdots b\\ k\end{pmatrix}\right)C(k,l).
+    \end{align*}
+    两者相等，故 \(A(BC)=(AB)C\)。
+\end{proof}
+
+\begin{Definition}[\(M_n(\K)\) 上的乘法]\label{矩阵代数乘法}
+    \(M_n(\K)\) 上的乘法运算即矩阵乘法
+    \[
+        M_n(\K)\times M_n(\K)\to M_n(\K),\quad (A,B)\mapsto AB.
+    \]
+\end{Definition}
+
+\begin{Convention}[矩阵乘法的基本性质]\label{矩阵乘法的基本性质}
+    \(M_n(\K)\) 上的乘法满足：
+\end{Convention}
+\begin{Property}
+    \(\forall A,B,C\in M_n(\K),\ A(B+C)=AB+AC\)；
+\end{Property}
+\begin{Property}
+    \(\forall A,B,C\in M_n(\K),\ (B+C)A=BA+CA\)；
+\end{Property}
+\begin{Property}
+    \(\forall A,B\in M_n(\K),\ k\in\K,\ k(AB)=(kA)B=A(kB)\)；
+\end{Property}
+\begin{Property}
+    \(\forall A,B,C\in M_n(\K),\ A(BC)=(AB)C\)；
+\end{Property}
+\begin{Property}
+    \(\exists I\in M_n(\K),\ \forall A\in M_n(\K),\ AI=IA=A\)。
+\end{Property}
+
+\begin{Remark}
+    满足上述 5 条与线性空间 8 条公理的结构称为有单位元的结合代数。性质 5 中的 \(I\) 称为单位元。
+\end{Remark}
+
+\begin{Definition}[有单位元的结合代数]\label{有单位元的结合代数}
+    设 \(\mathcal A\) 为 \(\K\) 上的线性空间，其上定义了乘法 \(\mathcal A\times\mathcal A\to\mathcal A\)。若乘法满足\hyperref[矩阵乘法的基本性质]{Convention~\ref{矩阵乘法的基本性质}}中的 5 条性质，则称 \(\mathcal A\) 为 \(\K\) 上的有单位元结合代数；性质 5 中的 \(I\) 称为单位元。
+\end{Definition}
+
+\begin{Example}[]\label{矩阵单位元唯一}
+    \(M_n(\K)\) 中的单位元唯一：若 \(I,I'\) 均为 \(M_n(\K)\) 的单位元，则 \(I=I'\)。
+\end{Example}
+\begin{proof}[proof 1]
+    若 \(I\) 是单位元，则 \(\forall A\in M_n(\K)\)，\(IA=A\)。由\hyperref[单位元的唯一性]{Example~\ref{单位元的唯一性}}（满足 \(PA=A\) 的 \(P\) 必为 \(I_n\)），得 \(I=I_n\)。同理 \(I'=I_n\)，故 \(I=I'\)。（这里用到了矩阵的特殊性质，因而非形式推理。）
+\end{proof}
+\begin{proof}[proof 2]
+    由单位元的定义，
+    \[
+        I=II'=I'.
+    \]
+\end{proof}
+
+\begin{Definition}[左逆元、右逆元、逆元]\label{左逆元}
+    设 \(\mathcal A\) 为 \(\K\) 上有单位元的结合代数，单位元为 \(I\)，\(A\in\mathcal A\)。若存在 \(B\in\mathcal A\) 使
+    \[
+        BA=I\quad(\text{或 }AB=I),
+    \]
+    则称 \(B\) 为 \(A\) 的左逆元（右逆元）。若 \(B\) 既是 \(A\) 的左逆又是右逆，则称 \(B\) 为 \(A\) 的逆元，并称 \(A\) 可逆。
+\end{Definition}
+
+\begin{Example}[]\label{矩阵左逆非形式}
+    若 \(A\in M_n(\K)\)，则 \(A\) 的左逆元存在时，左逆元唯一，且也是 \(A\) 的右逆元（见\hyperref[右逆即左逆]{Proposition~\ref{右逆即左逆}}）。但此证明是非形式推理。事实上，无穷维向量空间上的线性变换代数不满足此条，却仍是有单位元的结合代数。
+\end{Example}
+
+\begin{Example}[]\label{逆元唯一}
+    设 \(\mathcal A\) 为 \(\K\) 上有单位元的结合代数，\(A\in\mathcal A\) 且 \(A\) 可逆，则 \(A\) 的逆唯一。
+\end{Example}
+\begin{proof}
+    设 \(B_1,B_2\) 均为 \(A\) 的逆，则
+    \[
+        B_1=B_1I=B_1(AB_2)=(B_1A)B_2=IB_2=B_2.
+    \]
+    （更一般地，若 \(B\) 为左逆、\(C\) 为右逆，同样有 \(B=C\)。）
+\end{proof}
+
+\begin{Convention}[单位矩阵的记号]\label{单位矩阵记号}
+    本节中的 \(I\) 代表任意阶的单位矩阵。
+\end{Convention}
+
+\begin{Definition}[矩阵的幂]\label{矩阵的幂}
+    设 \(A\) 为方阵，\(m\in\N\)（非负整数），定义
+    \[
+        A^0=I,\qquad A^1=A,\qquad A^2=A\cdot A,\qquad \dots,\qquad A^m=A^{m-1}A.
+    \]
+\end{Definition}
+
+\begin{Proposition}\label{矩阵幂的运算}
+    对任意 \(A\in M_n(\K)\)，\(k,l\in\N\)，有
+    \[
+        A^kA^l=A^{k+l},\qquad (A^k)^l=A^{kl}.
+    \]
+\end{Proposition}
+\begin{proof}
+    固定 \(k\)，对 \(l\) 归纳。\(l=0\) 时，\(A^kA^0=A^k=A^{k+0}\)，\((A^k)^0=I=A^0\)。设对 \(l\) 成立，则
+    \[
+        A^kA^{l+1}=A^kA^lA=A^{k+l}A=A^{k+l+1},
+    \]
+    \[
+        (A^k)^{l+1}=(A^k)^lA^k=A^{kl}A^k=A^{k(l+1)}.
+    \]
+\end{proof}
+
+\begin{Example}[]\label{二项式定理}
+    设 \(A,B\in M_n(\K)\)，\(m\in\N\)。若 \(AB=BA\)，则
+    \[
+        (A+B)^m=\sum_{k=0}^{m}C_m^kA^kB^{m-k}.
+    \]
+\end{Example}
+\begin{proof}
+    对 \(m\) 归纳；\(m=0\) 显然。设对 \(m\) 成立，则
+    \[
+        (A+B)^{m+1}=(A+B)^m(A+B)=\sum_{k=0}^{m}C_m^kA^kB^{m-k}(A+B).
+    \]
+    交换性用在 \(A^kB^{m-k}A=A^{k+1}B^{m-k}\) 这一步。
+\end{proof}
+
+\subsection{基本矩阵与初等矩阵}
+
+\begin{Definition}[基本矩阵]\label{基本矩阵}
+    只有一个非零元 \(a_{ij}\) 的矩阵称为基本矩阵。
+\end{Definition}
+
+\begin{Convention}[基本矩阵的记号]\label{基本矩阵记号}
+    \(E_{ij}\) 表示 \((i,j)\) 元为 1、其余为 0 的矩阵；行数、列数由上下文决定。
+\end{Convention}
+
+\begin{Example}[]\label{基本矩阵的行列}
+    设 \(E_{ij}\in M_{s\times n}(\K)\)，则
+    \[
+        E_{ij}\begin{pmatrix}k\\1\cdots n\end{pmatrix}=\delta_{ik}e_j\quad(e_j\in\K^n),
+    \]
+    \[
+        E_{ij}\begin{pmatrix}1\cdots s\\ l\end{pmatrix}=\delta_{jl}e_i\quad(e_i\in{}^s\K),
+    \]
+    \[
+        E_{ij}(k,l)=\delta_{ik}\delta_{jl}.
+    \]
+\end{Example}
+
+\begin{Example}[]\label{基本矩阵的乘积}
+    设 \(E_{ij},E_{kl}\) 可连乘，则
+    \[
+        E_{ij}E_{kl}=\delta_{jk}E_{il}.
+    \]
+\end{Example}
+\begin{proof}
+    \[
+        (E_{ij}E_{kl})(p,q)
+        =\sum_{r=1}^{n}E_{ij}(p,r)E_{kl}(r,q)
+        =\sum_{r=1}^{n}\delta_{ip}\delta_{jr}\delta_{kr}\delta_{lq}.
+    \]
+    由于 \(r\) 取遍所有值，故右端为
+    \[
+        \delta_{jk}\delta_{ip}\delta_{lq}=\delta_{jk}E_{il}(p,q),
+    \]
+    得证。
+\end{proof}
+
+\begin{Example}[]\label{矩阵的基本矩阵展开}
+    设 \(A=(a_{ij})_{s\times n}\)，则
+    \[
+        A=\sum_{i,j}a_{ij}E_{ij}
+        =\sum_{i=1}^{s}\sum_{j=1}^{n}a_{ij}E_{ij}
+        =\sum_{j=1}^{n}\sum_{i=1}^{s}a_{ij}E_{ij}.
+    \]
+    从而对稀疏矩阵，可做如下算法：
+    \[
+        A=\begin{pmatrix}a_{11}&0&0\\0&a_{22}&0\\0&0&a_{33}\end{pmatrix},\qquad
+        B=\begin{pmatrix}0&b_{12}&0\\b_{21}&0&0\\0&0&b_{33}\end{pmatrix},
+    \]
+    \[
+        A=a_{11}E_{11}+a_{22}E_{22}+a_{33}E_{33},\qquad
+        B=b_{12}E_{12}+b_{21}E_{21}+b_{33}E_{33},
+    \]
+    \[
+        AB=a_{11}b_{12}E_{12}+a_{22}b_{21}E_{21}+a_{33}b_{33}E_{33}.
+    \]
+\end{Example}
+
+\begin{Example}[]\label{基本矩阵的左右乘}
+    设 \(E_{ij}A\)、\(BE_{kl}\) 可连乘，则
+    \[
+        (E_{ij}A)\begin{pmatrix}p\\1\cdots m\end{pmatrix}
+        =\delta_{ip}A\begin{pmatrix}j\\1\cdots m\end{pmatrix},
+    \]
+    \[
+        (BE_{kl})\begin{pmatrix}1\cdots s\\ q\end{pmatrix}
+        =\delta_{lq}B\begin{pmatrix}1\cdots s\\ k\end{pmatrix}.
+    \]
+    即：左乘 \(E_{ij}\) 将 \(A\) 的第 \(j\) 行置于第 \(i\) 行位置，其余均为零；右乘 \(E_{kl}\) 将 \(B\) 的第 \(k\) 列置于第 \(l\) 列位置，其余均为零。
+\end{Example}
+
+\begin{Example}[]\label{初等矩阵}
+    对任意 \(A\in M_{s\times n}(\K)\)，有
+    \[
+        \left(\sum_{k=1}^{s}E_{kk}+\lambda E_{ji}\right)A=\mathcal H_{ij}^{\lambda}(A),
+    \]
+    \[
+        \left(\sum_{k\neq i,j}^{s}E_{kk}+E_{ij}+E_{ji}\right)A=\mathcal H_{ij}(A),
+    \]
+    \[
+        \left(\sum_{k\neq i}^{s}E_{kk}+\mu E_{ii}\right)A=\mathcal H_i^{\mu}(A).
+    \]
+    此处基本矩阵均为 \(s\) 阶方阵。第一式即原来的 \(\mathcal H_{ij}^{\lambda}\)，可看作单位矩阵加上 \(\lambda E_{ji}\)；第三式即原来的 \(\mathcal H_i^{\mu}\) 为第 \(i\) 行乘 \(\mu\) 倍。可见，任何行变换 \(\mathcal H\) 都可视为左乘变换。
+\end{Example}
+
+\begin{Example}[]\label{列变换的初等矩阵}
+    设 \(A\in M_{m\times n}(\K)\)，有
+    \[
+        A\left(\sum_{k=1}^{n}E_{kk}+\lambda E_{ij}\right)=\mathcal L_{ij}^{\lambda}(A),
+    \]
+    \[
+        A\left(\sum_{k\neq i,j}^{n}E_{kk}+E_{ij}+E_{ji}\right)=\mathcal L_{ij}(A),
+    \]
+    \[
+        A\left(\sum_{k\neq i}^{n}E_{kk}+\mu E_{ii}\right)=\mathcal L_i^{\mu}(A).
+    \]
+    这里基本矩阵均为 \(n\) 阶方阵。可见，任何列变换 \(\mathcal L\) 都可视为右乘变换。
+\end{Example}
+
+\begin{Definition}[初等矩阵]\label{初等矩阵定义}
+    由 \(I\) 经一次初等变换 \(\mathcal T\) 得到的矩阵称为初等矩阵；记作 \(\mathcal T(I)\)，称为 \(\mathcal T\) 的初等矩阵。
+\end{Definition}
+
+六种初等矩阵的具体形式如下（空白处为 \(0\)；行变换为 \(s\) 阶，列变换为 \(n\) 阶）：
+\begin{align*}
+    \mathcal H_{ij}^{\lambda}(I)=&
+    \begin{pmatrix}
+        1 & & & & \\
+        & \ddots & & & \\
+        & & 1 & & \\
+        & \lambda & & \ddots & \\
+        & & & & 1
+    \end{pmatrix},&
+    \mathcal L_{ij}^{\lambda}(I)=
+    \begin{pmatrix}
+        1 & & & & \\
+        & \ddots & & \lambda & \\
+        & & 1 & & \\
+        & & & \ddots & \\
+        & & & & 1
+    \end{pmatrix},\\
+    \mathcal H_{ij}(I)=\mathcal L_{ij}(I)=&
+    \begin{pmatrix}
+        1 & & & & \\
+        & 0 & & 1 & \\
+        & & \ddots & & \\
+        & 1 & & 0 & \\
+        & & & & 1
+    \end{pmatrix},&
+    \mathcal H_i^{\mu}(I)=\mathcal L_i^{\mu}(I)=
+    \begin{pmatrix}
+        1 & & & & \\
+        & \ddots & & & \\
+        & & \mu & & \\
+        & & & \ddots & \\
+        & & & & 1
+    \end{pmatrix}.
+\end{align*}
+其中 \(\mathcal H_{ij}^{\lambda}(I)\) 的 \(\lambda\) 在第 \((j,i)\) 元，\(\mathcal L_{ij}^{\lambda}(I)\) 的 \(\lambda\) 在第 \((i,j)\) 元。
+
+\begin{Proposition}\label{初等变换的矩阵表示}
+    对任意矩阵 \(A\) 及任意初等变换 \(\mathcal T\)，有
+    \[
+        \mathcal T(A)=
+        \begin{cases}
+            \mathcal T(I)A, & \mathcal T \text{ 为初等行变换},\\
+            A\mathcal T(I), & \mathcal T \text{ 为初等列变换}.
+        \end{cases}
+    \]
+\end{Proposition}
+\begin{proof}
+    由初等变换的抽象性质直接得到；也可用矩阵乘法验证。
+\end{proof}
+
+\begin{Example}[]\label{初等矩阵的转置}
+    阶数相同时，有
+    \[
+        \mathcal L_{ij}^{\lambda}(I)=\left(\mathcal H_{ij}^{\lambda}(I)\right)^T,\qquad
+        \mathcal H_{ij}(I)=\mathcal L_{ij}(I),\qquad
+        \mathcal H_i^{\mu}(I)=\mathcal L_i^{\mu}(I).
+    \]
+    于是
+    \[
+        \left(\mathcal H_{ij}^{\lambda}(I)\right)^T=\mathcal L_{ij}^{\lambda}(I)=\mathcal H_{ji}^{\lambda}(I),
+    \]
+    \[
+        \left(\mathcal L_{ij}^{\lambda}(I)\right)^T=\mathcal H_{ij}^{\lambda}(I)=\mathcal L_{ji}^{\lambda}(I);
+    \]
+    \[
+        \left(\mathcal H_{ij}(I)\right)^T=\mathcal H_{ij}(I)=\mathcal L_{ij}(I) = \left(\mathcal L_{ij}(I)\right)^T;
+    \]
+    \[
+        \left(\mathcal H_i^{\mu}(I)\right)^T=\mathcal H_i^{\mu}(I)=\mathcal L_i^{\mu}(I)=\left(\mathcal L_i^{\mu}(I)\right)^T.
+    \]
+\end{Example}
+
+\begin{Convention}[]\label{第k类初等矩阵}
+    属于第 \(k\) 类初等变换的矩阵称为第 \(k\) 类初等矩阵。
+\end{Convention}
+
+\begin{Example}[]\label{初等矩阵的行列式}
+    第一、二、三类初等矩阵的行列式分别为 \(1,-1,\mu\)（\(\mu\neq0\)）。
+\end{Example}
+
+\begin{Corollary}\label{初等矩阵可逆}
+    初等矩阵可逆。
+\end{Corollary}
+
+\begin{Example}[]\label{初等矩阵的逆}
+    有
+    \begin{align*}
+        \text{一类：}&\quad \mathcal H_{ij}^{\lambda}(I)\mathcal H_{ij}^{-\lambda}(I)=I;\\
+        \text{二类：}&\quad \left(\mathcal H_{ij}(I)\right)^2=I;\\
+        \text{三类：}&\quad \mathcal H_i^{\mu}(I)\mathcal H_i^{\mu^{-1}}(I)=I.
+    \end{align*}
+    这些等式由相应初等变换互逆直接得到。
+\end{Example}
+
+\begin{Corollary}\label{初等矩阵的逆同类}
+    初等矩阵的逆仍为同类初等矩阵。
+\end{Corollary}
+\begin{proof}
+    由\hyperref[初等矩阵的逆]{Example~\ref{初等矩阵的逆}}即得。
+\end{proof}
+
+\begin{Proposition}\label{可逆矩阵的初等分解}
+    可逆矩阵可分解为初等矩阵之乘积。（注：此处也可通过相抵证明。）
+\end{Proposition}
+\begin{proof}
+    设 \(A\) 可逆，则存在初等变换 \(\mathcal P_1,\dots,\mathcal P_k\) 使 \(A\) 经此作用后化为 \(I\)。令 \(P_i=\mathcal P_i(I)\)，则 \(P_i\) 为相应的初等矩阵，且
+    \[
+        I=P_k\cdots P_1A,
+    \]
+    即
+    \[
+        A=P_1^{-1}\cdots P_k^{-1}.
+    \]
+    而 \(P_1^{-1},\dots,P_k^{-1}\) 均为初等矩阵，故 \(A\) 可分解为初等矩阵之乘积。
+\end{proof}
+
+\begin{Proposition}\label{初等变换求逆}
+    设可逆矩阵 \(A\) 经行变换 \(\mathcal P_1,\mathcal P_2,\dots,\mathcal P_k\) 依次作用后得到 \(I\)，则 \(I\) 经同样作用后得到 \(A^{-1}\)。
+\end{Proposition}
+\begin{proof}
+    令 \(P_i=\mathcal P_i(I)\)（\(i=1,\dots,k\)），则
+    \[
+        I=P_kP_{k-1}\cdots P_1A,\qquad
+        A^{-1}=P_k\cdots P_1=P_kP_{k-1}\cdots P_1I.
+    \]
+    即在 \(I\) 上做同样变换。
+\end{proof}
+
+\subsection{乘积矩阵的行列式}
+
+\begin{Example}[]\label{行列式为零的乘积}
+    设 \(A,B\in M_n(\K)\)，若 \(|A|=0\)，则
+    \[
+        |AB|=0=|A||B|.
+    \]
+\end{Example}
+\begin{proof}
+    \(|A|=0\)，则 \(\rank(AB)\le\rank A<n\)，故 \(|AB|=0\)。
+\end{proof}
+
+\begin{Example}[]\label{初等矩阵的行列式乘积}
+    设 \(A,B\in M_n(\K)\)，且 \(A\) 为初等矩阵，则
+    \[
+        |AB|=|A||B|.
+    \]
+\end{Example}
+\begin{proof}
+    分三类直接证明即可。\(A=\mathcal H_{ij}^{\lambda}(I)\) 时，\(|A|=1\)，\(|AB|=|\mathcal H_{ij}^{\lambda}(B)|=|B|=|A||B|\)。\(A=\mathcal H_{ij}(I)\)、\(A=\mathcal H_i^{\mu}(I)\) 时同理。
+\end{proof}
+
+\begin{Proposition}\label{行列式的乘积公式}
+    设 \(A,B\in M_n(\K)\)，则
+    \[
+        |AB|=|A||B|.
+    \]
+\end{Proposition}
+\begin{proof}
+    \(|A|=0\) 的情形已证。设 \(|A|\neq0\)，则存在初等矩阵 \(P_1,\dots,P_k\) 使 \(A=P_1\cdots P_k\)。从而
+    \[
+        |AB|=|P_1\cdots P_kB|=\left(\prod_{i=1}^k|P_i|\right)|B|.
+    \]
+    特别地，取 \(B=I\)，得
+    \[
+        |A|=\left(\prod_{i=1}^k|P_i|\right)|I|=\prod_{i=1}^k|P_i|.
+    \]
+    故 \(|AB|=|A||B|\)。
+\end{proof}
+
+若 \(A,B\) 不是方阵，但 \(AB\) 是方阵，其行列式如何计算？
+
+\begin{Example}[]\label{非方阵乘积行列式为零}
+    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times s}(\K)\)。若 \(s>n\)，则
+    \[
+        |AB|=0.
+    \]
+\end{Example}
+\begin{proof}
+    \(s>n\)，故 \(\rank A\le n<s\)；又 \(\rank(AB)\le\rank A\)，所以 \(\rank(AB)<s\)，从而 \(|AB|=0\)。
+\end{proof}
+
+\begin{Proposition}\label{非方阵乘积行列式}
+    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times s}(\K)\)，\(s\le n\)。令 \(\Gamma_1,\dots,\Gamma_p\) 为 \(\{1,\dots,n\}\) 的所有 \(s\) 元子集（\(p=C_n^s\)），则
+    \[
+        |AB|=\sum_{k=1}^{p}|A|\begin{pmatrix}1\cdots s\\ \Gamma_k\end{pmatrix}|B|\begin{pmatrix}\Gamma_k\\1\cdots s\end{pmatrix}.
+    \]
+\end{Proposition}
+\begin{proof}
+    由行列式的置换定义，
+    \[
+        |AB|=\sum_{\sigma}\varepsilon(\sigma)\prod_{i=1}^{s}(AB)(i,\sigma(i)),
+    \]
+    其中 \(\sigma\) 取遍 \(\{1,\dots,s\}\) 的所有排列。展开乘积：
+    \[
+        |AB|=\sum_{j_1,\dots,j_s=1}^{n}\left(\prod_{i=1}^{s}A(i,j_i)\right)\sum_{\sigma}\varepsilon(\sigma)\prod_{i=1}^{s}B(j_i,\sigma(i)).
+    \]
+    若 \(j_1,\dots,j_s\) 中有重复，比如 \(j_p=j_q\)，则对每个 \(\sigma\)，交换 \(\sigma(p)\) 与 \(\sigma(q)\) 后内层乘积不变而符号相反，故内层和为零。于是只剩 \(j\) 为单射的项。此时 \(j\) 给出一个 \(s\) 元子集 \(\Gamma=\{\gamma_1<\dots<\gamma_s\}\)；设 \(j_i=\gamma_{\tau(i)}\)，则
+    \[
+        \sum_{\sigma}\varepsilon(\sigma)\prod_{i=1}^{s}B(j_i,\sigma(i))
+        =\varepsilon(\tau)|B|\begin{pmatrix}\Gamma\\1\cdots s\end{pmatrix}.
+    \]
+    再对 \(\Gamma\) 的所有排列求和，
+    \[
+        \sum_{\tau}\varepsilon(\tau)\prod_{i=1}^{s}A(i,\gamma_{\tau(i)})
+        =|A|\begin{pmatrix}1\cdots s\\ \Gamma\end{pmatrix}.
+    \]
+    故
+    \[
+        |AB|=\sum_{\Gamma}|A|\begin{pmatrix}1\cdots s\\ \Gamma\end{pmatrix}|B|\begin{pmatrix}\Gamma\\1\cdots s\end{pmatrix}.
+    \]
+\end{proof}
+
+\subsection{矩阵的分块运算}
+
+（实际上 \(2\) 分块最常用，因为分块太多就和分量算无异了。）
+
+\begin{Definition}[有序分割]\label{有序分割}
+    设 \(s\in\N\)，\(\Omega_i\subset\{1,\dots,s\}\)（\(i=1,\dots,r\)）。若
+    \begin{enumerate}
+        \item \(i\neq j\Rightarrow\Omega_i\cap\Omega_j=\varnothing\)；
+        \item \(\bigcup_{i=1}^{r}\Omega_i=\{1,\dots,s\}\)；
+        \item 当 \(i<j\) 时，\(\forall a\in\Omega_i\)、\(b\in\Omega_j\)，有 \(a<b\)，
+    \end{enumerate}
+    则称 \((\Omega_1,\dots,\Omega_r)\) 为 \(\{1,\dots,s\}\) 的有序分割。
+\end{Definition}
+
+从而 \(A\in M_{s\times n}(\K)\) 可分割为
+\[
+    A=\begin{pmatrix}
+        A_{11} & A_{12} & \cdots & A_{1p}\\
+        A_{21} & A_{22} & \cdots & A_{2p}\\
+        \vdots & \vdots & & \vdots\\
+        A_{r1} & A_{r2} & \cdots & A_{rp}
+    \end{pmatrix},
+\]
+其中 \(A_{ij}\in M_{s_i\times n_j}(\K)\)。
+
+\begin{Convention}[分块矩阵]\label{分块矩阵}
+    设 \((\Omega_1,\dots,\Omega_r)\)、\((\Gamma_1,\dots,\Gamma_p)\) 分别为 \(\{1,\dots,s\}\)、\(\{1,\dots,n\}\) 的有序分割，\(A_{ij}\in M_{s_i\times n_j}(\K)\)。则符号 \((A_{ij})_{r\times p}\) 代表由
+    \[
+        A\begin{pmatrix}\Omega_i\\ \Gamma_j\end{pmatrix}=A_{ij}
+    \]
+    定义的矩阵 \(A\in M_{s\times n}(\K)\)；称 \(A\) 为分块矩阵，\((\Omega_1,\dots,\Omega_r)\) 为行分割，\((\Gamma_1,\dots,\Gamma_p)\) 为列分割。
+\end{Convention}
+
+令 \(\Omega=\bigcup_{i=1}^{r}\Omega_i\)，\(\Gamma=\bigcup_{j=1}^{p}\Gamma_j\)。将 \(\Omega_i\) 简记为 \(\bar{i}\)，\(\Gamma_j\) 简记为 \(\bar{j}\)。称
+\[
+    A\begin{pmatrix}\Omega\\ \bar{j}\end{pmatrix}
+\]
+为 \(A\) 的第 \(j\) 个块列，
+\[
+    A\begin{pmatrix}\bar{i}\\ \Gamma\end{pmatrix}
+\]
+为第 \(i\) 个块行；
+\[
+    A\begin{pmatrix}\bar{i}\\ \bar{j}\end{pmatrix}=A_{ij}
+\]
+为 \(A\) 的 \((i,j)\) 块。
+
+\begin{Definition}[分块相容可连乘]\label{分块相容可连乘}
+    设 \(A,B\) 为可连乘矩阵。若 \(A\) 的列分割与 \(B\) 的行分割相同，则称 \(A,B\) 为分块相容可连乘矩阵。
+
+    此时记 \(A\) 的行分割为 \((\Omega_1,\dots,\Omega_p)\)、列分割为 \((\Gamma_1,\dots,\Gamma_r)\)；\(B\) 的行分割为 \((\Gamma_1,\dots,\Gamma_r)\)、列分割为 \((\Pi_1,\dots,\Pi_q)\)。以下把所在矩阵的第 \(i\) 个行块、第 \(j\) 个列块分别简记为 \(\bar{i},\bar{j}\)。
+\end{Definition}
+
+\begin{Example}[]\label{分块乘法}
+    设 \(A,B\) 分块相容可连乘，则有：
+    \begin{enumerate}
+        \item \(B=\left(B\begin{pmatrix}\Gamma\\\bar{1}\end{pmatrix},B\begin{pmatrix}\Gamma\\\bar{2}\end{pmatrix},\dots,B\begin{pmatrix}\Gamma\\\bar{q}\end{pmatrix}\right)\) \(\Rightarrow\)
+        \[
+            AB=\left((AB)\begin{pmatrix}\Omega\\\bar{1}\end{pmatrix},(AB)\begin{pmatrix}\Omega\\\bar{2}\end{pmatrix},\dots,(AB)\begin{pmatrix}\Omega\\\bar{q}\end{pmatrix}\right).
+        \]
+        \item \(A=\left(A\begin{pmatrix}\bar{1}\\\Gamma\end{pmatrix},A\begin{pmatrix}\bar{2}\\\Gamma\end{pmatrix},\dots,A\begin{pmatrix}\bar{p}\\\Gamma\end{pmatrix}\right)^T\) \(\Rightarrow\)
+        \[
+            AB=\left(A\begin{pmatrix}\bar{1}\\\Gamma\end{pmatrix}B,A\begin{pmatrix}\bar{2}\\\Gamma\end{pmatrix}B,\dots,A\begin{pmatrix}\bar{p}\\\Gamma\end{pmatrix}B\right)^T.
+        \]
+        \item \(A=(A_1\cdots A_r)\)，\(B=(B_1\cdots B_r)^T\) \(\Rightarrow\)
+        \[
+            AB=\sum_{k=1}^{r}A_kB_k,
+        \]
+        其中 \(A_k=A\begin{pmatrix}\Omega\\\bar{k}\end{pmatrix}\)，\(B_k=B\begin{pmatrix}\bar{k}\\\Pi\end{pmatrix}\)。
+    \end{enumerate}
+\end{Example}
+\begin{proof}
+    记 \(A\) 的列分割、\(B\) 的行分割为 \((\Gamma_1,\dots,\Gamma_r)\)，\(\Gamma=\bigcup_{k=1}^{r}\Gamma_k\)。则
+    \[
+        (AB)(p,q)=\sum_{k=1}^{n}A(p,k)B(k,q)
+        =\sum_{j=1}^{r}\sum_{k\in\Gamma_j}A(p,k)B(k,q)
+        =\sum_{j=1}^{r}A_j(p,\cdot)B_j(\cdot,q)
+        =\sum_{j=1}^{r}A_jB_j(p,q).
+    \]
+    \(\forall j\in\{1,\dots,r\}\)，\(A_jB_j\) 同型。
+\end{proof}
+
+\begin{Example}[]\label{分块矩阵乘法}
+    设 \(A=(A_{ij})_{p\times r}\)，\(B=(B_{ij})_{r\times q}\)，分块相容（因而可连乘），则 \(AB\) 可表为 \(p\) 块行、\(q\) 块列的矩阵，其 \((i,j)\) 块为
+    \[
+        (AB)\begin{pmatrix}\bar{i}\\\bar{j}\end{pmatrix}
+        =\sum_{k=1}^{r}A\begin{pmatrix}\bar{i}\\\bar{k}\end{pmatrix}B\begin{pmatrix}\bar{k}\\\bar{j}\end{pmatrix}.
+    \]
+\end{Example}
+\begin{proof}
+    \[
+        AB=A\left(B\begin{pmatrix}\Gamma\\\bar{1}\end{pmatrix},\dots,B\begin{pmatrix}\Gamma\\\bar{q}\end{pmatrix}\right)
+        =\left((AB)\begin{pmatrix}\Omega\\\bar{1}\end{pmatrix},\dots,(AB)\begin{pmatrix}\Omega\\\bar{q}\end{pmatrix}\right).
+    \]
+    其中
+    \[
+        (AB)\begin{pmatrix}\Omega\\\bar{j}\end{pmatrix}
+        =\left(A\begin{pmatrix}\bar{1}\\\Gamma\end{pmatrix},\dots,A\begin{pmatrix}\bar{p}\\\Gamma\end{pmatrix}\right)B\begin{pmatrix}\Gamma\\\bar{j}\end{pmatrix}
+        =\left(A\begin{pmatrix}\bar{1}\\\Gamma\end{pmatrix}B\begin{pmatrix}\Gamma\\\bar{j}\end{pmatrix},\dots,A\begin{pmatrix}\bar{p}\\\Gamma\end{pmatrix}B\begin{pmatrix}\Gamma\\\bar{j}\end{pmatrix}\right)^T.
+    \]
+    由此立即得到
+    \[
+        (AB)\begin{pmatrix}\bar{i}\\\bar{j}\end{pmatrix}
+        =A\begin{pmatrix}\bar{i}\\\Gamma\end{pmatrix}B\begin{pmatrix}\Gamma\\\bar{j}\end{pmatrix}
+        =\sum_{k=1}^{r}A_{ik}B_{kj}
+        =\sum_{k=1}^{r}A\begin{pmatrix}\bar{i}\\\bar{k}\end{pmatrix}B\begin{pmatrix}\bar{k}\\\bar{j}\end{pmatrix}.
+    \]
+\end{proof}
+
+\begin{Question}
+    行变换能否推广至块行变换？
+\end{Question}
+
+\begin{Definition}[块初等变换]\label{块初等变换}
+    设 \(\Omega_1,\dots,\Omega_r\) 是 \(\{1,\dots,k\}\) 的有序分割，在 \(k\) 行（列）的矩阵上引入下列三类变换：
+
+    ① \(\mathcal H_{\bar{i}\bar{j}}^T\)（\(\mathcal L_{\bar{i}\bar{j}}^T\)）：将矩阵之 \(\bar{i}\) 块行（列）左（右）乘矩阵 \(T\) 加至 \(\bar{j}\) 块行（列）……
+
+    （其余两类变换在下一页。）
+\end{Definition}
+
+② \(\mathcal H_{\bar{i}\bar{j}}\)（\(\mathcal L_{\bar{i}\bar{j}}\)）：互换第 \(\bar{i}\) 块行（列）与 \(\bar{j}\) 块行（列）的位置（\(i\neq j\)）。
+
+③ \(\mathcal H_{\bar{i}}^V\)（\(\mathcal L_{\bar{i}}^V\)）：将矩阵第 \(\bar{i}\) 块行（列）左（右）乘以可逆矩阵 \(V\)。
+
+\begin{Proposition}\label{块初等行变换的分解}
+    第一、二类初等块行变换对矩阵的作用，等价于若干同类的初等行变换依次作用。
+\end{Proposition}
+\begin{proof}
+    设 \(\bar{\mathcal P}=\mathcal H_{\bar{i}\bar{j}}^T\)。依定义，
+    \[
+        \bar{\mathcal P}(A)\begin{pmatrix}\bar{k}\\\Gamma\end{pmatrix}=
+        \begin{cases}
+            A\begin{pmatrix}\bar{k}\\\Gamma\end{pmatrix}, & k\neq j,\\[2pt]
+            A\begin{pmatrix}\bar{k}\\\Gamma\end{pmatrix}+TA\begin{pmatrix}\bar{i}\\\Gamma\end{pmatrix}, & k=j.
+        \end{cases}
+    \]
+    设 \(A\begin{pmatrix}\bar{i}\\\Gamma\end{pmatrix}\) 的行向量为 \(\alpha_{i_1},\dots,\alpha_{i_k}\)，\(A\begin{pmatrix}\bar{j}\\\Gamma\end{pmatrix}\) 的行向量为 \(\alpha_{j_1},\dots,\alpha_{j_l}\)，且
+    \[
+        T=(t_{pq})\in M_{l\times k}(\K).
+    \]
+    则新块行 \(j\) 的各行为
+    \[
+        \begin{pmatrix}
+            \alpha_{j_1}+\sum_{s=1}^{k}t_{1s}\alpha_{i_s}\\
+            \vdots\\
+            \alpha_{j_l}+\sum_{s=1}^{k}t_{ls}\alpha_{i_s}
+        \end{pmatrix}
+        \xrightarrow{\text{依次施行}}
+        \begin{array}{l}
+            \mathcal H_{i_1j_1}^{t_{11}},\mathcal H_{i_2j_1}^{t_{12}},\dots,\mathcal H_{i_kj_1}^{t_{1k}};\\
+            \mathcal H_{i_1j_2}^{t_{21}},\dots,\mathcal H_{i_kj_2}^{t_{2k}};\\
+            \cdots\\
+            \mathcal H_{i_1j_l}^{t_{l1}},\dots,\mathcal H_{i_kj_l}^{t_{lk}}.
+        \end{array}
+    \]
+    第一类得证。
+
+    第二类：受\hyperref[冒泡排序]{Remark~\ref{冒泡排序}}的启发，设块行 \(i\) 在块行 \(j\) 上方，记这两块的行分别为 \(a_1,\dots,a_k\) 与 \(b_1,\dots,b_l\)，二者之间的块行为 \(c_1,\dots,c_m\)。用 \((x,y)\) 表示互换当前相邻的两行 \(x,y\)（即一次第二类初等行变换）。
+
+    先将 \(A\) 逐行下移穿过 \(C\)：
+    \[
+        (a_k,c_1),(a_k,c_2),\dots,(a_k,c_m);\quad
+        (a_{k-1},c_1),\dots,(a_{k-1},c_m);\quad\dots;\quad
+        (a_1,c_1),\dots,(a_1,c_m),
+    \]
+    排列由 \(ACB\) 变为 \(CAB\)。
+
+    再将 \(B\) 逐行上移穿过 \(A\)：
+    \[
+        (b_1,a_k),(b_1,a_{k-1}),\dots,(b_1,a_1);\quad
+        (b_2,a_k),\dots,(b_2,a_1);\quad\dots;\quad
+        (b_l,a_k),\dots,(b_l,a_1),
+    \]
+    排列由 \(CAB\) 变为 \(CBA\)。
+
+    最后将 \(B\) 逐行上移穿过 \(C\)：
+    \[
+        (b_1,c_m),(b_1,c_{m-1}),\dots,(b_1,c_1);\quad
+        (b_2,c_m),\dots,(b_2,c_1);\quad\dots;\quad
+        (b_l,c_m),\dots,(b_l,c_1),
+    \]
+    排列由 \(CBA\) 变为 \(BCA\)。
+
+    每一步都是相邻两行的互换，故第二类块行变换可分解为若干第二类初等行变换。
+\end{proof}
+
+\begin{Proposition}\label{块初等行变换的矩阵表示}
+    设 \(\bar{\mathcal P}\) 为初等块行变换，则
+    \[
+        \bar{\mathcal P}(A)=\bar{\mathcal P}(I)A.
+    \]
+\end{Proposition}
+\begin{proof}
+    若 \(\bar{\mathcal P}\) 为第一、二类块行变换，则存在若干初等行变换 \(\mathcal P_1,\dots,\mathcal P_k\)，使 \(A\) 与 \(I\) 依次经此作用得到 \(\bar{\mathcal P}(A)\)、\(\bar{\mathcal P}(I)\)。令 \(P_i=\mathcal P_i(I)\)，则
+    \[
+        \bar{\mathcal P}(A)=P_kP_{k-1}\cdots P_1A,\qquad
+        \bar{\mathcal P}(I)=P_kP_{k-1}\cdots P_1I=P_kP_{k-1}\cdots P_1.
+    \]
+    从而 \(\bar{\mathcal P}(A)=\bar{\mathcal P}(I)A\)。
+
+    若 \(\bar{\mathcal P}=\mathcal H_{\bar{i}}^V\) 为第三类块行变换，设 \(V\in M_{s_i}(\K)\) 可逆。则
+    \[
+        \bar{\mathcal P}(I)=
+        \begin{pmatrix}
+            I_{s_1} & & & \\
+            & \ddots & & \\
+            & & V & \\
+            & & & \ddots & \\
+            & & & & I_{s_r}
+        \end{pmatrix},
+    \]
+    其中 \(V\) 位于第 \(i\) 个对角块。于是 \(\bar{\mathcal P}(I)A\) 的第 \(i\) 块行为 \(VA\begin{pmatrix}\bar{i}\\\Gamma\end{pmatrix}\)，其余块行不变；这正是 \(\bar{\mathcal P}(A)\)。故 \(\bar{\mathcal P}(A)=\bar{\mathcal P}(I)A\)。
+\end{proof}
+
+\begin{Remark}
+    上文讨论的块行变换也可以直接拓展到块列变换。
+\end{Remark}
+
+\begin{Example}[]\label{乘积行列式的块矩阵证明}
+    设 \(A,B\in M_n(\K)\)，
+    \[
+        G=\begin{pmatrix}I_n&A\\B&0\end{pmatrix}.
+    \]
+    对 \(G\) 作块行变换 \(\mathcal H_{\bar{1}\bar{2}}^{-B}\)，得
+    \[
+        \mathcal H_{\bar{1}\bar{2}}^{-B}(G)=\begin{pmatrix}I_n&A\\0&-BA\end{pmatrix}.
+    \]
+    记 \(H=\mathcal H_{\bar{1}\bar{2}}^{-B}(G)\)。左侧按后 \(n\) 列展开：
+    \[
+        |G|=(-1)^{n(2n+1)}|A||B|=(-1)^n|A||B|;
+    \]
+    右侧为块上三角，
+    \[
+        |H|=|I_n|\cdot|-BA|=(-1)^n|BA|.
+    \]
+    由 \(|G|=|H|\)，得
+    \[
+        |BA|=|A||B|.
+    \]
+    这也是 \(\det(AB)=\det(A)\det(B)\) 的另一证法。
+\end{Example}
+
+\begin{Example}[]\label{分块行列式恒等式}
+    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times s}(\K)\)，则
+    \[
+        |I_n-BA|=|I_s-AB|.
+    \]
+\end{Example}
+\begin{proof}
+    设
+    \[
+        G=\begin{pmatrix}I_s&A\\B&I_n\end{pmatrix}.
+    \]
+    作块行变换 \(\mathcal H_{\bar{1}\bar{2}}^{-B}\)，得
+    \[
+        \mathcal H_{\bar{1}\bar{2}}^{-B}(G)=\begin{pmatrix}I_s&A\\0&I_n-BA\end{pmatrix};
+    \]
+    作块行变换 \(\mathcal H_{\bar{2}\bar{1}}^{-A}\)，得
+    \[
+        \mathcal H_{\bar{2}\bar{1}}^{-A}(G)=\begin{pmatrix}I_s-AB&0\\B&I_n\end{pmatrix}.
+    \]
+    块行变换不改变行列式，故
+    \[
+        |I_n-BA|
+        =\left|\mathcal H_{\bar{1}\bar{2}}^{-B}(G)\right|
+        =|G|
+        =\left|\mathcal H_{\bar{2}\bar{1}}^{-A}(G)\right|
+        =|I_s-AB|.
+    \]
+\end{proof}

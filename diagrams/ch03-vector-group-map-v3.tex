@@ -1,0 +1,153 @@
+% v3 骨架：单个向量 / 表出 / 向量组 / 线性空间
+% 只画骨架，不填 55 个刻画；不覆盖 v1、v2。
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[fontset=windows]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\begin{document}
+\begin{tikzpicture}[
+  layer/.style={draw=gray!45, dashed, rounded corners=6pt, fill=blue!2},
+  node/.style={draw=blue!50!black, fill=white, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  core/.style={node, draw=orange!60!black, fill=orange!8, thick},
+  small/.style={node, font=\scriptsize, minimum height=7mm},
+  tinybox/.style={draw=gray!50, fill=gray!3, dashed, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=3pt},
+  edge/.style={-{Stealth[length=2mm]}, thick, draw=blue!60},
+  both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=blue!60},
+  thm/.style={-{Stealth[length=2mm]}, thick, draw=red!65},
+  dsh/.style={-{Stealth[length=2mm]}, thick, dashed, draw=gray!65},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+]
+
+% ================= 线性空间 =================
+\draw[layer] (-9,0.2) rectangle (9,-8.0);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-8.8,0.1) {线性空间（簇）};
+
+\node[node] (span) at (-4.5,-2.6) {生成空间 \(\langle W\rangle\)};
+\node[node] (sub)  at (4.5,-2.6)  {子空间};
+\node[small] (basis) at (2.2,-5.4) {基};
+\node[small] (dim)   at (6.8,-5.4) {维数};
+
+\draw[edge] (span) to[bend left=16] node[lab,above] {显然：生成空间是子空间} (sub);
+\draw[thm]  (sub)  to[bend left=16] node[lab,below] {需证：取基/自身张成} (span);
+\draw[edge] (sub) -- node[lab,right] {属性} (basis);
+\draw[edge] (sub) -- node[lab,right] {属性} (dim);
+
+% ================= 向量组 =================
+\draw[layer] (-9,-9.0) rectangle (9,-16.4);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-8.8,-9.1) {向量组（簇）};
+
+\node[small] (expr) at (0,-9.9) {线性表出};
+\node[node] (dep) at (-6,-12.0) {线性相关};
+\node[node] (max) at (0,-12.0)  {极大无关组};
+\node[node] (ind) at (6,-12.0)  {线性无关};
+\node[tinybox] (eqcard) at (0,-13.8) {任意极大组等势};
+\node[core] (rank) at (0,-15.5) {秩 = 向量组的信息量/不变量};
+
+\draw[dsh] (dep) -- node[lab,above] {删冗余} (max);
+\draw[dsh] (max) -- node[lab,above] {扩充} (ind);
+\draw[dsh] (expr.west) -- node[lab,left] {另一种表示} (dep.north);
+\draw[dsh] (expr.east) -- node[lab,right] {另一种表示} (ind.north);
+\draw[thm] (expr) -- node[lab,right] {表出问题} (max.north);
+\draw[edge] (max) -- node[lab,right] {等势} (eqcard);
+\draw[edge] (eqcard) -- node[lab,right] {良定义} (rank);
+
+% rank 的工具用法（虚线侧枝）
+\draw[dsh] (rank.west) -- node[lab,left] {\(|\Phi|>\rank\)} (dep.south);
+\draw[dsh] (rank.east) -- node[lab,right] {\(|\Phi|=\rank\)} (ind.south);
+
+% ================= 表出 =================
+\draw[layer] (-9,-17.4) rectangle (9,-24.4);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-8.8,-17.5) {表出（簇，底层语法）};
+
+\node[node, text width=5.6cm] (vecExpr) at (-4.2,-18.8)
+  {向量表出：\(\gamma\) 可由 \(W\) 表出 \(\iff\gamma\in\langle W\rangle\)};
+\node[node, text width=4.6cm] (grpExpr) at (4.2,-18.8)
+  {组间表出：\(W_1\) 由 \(W_2\) 表出\\（预序：自反、传递）};
+\node[small] (equiv) at (4.2,-21.0) {等价：互相表出};
+\node[node, text width=7.2cm, font=\scriptsize] (uniq) at (-1.8,-22.5)
+  {表出唯一：\\
+   组内：某向量可由其余表出 \(\iff\) 相关；\\
+   空间内：\(\langle W\rangle\) 中唯一表出 \(\iff\) 无关 + 张成；\\
+   组间：\(W_1\) 由 \(W_2\) 表出};
+
+\draw[dsh] (vecExpr) -- node[lab,above] {单点组} (grpExpr);
+\draw[edge] (grpExpr) -- node[lab,right] {对称化} (equiv);
+\draw[edge] (vecExpr) -- node[lab,left] {空间内} (uniq);
+\draw[edge] (grpExpr) -- node[lab,right] {组间} (uniq);
+
+% ================= 单个向量 =================
+\draw[layer] (-9,-25.4) rectangle (9,-28.8);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-8.8,-25.5) {单个向量（底层对象）};
+
+\node[small] (vec) at (-4.5,-27.0) {向量 \(\gamma=(c_1,\dots,c_n)^T\) / 分量};
+\node[small] (zero) at (2.0,-27.0) {零向量 / 非零向量};
+\node[small] (veq) at (6.6,-27.0) {向量相等（逐分量）};
+
+\draw[dsh] (vec) -- node[lab,above] {特例} (zero);
+\draw[dsh] (vec) -- node[lab,above] {逐分量} (veq);
+
+% ================= 跨层主关系 =================
+% 单个向量 -> 表出
+\draw[edge] (vec.north) -- (-7.0,-26.1) -- (-7.0,-19.4) --
+  node[lab,right] {被表出的对象} (vecExpr.south);
+
+% 表出 -> 向量组（动机）
+\draw[thm] (vecExpr.north) -- (-4.2,-16.9) -- (0,-16.9) --
+  node[lab,right] {动机：表出 \(\to\) 组内结构} (expr.south);
+
+% 向量组 -> 线性空间：三条对应
+\draw[edge] (expr.west) -- (-7.5,-9.9) -- (-7.5,-3.1) --
+  node[lab,left] {所有线性组合（有限\(\to\)无限）} (span.south west);
+
+\draw[thm] (max.north) -- (-2.0,-11.6) -- (-2.0,-3.1) --
+  node[lab,left] {相对性：\(\langle\Phi\rangle=\langle W\rangle\)} (span.south);
+
+\draw[edge] (max.north) -- (1.0,-11.6) -- (1.0,-5.9) --
+  node[lab,right] {对应} (basis.south);
+
+\draw[edge] (rank.east) -- (5.0,-15.5) -- (5.0,-5.9) --
+  node[lab,right] {对应} (dim.south);
+
+% 表出 -> 生成空间：成员 / 包含 / 相等
+\draw[edge] (vecExpr.west) -- (-10.5,-18.8) -- (-10.5,-2.6) --
+  node[lab,left] {成员：\(\gamma\in\langle W\rangle\)} (span.west);
+
+\draw[edge] (equiv.east) -- (10.5,-21.0) -- (10.5,-8.5) --
+  (-4.5,-8.5) -- node[lab,right] {包含 / 相等} (span.south);
+
+% 表出唯一 -> 三处
+\draw[dsh] (uniq.west) -- (-8.5,-22.5) -- (-8.5,-12.0) --
+  node[lab,left] {组内 \(\iff\) 相关} (dep.south);
+
+\draw[dsh] (uniq.east) -- (8.0,-22.5) -- (8.0,-12.0) --
+  node[lab,right] {空间内 \(\iff\) 无关+张成} (ind.south);
+
+\draw[dsh] (uniq.north east) to[bend left=10]
+  node[lab,right] {组间} (equiv.south);
+
+% 单个向量 -> 表出唯一（系数向量）
+\draw[dsh] (vec.west) -- (-9.8,-27.0) -- (-9.8,-22.5) --
+  node[lab,left] {系数向量} (uniq.west);
+
+% ================= 边缘概念 =================
+\node[tinybox] (short) at (-12.4,-12.0) {缩短 / 延伸};
+\node[tinybox] (det)   at (12.4,-12.0) {行列式判据};
+
+\draw[dsh] (short) to[bend left=18] node[lab,above] {相关/无关稳定} (dep.west);
+\draw[dsh] (short) to[bend right=28] (ind.west);
+
+\draw[dsh] (det) to[bend left=18] node[lab,above] {方阵特例} (ind.east);
+\draw[dsh] (det) to[bend right=28] (dep.east);
+
+% ================= 图例 =================
+\node[font=\scriptsize, anchor=west, align=left] at (-12.2,-30.2)
+  {蓝实线：定义 / 对应；红实线：需证 / 定理；灰虚线：动机 / 工具 / 边缘。\\
+   本图只画骨架，未填 55 个刻画。};
+\end{tikzpicture}
+\end{document}

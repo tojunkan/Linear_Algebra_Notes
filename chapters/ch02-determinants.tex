@@ -1,0 +1,1562 @@
+% chapters/ch02-determinants.tex
+
+\newpage
+
+\section{行列式}
+
+\subsection{行列式的引入}
+
+上一章的结尾我们发现，线性方程组，根据其对应系数矩阵化为阶梯型后的样式，实际上可以分为四类。但最终解方程的基本情况实际上是第一类。这说明我们可以先聚焦于研究\(n=s\)的方程进行研究。
+\begin{Example}[引例 1]\label{引例1}
+    考察方程组
+    \[
+        \begin{cases}
+            a_{11}x = -a_{12}, \\
+            a_{21}x = -a_{22},
+        \end{cases} \quad (a_{11} \neq 0).
+    \]
+    考察初等变换 \(\mathcal{H}_1^{a_{21}}, \mathcal{H}_{2}^{a_{11}}\) 作用后：
+    \[
+        \begin{cases}
+            a_{11}a_{21}x = -a_{12}a_{21}, \\
+            a_{11}a_{21}x = -a_{22}a_{11}.
+        \end{cases}
+    \]
+    通过\(\mathcal{H}_{21}^{-1}\)消元得：
+    \[
+        \begin{cases}
+            a_{21}a_{11}x &= -a_{22}a_{11}\\
+            0 &= a_{11}a_{22} - a_{12}a_{21}
+        \end{cases}
+    \]
+    若 \(a_{11}a_{22} - a_{12}a_{21} \neq 0\)，则无解；否则 \(x = -\frac{a_{12}}{a_{11}} = -\frac{a_{22}}{a_{21}}\) 为唯一解。
+    
+    也就是说方程是否有解取决于值\(a_{11}a_{22} - a_{12}a_{21}\)，不妨将其记为
+    \[
+        \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}.
+    \]
+\end{Example}
+
+\begin{Example}[引例 2]\label{引例2}
+    考察
+    \[
+        E: \begin{cases}
+            a_{11}x_1 + a_{12}x_2 = a_{13}, \\
+            a_{21}x_1 + a_{22}x_2 = a_{23}, \\
+            a_{31}x_1 + a_{32}x_2 = a_{33}.
+        \end{cases}
+    \]
+    在宽泛假定下（即前 \(n-1\) 个方程没有“冗余”的情况），经若干初等变换，得
+    \[
+        0 = (a_{11}a_{22} - a_{12}a_{21})a_{33} - (a_{11}a_{32} - a_{12}a_{31})a_{23} + (a_{21}a_{32} - a_{22}a_{31})a_{13}.
+    \]
+    在此假定下，其有解之必要条件为上式右端等于 \(0\)，即
+    \[
+        \begin{vmatrix}
+            a_{11} & a_{12} & a_{13} \\
+            a_{21} & a_{22} & a_{23} \\
+            a_{31} & a_{32} & a_{33}
+        \end{vmatrix} = 0.
+    \]
+    由此引出了 \(n+1\) 个方程 \(n\) 个变量的性质。
+\end{Example}
+
+\begin{Remark}
+    引例 2 中的“宽泛假定”仅仅是为了严谨性打一个补丁。后续我们将证明，这个假定实际上是多余的（详见后文的 \hyperref[宽泛假定]{Proposition~\ref{宽泛假定}}）。
+\end{Remark}
+
+\begin{Example}[引例 3]\label{引例3}
+    对于线性方程组
+    \[
+        E: \begin{cases}
+            a_{11}x_1 + a_{12}x_2 + a_{13}x_3 = b_1, \\
+            a_{21}x_1 + a_{22}x_2 + a_{23}x_3 = b_2, \\
+            a_{31}x_1 + a_{32}x_2 + a_{33}x_3 = b_3.
+        \end{cases}
+    \]
+    先假定有解：\(\vec{x} = (c_1, c_2, c_3)^T\)。代入 \(x_3 = c_3\) 得：
+    \[
+        E' = \begin{cases}
+            a_{11}x_1 + a_{12}x_2 = A_{13}, \\
+            a_{21}x_1 + a_{22}x_2 = A_{23}, \\
+            a_{31}x_1 + a_{32}x_2 = A_{33},
+        \end{cases}
+    \]
+    其中 \(A_{13} = b_1 - a_{13}c_3, A_{23} = b_2 - a_{23}c_3, A_{33} = b_3 - a_{33}c_3\)。
+    由引例 2 知，只有当
+    \[
+        \begin{vmatrix}
+            a_{11} & a_{12} & A_{13} \\
+            a_{21} & a_{22} & A_{23} \\
+            a_{31} & a_{32} & A_{33}
+        \end{vmatrix} = 0
+    \]
+    时才有解。将 \(A_{i3}\) 代入，并且有：
+    \[
+        \begin{vmatrix}
+            a_{11} & a_{12} & b_1 - a_{13}c_3 \\
+            a_{21} & a_{22} & b_2 - a_{23}c_3 \\
+            a_{31} & a_{32} & b_3 - a_{33}c_3
+        \end{vmatrix}
+        =
+        \begin{vmatrix}
+            a_{11} & a_{12} & b_1 \\
+            a_{21} & a_{22} & b_2 \\
+            a_{31} & a_{32} & b_3
+        \end{vmatrix}
+        - c_3 \begin{vmatrix}
+            a_{11} & a_{12} & a_{13} \\
+            a_{21} & a_{22} & a_{23} \\
+            a_{31} & a_{32} & a_{33}
+        \end{vmatrix} = 0.
+    \]
+    （将\(c\)拆出这一步可以通过展开验证）。
+    
+    记 \[
+        \Delta = \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}\ \Delta_1 = \begin{vmatrix} b_1 & a_{12} & a_{13} \\ b_2 & a_{22} & a_{23} \\ b_3 & a_{32} & a_{33} \end{vmatrix} 
+        \Delta_2 = \begin{vmatrix} a_{11} & b_1 & a_{13} \\ a_{21} & b_2 & a_{23} \\ a_{31} & b_3 & a_{33} \end{vmatrix} \Delta_3 = \begin{vmatrix} a_{11} & a_{12} & b_1 \\ a_{21} & a_{22} & b_2 \\ a_{31} & a_{32} & b_3 \end{vmatrix}
+    \]
+    则 \(c_3 = \frac{\Delta_3}{\Delta}\)。同理有 \(c_1 = \frac{\Delta_1}{\Delta}, c_2 = \frac{\Delta_2}{\Delta}\)。
+
+    也就是说，我们通过假定解向量存在的前提，可以从中推得每个解的具体值。
+\end{Example}
+
+实际上我们之前封装的这一个量，就是本章重要的行列式。
+
+\subsection{求和、映射与排列}
+
+\begin{Convention}
+    \leavevmode
+    \begin{itemize}
+        \item 本章中，记 \(N = \{1, 2, \dots, n\}\)。
+    
+        \item 记 \(I\) 为集合，且 \(\forall i \in I, A_i\) 为集合，则\(\bigcup\limits_{i \in I} A_i\) 为广义并，即遍历所有 \(I\) 中 \(i\)，将 \(A_i\) 所有元素拼成的集合。
+    
+        \item 设 \(|I| < \infty, a_i \in \mathbb{K}\)（数域可定义加法），符号 \(\sum\limits_{i \in I} a_i\) 即遍历 \(I\) 中元素时 \(a_i\) 之和（不依赖顺序）。
+
+        \item 记 \(|A|, |B| < \infty\)，设\((i,j) \in A \times B\)，\(a_{(i,j)}\)简记为\(a_{ij}\)。
+
+    \end{itemize}
+\end{Convention}
+
+\begin{Proposition}[求和与分部求和]
+    记 \(|I| < \infty, |A_i| < \infty\)，且 \(A_i \cap A_j = \varnothing (i \neq j)\)，令 \(A = \bigcup_{i \in I} A_i\)，则 \(\sum\limits_{\alpha \in A} a_\alpha = \sum\limits_{i \in I} \sum\limits_{\alpha \in A_i} a_\alpha\)。
+\end{Proposition}
+
+\begin{Proposition}[求和顺序交换]
+        记 \(|A|, |B| < \infty\)，则 \(\sum\limits_{\alpha \in A \times B} a_\alpha = \sum\limits_{i \in B} \sum\limits_{j \in A} a_{ij} = \sum\limits_{j \in A} \sum\limits_{i \in B} a_{ij}\)。
+\end{Proposition}
+
+%TODO:写一些示意图
+
+\begin{Proposition}
+    若 \(f\) 为 \(A\) 上的变换，\(A\) 为有限集，若 \(f\) 为单射，则 \(f\) 同时必为满射；反之亦然。
+\end{Proposition}
+
+%TODO:示意图
+
+\begin{proof}
+    此命题实质上可以用抽屉原理证明。
+
+    设 \(f:A\to A\)。
+    \textbf{先证：若 \(f\) 为单射，则 \(f\) 为满射。}
+
+    因为 \(f\) 是单射，所以对任意 \(x,y\in A\)，若 \(x\neq y\)，则 \(f(x)\neq f(y)\)。因此 \(A\) 中不同元素在 \(f\) 下的像也互不相同，故像集 \(f(A)\) 的元素个数与 \(A\) 的元素个数相同，即
+    \[
+        \abs{f(A)}=\abs{A}.
+    \]
+    另一方面，显然有
+    \[
+        f(A)\subseteq A.
+    \]
+    由于 \(A\) 是有限集，且 \(f(A)\) 与 \(A\) 元素个数相同，故必有
+    \[
+        f(A)=A.
+    \]
+    这正是说 \(f\) 是满射。
+
+    \textbf{再证：若 \(f\) 为满射，则 \(f\) 为单射。}
+
+    因为 \(f\) 是满射，所以
+    \[
+        f(A)=A,
+    \]
+    从而
+    \[
+        \abs{f(A)}=\abs{A}.
+    \]
+    若 \(f\) 不是单射，则存在 \(x,y\in A\)，\(x\neq y\)，但
+    \[
+        f(x)=f(y).
+    \]
+    也就是说，\(A\) 中至少有两个不同元素被映到同一个元素。由抽屉原理，\(A\) 的 \(\abs{A}\) 个元素经过 \(f\) 后，其像集至多只有 \(\abs{A}-1\) 个不同元素，即
+    \[
+        \abs{f(A)}\le \abs{A}-1,
+    \]
+    这与 \(\abs{f(A)}=\abs{A}\) 矛盾。因此 \(f\) 必为单射。
+
+    综上，对于有限集 \(A\) 上的变换 \(f:A\to A\)，有
+    \[
+        f\text{ 是单射}
+        \iff
+        f\text{ 是满射}
+        \iff
+        f\text{ 是双射}.
+    \]
+\end{proof}
+
+\begin{Remark}
+    某种程度上，这是有限集合和无限集合的本质区别。
+\end{Remark}
+
+\begin{Proposition}[重排的求和]
+    设在有限集\(A\)上，有映射\(f:A \to A, \alpha \mapsto f(\alpha)\)，且\(f\)为单/满/双射，那么有
+    \[
+        \sum\limits_{\alpha \in A} a_\alpha = \sum\limits_{\alpha \in A} a_{f(\alpha)}= \sum\limits_{f(\alpha) \in A} a_{\alpha}= \sum\limits_{f(\alpha) \in A} a_{f(\alpha)}
+    \]
+\end{Proposition}
+
+%TODO:示意图
+
+\begin{proof}
+    此命题实质上说明双射是一种重排，即只改变了求和的次序。因而求和结果不变。
+    
+    将\(A\)中各元素编号。
+    \[
+        A=\{\alpha_1,\alpha_2,\dots,\alpha_n\}.
+    \]
+    由于 \(f\) 是双射，像集
+    \[
+        \{f(\alpha_1),f(\alpha_2),\dots,f(\alpha_n)\}
+    \]
+    恰好也是 \(A\)，并且每个元素恰好出现一次，即 \((f(\alpha_1),\dots,f(\alpha_n))\) 是 \((\alpha_1,\dots,\alpha_n)\) 的一个重排。于是
+    \[
+        \sum_{\alpha\in A}a_{f(\alpha)}
+        =\sum_{i=1}^n a_{f(\alpha_i)}
+        =\sum_{i=1}^n a_{\alpha_i}
+        =\sum_{\alpha\in A}a_\alpha.
+    \]
+    这里用到了有限和与求和次序无关，即加法的交换律。
+    
+    又因为 \(f(\alpha)\in A\) 恒成立，所以
+    \[
+        \sum_{f(\alpha)\in A}a_\alpha
+        =\sum_{\alpha\in A}a_\alpha,
+        \qquad
+        \sum_{f(\alpha)\in A}a_{f(\alpha)}
+        =\sum_{\alpha\in A}a_{f(\alpha)}.
+    \]
+    结合上式即得
+    \[
+        \sum_{\alpha\in A}a_\alpha
+        =\sum_{\alpha\in A}a_{f(\alpha)}
+        =\sum_{f(\alpha)\in A}a_\alpha
+        =\sum_{f(\alpha)\in A}a_{f(\alpha)}.
+    \]
+\end{proof}
+
+\begin{Definition}[排列与全排列]
+    设 \(X\) 为一集合，取 \(X\) 中 \(n\) 个元素 \(x_1, x_2, \dots, x_n\)（不必互异），排成有序序列 \(x_1, x_2, \dots, x_n\) 称为 \(X\) 上 \(n\) 元排列。\\
+    \(X\) 上所有 \(n\) 元排列组成的集合记为 \(X^n\)。\\
+    其中若 \(|X| = n\)，且 \(x_1, x_2, \dots, x_n\) 互异，则称其为全排列。全排列之集记为 \(P(X)\)，且 \(|P(X)| = n!\)。
+\end{Definition}
+
+
+
+\subsection{对换与逆序数}
+
+\begin{Definition}[对换与邻接对换]
+    记 
+    \[
+        \mathcal{P}_{ij}: X^n \to X^n, x_1 \dots x_i \dots x_j \dots x_n \mapsto x_1 \dots x_j \dots x_i \dots x_n
+    \]
+    称为对换。
+    其中 \(|i - j| = 1\) 时为邻接对换。
+\end{Definition}
+
+\begin{Proposition}
+    记 \(\sigma\) 为 \(X\) 上一个 \(n\) 元排列，\(\mathcal{P}_{ij}\) 为 \(X^n\) 上对换，若 \(|i - j| = s\)，则 \(\mathcal{P}_{ij}\) 可分解为 \(2s-1\) 个邻接对换，使得 \((\mathcal{P}_{s, s-1} \circ \dots \circ \mathcal{P}_{i, i+1})(\sigma) = \mathcal{P}_{ij}(\sigma)\)。
+\end{Proposition}
+
+\begin{proof}
+    直接进行构造即可。
+
+    
+    不妨认为\(i < j\)。用图示来说即：
+        \[
+        \begin{tikzpicture}[x=1.35cm, y=1cm, >=Stealth]
+            % ===== 第一行：原始排列 =====
+            \node (A0)  at (0,0)  {$x_1$};
+            \node (A1)  at (1,0)  {$\cdots$};
+            \node (A2)  at (2,0)  {$x_{i-1}$};
+            \node (A3)  at (3,0)  {$x_i$};
+            \node (A4)  at (4,0)  {$x_{i+1}$};
+            \node (A5)  at (5,0)  {$\cdots$};
+            \node (A6)  at (6,0)  {$x_{j-1}$};
+            \node (A7)  at (7,0)  {$x_j$};
+            \node (A8)  at (8,0)  {$x_{j+1}$};
+            \node (A9)  at (9,0)  {$\cdots$};
+            \node (A10) at (10,0) {$x_n$};
+        
+            % ===== 第一段：s 个邻接对换，把 x_i 右移到第 j 位 =====
+            \draw[->, thick, bend left=40]
+                (A3.north) to node[above, font=\small] {$\mathcal{P}_{ii+1}$} (A4.north);
+            \draw[->, thick, bend left=40]
+                (A4.north) to node[above, font=\small] {$\mathcal{P}_{i+1i+2}$} (A5.north);
+            \node at (5.5,0.9) {$\cdots$};
+            \draw[->, thick, bend left=40]
+                (A6.north) to node[above, font=\small] {$\mathcal{P}_{j-1j}$} (A7.north);
+            \node at (5,-0.8) {共 \(s=j-i\) 个邻接对换};
+        
+            % ===== 向下箭头：第一行到第二行 =====
+            \draw[->, thick] (8.5,-0.4) -- (8.5,-2.6);
+            \node[right, font=\small] at (8.6,-1.5) {第一段作用后};
+        
+            % ===== 第二行：x_i 已到第 j 位，x_j 在第 j-1 位 =====
+            \node (B0)  at (0,-3)  {$x_1$};
+            \node (B1)  at (1,-3)  {$\cdots$};
+            \node (B2)  at (2,-3)  {$x_{i-1}$};
+            \node (B3)  at (3,-3)  {$x_{i+1}$};
+            \node (B4)  at (4,-3)  {$\cdots$};
+            \node (B5)  at (5,-3)  {$x_{j-1}$};
+            \node (B6)  at (6,-3)  {$x_j$};
+            \node (B7)  at (7,-3)  {$x_i$};
+            \node (B8)  at (8,-3)  {$x_{j+1}$};
+            \node (B9)  at (9,-3)  {$\cdots$};
+            \node (B10) at (10,-3) {$x_n$};
+        
+            % ===== 第二段：s-1 个反向邻接对换，把 x_j 左移到第 i 位 =====
+            \draw[->, thick, bend right=40]
+                (B6.north) to node[above, font=\small] {$\mathcal{P}_{j-1j-2}$} (B5.north);
+            \node at (4.5,-2.1) {$\cdots$};
+            \draw[->, thick, bend right=40]
+                (B4.north) to node[above, font=\small] {$\mathcal{P}_{i+1i}$} (B3.north);
+            \node at (5,-3.8) {共 \(s-1=j-i-1\) 个邻接对换};
+        
+            % ===== 向下箭头：第二行到第三行 =====
+            \draw[->, thick] (8.5,-3.4) -- (8.5,-5.6);
+            \node[right, font=\small] at (8.6,-4.5) {第二段作用后};
+        
+            % ===== 第三行：交换 i,j 后的排列 =====
+            \node (C0)  at (0,-6)  {$x_1$};
+            \node (C1)  at (1,-6)  {$\cdots$};
+            \node (C2)  at (2,-6)  {$x_{i-1}$};
+            \node (C3)  at (3,-6)  {$x_j$};
+            \node (C4)  at (4,-6)  {$x_{i+1}$};
+            \node (C5)  at (5,-6)  {$\cdots$};
+            \node (C6)  at (6,-6)  {$x_{j-1}$};
+            \node (C7)  at (7,-6)  {$x_i$};
+            \node (C8)  at (8,-6)  {$x_{j+1}$};
+            \node (C9)  at (9,-6)  {$\cdots$};
+            \node (C10) at (10,-6) {$x_n$};
+        \end{tikzpicture}
+    \]
+
+    或者严谨地说，按作用先后依次作如下 \(2s-1\) 个邻接对换：
+    \[
+        \mathcal{P}_{ii+1},\mathcal{P}_{i+1i+2},\dots,\mathcal{P}_{j-1j},
+        \quad
+        \mathcal{P}_{j-1j-2},\mathcal{P}_{j-2 j-3},\dots,\mathcal{P}_{i+1i}.
+    \]
+    其中第一段有
+    \[
+        j-i=s
+    \]
+    个，第二段有
+    \[
+        j-i-1=s-1
+    \]
+    个，故总数为
+    \[
+        s+(s-1)=2s-1.
+    \]
+
+    第一段把 \(x_i\) 逐次右移：
+    \[
+        (x_1,\dots,x_{i-1},x_i,x_{i+1},\dots,x_j,x_{j+1},\dots,x_n)
+    \]
+    变为
+    \[
+        (x_1,\dots,x_{i-1},x_{i+1},\dots,x_j,x_i,x_{j+1},\dots,x_n).
+    \]
+    此时原来的 \(x_j\) 位于第 \(j-1\) 位。第二段再把 \(x_j\) 逐次左移，最终得到
+    \[
+        (x_1,\dots,x_{i-1},x_j,x_{i+1},\dots,x_{j-1},x_i,x_{j+1},\dots,x_n).
+    \]
+    这正是交换第 \(i\) 位与第 \(j\) 位后的结果，即
+    \[
+        \mathcal P_{ij}(\sigma).
+    \]
+\end{proof}
+
+\begin{Definition}[逆序数]
+    设 \(X \subset \mathbb{R}\)（为了保证有序），\(x_1 \dots x_n \in P(X)\)，\(\forall i \in N\)，定义 \(X\) 的子集 \(X_i = \{x_j \mid x_j > x_i, j > i\}\)，记\(\tau_i(\sigma)=\abs{\{k>i\mid x_k>x_i\}}\)。
+    并令 \(\tau(x_1 \dots x_n) = \sum\limits_{i=1}^n |X_i| = \sum\limits_{i=1}^n \tau_i(x_1, x_2, \dots, x_n)\)，记为该排列的逆序数。
+\end{Definition}
+
+\begin{Definition}[奇偶排列]
+    对 \(X \subset \mathbb{R}, \sigma \in P(X)\)，令 \(\varepsilon(\sigma) = (-1)^{\tau(\sigma)}\)。\\
+    当 \(\varepsilon(\sigma) = 1\) 时为偶排列，否则为奇排列。
+\end{Definition}
+
+\begin{Proposition}
+    设 \(X\subset\R\)，\(\sigma=(x_1,\dots,x_n)\in P(X)\)，且\(       \sigma'=\mathcal P_{j,j+1}(\sigma)\)
+    则\(\tau(\sigma')=\tau(\sigma)\pm1\)
+\end{Proposition}
+
+\begin{proof}
+    显然有
+    \[
+        \tau(\sigma)=\sum_{i=1}^n\tau_i(\sigma), \qquad \tau(\sigma')=\sum_{i=1}^n\tau_i(\sigma').
+    \]
+    其中 \(x'_j=x_{j+1}\)，\(x'_{j+1}=x_j\)，其余位置 \(x'_k=x_k\)。
+
+    我们逐项比较 \(\tau_i(\sigma)\) 与 \(\tau_i(\sigma')\)。
+
+    \textbf{情形一：\(i<j\)。}
+    
+    第 \(i\) 位右边的元素集合仍是
+    \[
+        \{x_{i+1},\dots,x_{j-1},x_j,x_{j+1},x_{j+2},\dots,x_n\},
+    \]
+    只是其中 \(x_j\) 与 \(x_{j+1}\) 交换了位置。比较 \(x_k>x_i\) 时，只涉及元素本身，与它们在排列中的先后位置无关，因此 \(x_i\) 右边比它大的元素个数不变：
+    \[
+        \tau_i(\sigma')=\tau_i(\sigma).
+    \]
+
+    \textbf{情形二：\(i>j+1\)。}
+    
+    第 \(i\) 位及其右边的元素完全未动，故
+    \[
+        \tau_i(\sigma')=\tau_i(\sigma).
+    \]
+
+    因此只需计算 \(i=j\) 与 \(i=j+1\) 两项。注意
+    \[
+        \tau_j(\sigma)+\tau_{j+1}(\sigma)
+        =\abs{\{k>j\mid x_k>x_j\}}
+        +\abs{\{k>j+1\mid x_k>x_{j+1}\}},
+    \]
+    而
+    \[
+        \tau_j(\sigma')+\tau_{j+1}(\sigma')
+        =\abs{\{k>j\mid x'_k>x_{j+1}\}}
+        +\abs{\{k>j+1\mid x_k>x_j\}}.
+    \]
+    对每个 \(k>j+1\)，元素 \(x_k\) 在 \(\tau_j+\tau_{j+1}\) 中计数当且仅当
+    \[
+        x_k>x_j\ \text{或}\ x_k>x_{j+1},
+    \]
+    而它在 \(\tau_j(\sigma')+\tau_{j+1}(\sigma')\) 中计数当且仅当
+    \[
+        x_k>x_{j+1}\ \text{或}\ x_k>x_j,
+    \]
+    两者条件完全相同。也就是说，夹在 \(x_j\) 与 \(x_{j+1}\) 之间的数，本来只可能在 \(X_j\) 与 \(X_{j+1}\) 之一中被计数，交换后也仍然只可能在 \(X'_j\) 与 \(X'_{j+1}\) 之一中被计数；尾部每个 \(x_k\) 的贡献不变。
+
+    真正可能变化的只有 \(x_j\) 与 \(x_{j+1}\) 这两个值本身。具体地，
+    \[
+        \tau_j(\sigma)+\tau_{j+1}(\sigma)
+        -\tau_j(\sigma')-\tau_{j+1}(\sigma')
+        =\mathbf 1_{x_{j+1}>x_j}-\mathbf 1_{x_j>x_{j+1}}.
+    \]
+    由于 \(x_j\neq x_{j+1}\)，两个指示函数恰有一个为 \(1\)，另一个为 \(0\)，故
+    \[
+        \tau_j(\sigma)+\tau_{j+1}(\sigma)
+        -\tau_j(\sigma')-\tau_{j+1}(\sigma')
+        =\pm1.
+    \]
+    结合其余各项不变，得
+    \[
+        \tau(\sigma)-\tau(\sigma')=\pm1,
+    \]
+    即
+    \[
+        \tau(\sigma')=\tau(\sigma)\pm1.
+    \]
+    证毕。
+\end{proof}
+
+\begin{Corollary}
+    \leavevmode
+    \begin{enumerate}
+        \item \(\mathcal{P}_{jj+1}\) 改变排列的奇偶性。
+        \item \(\mathcal{P}_{ij}\) 改变排列的奇偶性。
+        \item \(\sigma' = (\mathcal{P}_k \circ \dots \circ \mathcal{P}_1)(\sigma)\)，则 \(\varepsilon(\sigma') = (-1)^k \varepsilon(\sigma)\)。
+    \end{enumerate}
+\end{Corollary}
+
+\begin{Proposition}
+    \(X \subset N\)，\(\abs{X}\ge 2\)，则 \(P(X)\) 中奇、偶排列个数相等。
+\end{Proposition}
+\begin{proof}
+    设奇偶排列组成的集合分别为 \(S_{\text{奇}}, S_{\text{偶}}\)。
+    
+    任取对换 \(\mathcal{P}_{ij}\)，有：
+    \(\mathcal{P}_{ij}: S_{\text{奇}} \to S_{\text{偶}}, \sigma \mapsto \mathcal{P}_{ij}(\sigma)\)。
+    
+    又对于 \(\forall \sigma \in S_{\text{偶}}, \mathcal{P}_{ij}(\sigma) \in S_{\text{奇}}\)，且 \(\mathcal{P}_{ij}(\mathcal{P}_{ij}(\sigma)) = \sigma\)。
+    
+    显然原本不同的两个排列，映射后也不同，因此 \(\mathcal{P}_{ij}\) 为单射。故 \(\mathcal{P}_{ij}\) 为满射。从而 \(\mathcal{P}_{ij}\) 为双射。
+
+    （实际上从上例亦可以看出两次对换相当于恒等变换，即\(\mathcal{P}_{ij} = \mathcal{P}_{ij}^{-1}\)，从而\(\mathcal{P}_{ij}\)为双射）
+    
+    故 \(\abs{S_{\text{奇}}} = \abs{S_{\text{偶}}}\)。
+\end{proof}
+
+\begin{Proposition}[排列的可达性]
+    任意 \(n\) 元排列都可由有限个对换得到；并且若排列 \(\sigma\) 经过 \(m\) 个对换化为 \(\sigma'\)，则
+    \[
+        \varepsilon(\sigma')=(-1)^m\varepsilon(\sigma).
+    \]
+\end{Proposition}
+
+\begin{proof}
+    任意排列都可通过冒泡排序，用有限个邻接对换化为标准排列
+    \[
+        1\,2\,\cdots\,n.
+    \]
+    因此可以通过一系列变换\(\mathcal{P_1}\)和\(\mathcal{P_2}\)分别将序列\(\sigma_1\)和\(\sigma_2\)变换到标准排列。
+    
+    上文知对换本身是“可逆”的，即有逆操作将对换还原原本的状态。因此，直接对\(\sigma_1\)先进行\(\mathcal{P_1}\)再进行\(\mathcal{P_2}\)的逆操作即可得到\(\sigma_2\)。
+
+    反之同理。
+\end{proof}
+
+\begin{Remark}[冒泡排序]\label{冒泡排序}
+    设 \(X=\{x_1<x_2<\cdots<x_n\}\subset\N\)，并记标准升序排列为
+    \[
+        x_1x_2\cdots x_n.
+    \]
+    冒泡排序断言：任意 \(\sigma\in P(X)\) 都可通过有限个邻接对换化为标准升序排列。具体操作可用归纳法描述如下。
+
+    \(n=1\) 时无需任何操作。
+
+    设 \(n\ge2\)，并假设结论对 \(n-1\) 元排列成立。任取
+    \[
+        \sigma=y_1y_2\cdots y_n\in P(X).
+    \]
+    设最大元素 \(x_n\) 在 \(\sigma\) 中位于第 \(k\) 位，即 \(y_k=x_n\)。若 \(k<n\)，依次作邻接对换
+    \[
+        \tau_k,\tau_{k+1},\dots,\tau_{n-1},
+    \]
+    其中 \(\tau_t=\mathcal P_{t,t+1}\)。这一步把 \(x_n\) 逐次与右边的元素交换，直到它到达第 \(n\) 位；若 \(k=n\)，则无需操作。操作后排列形如
+    \[
+        z_1z_2\cdots z_{n-1}x_n,
+    \]
+    其中 \(z_1z_2\cdots z_{n-1}\) 是 \(X\setminus\{x_n\}\) 上的一个排列。
+
+    由归纳假设，对前 \(n-1\) 位继续作有限个邻接对换，可将其化为
+    \[
+        x_1x_2\cdots x_{n-1}.
+    \]
+    于是整个排列化为
+    \[
+        x_1x_2\cdots x_{n-1}x_n.
+    \]
+    因此任意排列都可由有限个邻接对换化为标准升序排列。反过来，将上述操作倒序执行，即可由标准升序排列得到任意排列。
+\end{Remark}
+
+\subsection{行列式的定义}
+
+\begin{Definition}[重排式]
+    设\(x_1,x_2, \cdots ,x_n\)为\(\K\)上\(n\)元排列，若干对换后化为\(x_{i_1},x_{i_2} \cdots ,x_{i_n}\)
+
+    则称乘积\(x_{i_1}x_{i_2} \cdots x_{i_n}\)为乘积\(x_1x_2 \cdots x_n\)为\(\K\)上\(n\)的重排式。
+\end{Definition}
+
+\begin{Remark}
+    应当注意，重排式中的对换作用于乘积的因子位置，而不是其下标。
+\end{Remark}
+
+\begin{Proposition}
+    记 \(a_{i_1 j_1} a_{i_2 j_2} \dots a_{i_n j_n} \in \mathbb{K}\)，其中 \(i_1 i_2 \dots i_n, j_1 j_2 \dots j_n \in P(N)\)。
+    
+    而 \(a_{k_1 l_1} a_{k_2 l_2} \dots a_{k_n l_n}\) 为 \(a_{i_1 j_1} \dots a_{i_n j_n}\) 的重排式。则有
+    \[
+        \varepsilon(i_1 \dots i_n) \varepsilon(j_1 \dots j_n) = \varepsilon(k_1 \dots k_n) \varepsilon(l_1 \dots l_n).
+    \]
+\end{Proposition}
+\begin{proof}
+    重排式中的对换作用于乘积的因子位置，而不是分别独立地重排 \(i\) 序列与 \(j\) 序列。故每个因子 \(a_{i_tj_t}\) 的两个下标绑定在一起，随该因子一起移动。
+
+    因此，有对换 \(\mathcal{P}_1, \mathcal{P}_2, \dots, \mathcal{P}_m\)，使得 \((\mathcal{P}_m \dots \mathcal{P}_2 \mathcal{P}_1)(a_{i_1 j_1} \dots a_{i_n j_n}) = a_{k_1 l_1} \dots a_{k_n l_n}\)。
+    
+    由此知 \((\mathcal{P}_m \dots \mathcal{P}_1)(i_1 \dots i_n) = k_1 \dots k_n\)，且 \((\mathcal{P}_m \dots \mathcal{P}_1)(j_1 \dots j_n) = l_1 \dots l_n\)。
+    
+    因此 \(\varepsilon(i_1 \dots i_n) = (-1)^m \varepsilon(k_1 \dots k_n)\) 且 \(\varepsilon(j_1 \dots j_n) = (-1)^m \varepsilon(l_1 \dots l_n)\)。
+    
+    由 \((-1)^{2m}=1\) 即可得证。
+\end{proof}
+
+\begin{Corollary}
+    \(a_{j_1 1} \dots a_{j_n n}\) 为 \(a_{1 i_1} \dots a_{n i_n}\) 的重排式，则 \(\varepsilon(i_1 \dots i_n) = \varepsilon(j_1 \dots j_n)\)。
+\end{Corollary}
+
+\begin{Definition}[行列式]
+    设 \(A = (a_{ij})_{n \times n} \in M_n(\mathbb{K})\)，式
+    \[
+        \sum\limits_{j_1 \dots j_n \in P(N)} \varepsilon(j_1 \dots j_n) a_{1 j_1} a_{2 j_2} \dots a_{n j_n}
+    \]
+    为 \(A\) 的行列式（的值），记作 \(|A|\)或\(\operatorname{det}(A)\)。
+\end{Definition}
+
+\begin{Proposition}[行/列对称]
+    记 \(A = (a_{ij})_{n \times n} \in M_n(\mathbb{K})\)，则
+    \[
+        |A| = \sum\limits_{i_1 \dots i_n \in P(N)} \varepsilon(i_1 \dots i_n) a_{i_1 1} a_{i_2 2} \dots a_{i_n n}
+    \]
+\end{Proposition}
+\begin{proof}
+    \(\forall i_1 \dots i_n \in P(N)\)，记 \(a_{i_1 1} \dots a_{i_n n}\) 为 \(a_{1 i_1} \dots a_{n i_n}\) 的重排式。
+    令 \(\alpha = i_1 \dots i_n, \alpha' = i'_1 \dots i'_n\)。
+    记 \(b_\alpha = \varepsilon(i_1 \dots i_n) a_{i_1 1} \dots a_{i_n n}\)，\(b_{\alpha'} = \varepsilon(i'_1 \dots i'_n) a_{i'_1 1} \dots a_{i'_n n}\)。
+    可定义 \(f: P(N) \to P(N), \alpha \mapsto \alpha'\)。显然 \(f\) 为单射，而 \(P(N)\) 有限，故 \(f\) 为 \(P(N)\) 上置换。
+    从而有
+    \begin{align*}
+        |A| &= \sum\limits_{i_1 \dots i_n \in P(N)} \varepsilon(i_1 \dots i_n) a_{1 i_1} \dots a_{n i_n} \\
+            &= \sum\limits_{\alpha \in P(N)} b_\alpha = \sum\limits_{\alpha' \in P(N)} b_{\alpha'} \\
+            &= \sum\limits_{j_1 \dots j_n \in P(N)} \varepsilon(j_1 \dots j_n) a_{j_1 1} \dots a_{j_n n}.
+    \end{align*}
+\end{proof}
+
+\begin{Remark}[排列的映射视角]\label{排列的映射视角}
+    另一个视角：在 \(N\) 上的全排列可视为 \(N\) 上的一个双射 \(\sigma\)，即将每个数的位置映射为该位置的值。
+    例如：\(I = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 1 & 4 & 3 \end{pmatrix} \Rightarrow 1 \to 2, 2 \to 1, 3 \to 4, 4 \to 3\)，记所有 \(\sigma\) 集合为 \(S_n\)。
+    在 \(S_n\) 上定义 \(f: S_n \to S_n, \sigma \mapsto \sigma^{-1}\)。这是良定义的，因为每个 \(\sigma\) 均为双射，故逆排列 \(\sigma^{-1}\) 也为排列。而 \(f\) 也是双射（甚至是对合），因为每个 \(\sigma\) 有逆映射与其对应，甚至 \(\sigma^{2}\)为恒等变换。
+    
+    具体到列写而言，\(i_1 i_2 \dots i_n\) 就是这样的一个 \(f\)，只不过是按位置方式写出来。
+\end{Remark}
+
+\subsection{行列式的基本性质}
+
+\begin{Convention}
+    本小节中，记 \(A \in M_n(\mathbb{K})\)，有
+    \[
+        A = \begin{pmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{pmatrix} = (\beta_1, \dots, \beta_n),\quad
+    |A| = \begin{vmatrix} \alpha_1 \\ \vdots \\ \alpha_n \end{vmatrix} = |\beta_1 \dots \beta_n|\]。
+\end{Convention}
+
+
+\begin{Property}[行列等价]
+    \(A \in M_n(\mathbb{K})\)，行列向量为 \(\alpha_1 \dots \alpha_n, \beta_1 \dots \beta_n\)。则
+    \[
+        |A| = \sum\limits_{i_1 \dots i_n \in P(N)} \varepsilon(i_1 \dots i_n) \alpha_{1 i_1} \dots \alpha_{n i_n} = \sum\limits_{j_1 \dots j_n \in P(N)} \varepsilon(j_1 \dots j_n) \beta_{j_1 1} \dots \beta_{j_n n}.
+    \]
+\end{Property}
+
+\begin{Property}[转置]\label{转置性质}
+    \(\forall A \in M_n(\mathbb{K})\)，有 \(|A| = |A^T|\)。
+\end{Property}
+\begin{proof}
+    \(A = (a_{ij})_{n \times n}\)，\(A^T = (b_{ij})_{n \times n}\)，\(\forall i,j \in N\)，有 \(b_{ij} = a_{ji}\)。
+    则
+    \[
+        |A^T| = \sum\limits_{i_1 \dots i_n} \varepsilon(i_1 \dots i_n) b_{1 i_1} \dots b_{n i_n} = \sum\limits_{i_1 \dots i_n} \varepsilon(i_1 \dots i_n) a_{i_1 1} \dots a_{i_n n} = |A|.
+    \]
+\end{proof}
+
+\begin{Property}[数乘]
+    \(A = (\beta_1, \dots, \beta_k, \dots, \beta_n) \in M_n(\mathbb{K})\)，则 \(\forall c \in \mathbb{K}\)，\(|\beta_1 \dots c\beta_k \dots \beta_n| = c|A|\)。
+\end{Property}
+
+\begin{Property}[单行/列线性]
+    \(A = (\beta_1, \dots, \beta_k + \gamma_k, \dots, \beta_n) \in M_n(\mathbb{K})\)，则
+    \[
+        |A| = |\beta_1 \dots \beta_k \dots \beta_n| + |\beta_1 \dots \gamma_k \dots \beta_n|.
+    \]
+    
+\end{Property}
+
+\begin{Property}[交换变号]\label{交换变号}
+    \(A = (\beta_1, \dots, \beta_k, \dots, \beta_l, \dots, \beta_n) \in M_n(\mathbb{K})\)，则
+    \[
+        |\beta_1 \dots \beta_l \dots \beta_k \dots \beta_n| = -|A|.
+    \]
+\end{Property}
+\begin{proof}
+    \begin{align*}
+        |A| &= \sum\limits_{j_1 \dots j_k \dots j_l \dots j_n} \varepsilon(j_1 \dots j_k \dots j_l \dots j_n) \beta_1(j_1) \dots \beta_k(j_k) \dots \beta_l(j_l) \dots \beta_n(j_n) \\
+            &= -\sum\limits_{j_1 \dots j_k \dots j_l \dots j_n} \varepsilon(j_1 \dots j_l \dots j_k \dots j_n) \beta_1(j_1) \dots \beta_l(j_l) \dots \beta_k(j_k) \dots \beta_n(j_n).
+    \end{align*}
+    令 \(\alpha = j_1 \dots j_k \dots j_l \dots j_n\)，\(\alpha' = j_1 \dots j_l \dots j_k \dots j_n\)
+    
+    同时记\(b_{i_1\cdots i_n} = \varepsilon(i_1\cdots i_n) \beta_1(i_1) \dots \beta_n(i_n)\)。显然\(\alpha\)和\(\alpha'\)均可以作为\(b\)的下标。
+    显然有对换 \(\mathcal{P}_{kl}: P(N) \to P(N), \alpha \mapsto \alpha'\) 为 \(P(N)\) 上置换。
+    从而
+    \[
+        |A| = -\sum\limits_{\alpha \in P(N)} b_\alpha = -\sum\limits_{\alpha' \in P(N)} b_{\alpha'} = -|\beta_1 \dots \beta_l \dots \beta_k \dots \beta_n|.
+    \]
+\end{proof}
+
+\begin{Property}\label{重合得0}
+    \(A = (\beta_1 \dots \beta_n)\)，若 \(\exists i \neq j \in N\)，使 \(\beta_i = \beta_j\)，则 \(|A| = 0\)。
+\end{Property}
+\begin{proof}
+    由 Property~\ref{交换变号} 知交换相同两行后行列式反号，即 \(|A| = -|A|\)，故 \(|A| = 0\)。
+\end{proof}
+
+\begin{Property}
+    \(A = (\beta_1 \dots \beta_n)\)，若 \(\exists i \neq j \in N, c \in \mathbb{K}\)，使 \(\beta_i = c\beta_j\)，则 \(|A| = 0\)。
+\end{Property}
+
+\begin{Property}
+    \(A = (\beta_1 \dots \beta_n)\)，则 \(|\beta_1 \dots (\beta_i + \lambda\beta_j) \dots \beta_n| = |A|\)。
+\end{Property}
+
+\begin{Remark}
+    以上关于列向量的性质均可由 \hyperref[转置性质]{行列式的转置性质} 转为行向量上的性质。
+\end{Remark}
+
+\begin{Remark}
+    实际上，行列式还有这种定义方式：
+    行列式\(\operatorname{det}\)是一个从\(M_n(\K)\)映射到\(\K\)的函数，其中该函数满足这四个性质：
+    \begin{enumerate}
+        \item 对于单位阵，行列式值为\(1\)（对应单位超立方体体积）
+        \item 取矩阵某一行/列，乘以\(\lambda\)倍后加至另一行/列，行列式值不变（对应祖暅原理）
+        \item 将矩阵某一行/列乘以非\(0\)的\(\mu\)倍，行列式同样缩放\(\mu\)倍（超立方体的体积与边长成正比）
+        \item 交换两行/列值变为相反数（有向体积的取向和向量顺序相关）
+    \end{enumerate}
+    实际上也可以根据这四个性质唯一还原课本上定义的那个函数。证明思路即为高斯消元的思路。
+\end{Remark}
+
+\begin{Definition}[初等列变换]
+    矩阵第一、二、三类初等列变换 \(\mathcal{L}_{ij}^{\lambda}, \mathcal{L}_{ij}, \mathcal{L}_i^{\mu} (\mu \neq 0)\) 定义如下：
+    \begin{align*}
+        (\beta_1 \dots \beta_i \dots \beta_j \dots \beta_n) &\xrightarrow{\mathcal{L}_{ij}^{\lambda}} (\beta_1 \dots \beta_i \dots \beta_j + \lambda\beta_i \dots \beta_n), \\
+        (\beta_1 \dots \beta_i \dots \beta_j \dots \beta_n) &\xrightarrow{\mathcal{L}_{ij}} (\beta_1 \dots \beta_j \dots \beta_i \dots \beta_n), \\
+        (\beta_1 \dots \beta_i \dots \beta_n) &\xrightarrow{\mathcal{L}_i^{\mu}} (\beta_1 \dots \mu\beta_i \dots \beta_n).
+    \end{align*}
+\end{Definition}
+
+\begin{Proposition}\label{det是否非零}
+    设\(A \in M_n(\K)\)经过有限次初等行、列变换可得到方阵\(B\)，则\(\operatorname{det}A\)与\(\operatorname{det}B\)同时为零或非零。
+\end{Proposition}
+\begin{proof}
+    由不等式若干性质可知：
+    \begin{align*}
+        |\mathcal{L}_{ij}^{\lambda}(A)| &= |A|, \\
+        |\mathcal{L}_{ij}(A)| &= -|A|, \\
+        |\mathcal{L}_i^{\mu}(A)| &= \mu|A|.
+    \end{align*}
+    同样地，有
+    \begin{align*}
+        |\mathcal{H}_{ij}^{\lambda}(A)| &= |A|, \\
+        |\mathcal{H}_{ij}(A)| &= -|A|, \\
+        |\mathcal{H}_i^{\mu}(A)| &= \mu|A|.
+    \end{align*}
+    因此，初等行、列变换前后，行列式的值同时为零或同时非零。    
+\end{proof}
+
+回顾引例~\hyperref[引例3]{引例3}可见，刚刚证明的\hyperref[det是否非零]{行列变换不改变行列式是否为零的命题}非常有用。
+
+\begin{Definition}[上三角矩阵]
+    \(A = (a_{ij})_{n \times n} \in M_n(\mathbb{K})\)，对 \(\forall i, j \in N\)，当 \(i > j\) 时 \(a_{ij} = 0\)，则 \(A\) 为上三角矩阵。
+\end{Definition}
+
+\begin{Proposition}\label{上三角矩阵的det}
+    若\(A\) 为上三角矩阵，则 \(|A| = a_{11} a_{22} \dots a_{nn}\)。
+\end{Proposition}
+
+\begin{proof}
+    设 \(A=(a_{ij})_{n\times n}\) 为上三角矩阵，即
+    \[
+        a_{ij}=0\qquad (i>j).
+    \]
+    由行列式定义，
+    \[
+        |A|
+        =\sum_{j_1j_2\cdots j_n\in P(N)}
+        \varepsilon(j_1j_2\cdots j_n)
+        a_{1j_1}a_{2j_2}\cdots a_{nj_n}.
+    \]
+    对任意排列 \(j_1j_2\cdots j_n\in P(N)\)，若某一项
+    \[
+        a_{1j_1}a_{2j_2}\cdots a_{nj_n}\neq0,
+    \]
+    则对每个 \(i=1,\dots,n\) 都有 \(a_{ij_i}\neq0\)。由于 \(A\) 为上三角矩阵，故必须有
+    \[
+        i\le j_i\qquad (i=1,\dots,n).
+    \]
+    特别地，对最后一行 \(i=n\)，有
+    \[
+        n\le j_n\le n,
+    \]
+    因此
+    \[
+        j_n=n.
+    \]
+    去掉最后一行与最后一列，考虑前 \(n-1\) 行。此时 \(j_1,\dots,j_{n-1}\) 是 \(1,\dots,n-1\) 的一个排列，并且仍满足
+    \[
+        i\le j_i\qquad (i=1,\dots,n-1).
+    \]
+    对第 \(n-1\) 行同理可得
+    \[
+        j_{n-1}=n-1.
+    \]
+    继续归纳，得到
+    \[
+        j_i=i\qquad (i=1,\dots,n).
+    \]
+    因此展开式中唯一可能非零的项是
+    \[
+        a_{11}a_{22}\cdots a_{nn}.
+    \]
+    而标准排列 \(12\cdots n\) 的逆序数为 \(0\)，故
+    \[
+        \varepsilon(12\cdots n)=(-1)^0=1.
+    \]
+    于是
+    \[
+        |A|=a_{11}a_{22}\cdots a_{nn}.
+    \]
+\end{proof}
+
+由此，解方程的关键一环便补全了：
+
+\begin{Proposition}
+    记 \(E\) 为 \(n\) 个方程 \(n\) 个变量的线性方程组，\(E \xrightarrow{\text{初等行变换}} F\)，\(E, F\) 的系数矩阵分别为 \(A, B\)。
+    则 \(|A|, |B|\) 同时为零或同时非零。
+    
+    特别地，若 \(B\)为阶梯型矩阵，则\(E\)有唯一解。
+    若 \(|B| = 0\)，则 \(E\) 有无穷解或无解。    
+\end{Proposition}
+\begin{proof}
+    \(B\)为\(n\)阶的阶梯型矩阵，由于对于任意的\(j,k\in N, j<k\)，第\(j,k\)行的首个非零元之列标满足\(l_j < l_k\)，因此对于任意的\(i \in N\)，第\(i\)行的首个非零元之列标有
+    \[
+        1 \le l_1 < \dots < l_i \Rightarrow i<l_i
+    \]
+
+    换言之，对于\(\forall i, j \in N, j<i\),第\(i\)行中，第\(j\)列不可能为首个非零元，也即\(a_{ij}=0\)恒成立。
+
+    从而\(B\)为上三角矩阵。
+    
+    \(|B| \neq 0\)，则由\hyperref[上三角矩阵的det]{上三角矩阵在行列式计算中特殊的性质}， \(|B| = b_{11} b_{22} \dots b_{nn} \neq 0\)，\(B\) 没有零行，从而 \(F\)实际上为上一章中\hyperref[线性方程组情形一]{第一类}的线性方程组，因而有唯一解。
+    
+    反之,若\(\abs{B} = 0\)，则说明\(b_{11} \dots b_{nn}\)中至少有一个为\(0\)，不妨记\(b_{kk}=0\)。由上文之不等式，若\(l_n\)存在，有
+    \[
+        k < l_k < l_{k+1} < \dots <l_n \Rightarrow n<l_n
+    \]
+    但\(B\)一共有\(n\)列，也就是说第\(n\)行不存在非零元,即
+    
+    最后一行 \(\vec{\beta}_n = \bm{0}\)。此时方程组\(F\)即转化为了上一章中\hyperref[线性方程组情形一]{第四类}的线性方程组,因而只可能有无数解或无解。
+\end{proof}
+
+
+\subsection{Cramer法则}
+
+\begin{Proposition}\label{宽泛假定}
+    对于 \(n-1\) 个变量，\(n\) 个方程的线性方程组，增广矩阵为 \(G\)。若 \(E\) 有解，则 \(|G| = 0\)。
+\end{Proposition}
+\begin{proof}
+    \(E \xrightarrow{\text{初等变换}} \tilde{E}\)，变换后系数矩阵 \(A \in M_{n \times (n-1)}(\mathbb{K})\)，增广矩阵为 \(\tilde{G} \in M_n(\mathbb{K})\)。
+    \(A\) 为阶梯形矩阵，非零行数 \(\le n-1\)，从而 \(A = \begin{pmatrix} A_{n-1} \\ \bm{0} \end{pmatrix}\)，即 \(\vec{a}_n = \bm{0}\)。
+    \(\tilde{E}\) 有解，故 \(\tilde{G} = \begin{pmatrix} \tilde{G}_{n-1} \\ \vec{b}^T \end{pmatrix}\)，且 \(\vec{b} = \bm{0}\)（否则无解）。
+    从而 \(|\tilde{G}| = 0\)，从而 \(|G| = 0\)。
+\end{proof}
+\begin{Remark}
+    由此可知，前文“宽泛假定”是多余的（已被严格证明）。
+\end{Remark}
+
+\begin{Proposition}[Cramer法则]
+    \(E\) 为 \(n\) 个方程 \(n\) 个变量的线性方程组，常项 \(\vec{b} = \begin{pmatrix} b_1 \\ \vdots \\ b_n \end{pmatrix}\)，系数矩阵为 \(A\)。
+    \begin{enumerate}
+        \item 若 \(|A| \neq 0\)，则 \(E\) 有唯一解（前已证）。
+        \item 在此前提下，解向量 \(\vec{x} = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = \begin{pmatrix} \Delta_1/\Delta \\ \vdots \\ \Delta_n/\Delta \end{pmatrix}\)，\\其中 \(\Delta = |\alpha_1 \dots \alpha_n|\)，\(\Delta_i = |\alpha_1 \dots \alpha_{i-1} \quad \beta \quad \alpha_{i+1} \dots \alpha_n|\)。
+    \end{enumerate}
+\end{Proposition}
+\begin{proof}
+    \(|A| \neq 0 \Rightarrow E\) 有唯一解 \(\vec{x} = \begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix}\)。将第 \(n\) 个分量之解代入 \(E\) 得 \(n-1\) 变量 \(n\) 方程的方程组。
+    具体来说，将 \(c_n\) 替换 \(x_n\)，得增广矩阵：
+    \[
+        \begin{pmatrix}
+            a_{11} & a_{12} & \dots & a_{1,n-1} & b_1 - c_n a_{1n} \\
+            a_{21} & a_{22} & \dots & a_{2,n-1} & b_2 - c_n a_{2n} \\
+            \vdots & \vdots & & \vdots & \vdots \\
+            a_{n1} & a_{n2} & \dots & a_{n,n-1} & b_n - c_n a_{nn}
+        \end{pmatrix}.
+    \]
+    由原方程有解，则 \(|A| \neq 0\) 及上述命题，得 \(\Delta_n - c_n \Delta = 0\)，解得 \(c_n = {\Delta_n}/{\Delta}\)。
+\end{proof}
+
+由此我们便得到了一个不同于第一章的解方程的方法——即用行列式直接求解。不过由于算行列式时间复杂度过高，一般只在推理的时候应用，而不会在实际上使用。
+
+\subsection{行列式的单行单列展开}
+\begin{Definition}[子阵与子式]
+    记 \(A \in M_{s \times n}(\mathbb{K})\)，顺序取 \(A\) 之第 \(i_1 \dots i_k\) 行，第 \(j_1 \dots j_l\) 列，将其交叉元素依次排成矩阵记为
+    \[
+        A\begin{pmatrix} i_1 \dots i_k \\ j_1 \dots j_l \end{pmatrix} \in M_{k \times l}(\mathbb{K}).
+    \]
+    其中若 \(k=l\)，则\(A\begin{pmatrix} i_1 \dots i_k \\ j_1 \dots j_l \end{pmatrix}\)为方阵，有 \(\left|A\begin{pmatrix} i_1 \dots i_k \\ j_1 \dots j_l \end{pmatrix}\right|\) 称为 \(A\) 的一个 \(k\) 阶子式。
+\end{Definition}
+
+\begin{Example}
+    \(\left( A\begin{pmatrix} i_1 \dots i_k \\ j_1 \dots j_l \end{pmatrix} \right)^T = A^T\begin{pmatrix} j_1 \dots j_l \\ i_1 \dots i_k \end{pmatrix}\)。
+\end{Example}
+\begin{proof}
+    从元素对比即可：\(A\begin{pmatrix} i_1 \dots i_k \\ j_1 \dots j_l \end{pmatrix}\) 的 \((p, q)\) 元是 \(A\) 的 \(i_p, j_q\) 元，其在 \(A^T\) 中是 \(j_q, i_p\) 元，对应 \(A^T\begin{pmatrix} j_1 \dots j_l \\ i_1 \dots i_k \end{pmatrix}\) 的 \((q, p)\) 元。
+\end{proof}
+
+\begin{Example}
+    \(A = (\beta_1 \dots \beta_n) \in M_{n \times n}(\mathbb{K})\)，则
+    \[
+        \left|A\begin{pmatrix} 1 \dots k \\ j_1 \dots j_k \end{pmatrix}\right| = \sum\limits_{l_1 \dots l_k \in P(X)} \varepsilon(l_1 \dots l_k) \beta_{j_1}(l_1) \dots \beta_{j_k}(l_k),
+    \]
+    其中 \(X = \{j_1 \dots j_k\}\)。
+\end{Example}
+
+\begin{Convention}
+    对任意 \(n\) 个元素（不必互异），\(x_1 \dots \hat{x_i} \dots x_n\) 表示从 \(x_1 \dots x_n\) 中去掉第 \(i\) 个元素 \(x_i\) 后得到的排列/乘积式。
+\end{Convention}
+
+\begin{Example}\label{单行单列展开的分解}
+    记 \(i\) 为 \(N\) 中任一给定数，定义
+    \[
+        S_l = \{j_1, \dots j_{i-1}, l, j_{i+1} \dots ,j_n \mid j_1 ,\dots ,\hat{j_i}, \dots ,j_n \in P(N_l)\}.
+    \]
+    其中对于\(\forall l \in N\)，有 \(N_l = N \setminus \{l\}\)。
+    
+    则\(|S_l| = (n-1)!\)， \(\forall p, q \in N, p \neq q\)，\(S_p \cap S_q = \varnothing\)，且\(P(N) = \bigcup\limits_{l \in N} S_l\)。
+\end{Example}
+
+\begin{proof}
+    若 \((j_1,\dots,\widehat{j_i},\dots,j_n)\in P(N_l)\)，则
+    \[
+        (j_1,\dots,j_{i-1},l,j_{i+1},\dots,j_n)
+    \]
+    是 \(N\) 的一个排列，且第 \(i\) 位为 \(l\)；反之，任意第 \(i\) 位为 \(l\) 的排列，去掉第 \(i\) 位后，剩下元素恰是 \(N_l\) 的一个排列。\\
+    实际上上文给出了一个\(S_l\)到\(P(N)\)的一个双射。从而\(\abs{S} = \abs{P(N)} = (n-1)!\)\\    
+    同时由此可知，\(S_l\)为\(P(N)\)中固定第\(i\)个位置为\(l\)的所有排列所组成的集合。\\
+    若\(S_p \cap S_q \neq \varnothing\)，即\(\exists \sigma \in S_q, \sigma \in S_p\)，则按照定义其第\(i\)个元素应该为\(q=\sigma(i) = p\)，矛盾。因而两两不交。
+
+    最后依次证明\(P(N) \subset \bigcup\limits_{l \in N} S_l\)且\(P(N) \supset \bigcup\limits_{l \in N} S_l\)。
+    
+    显然每个 \(S_l\subseteq P(N)\)，故
+    \[
+        \bigcup_{l\in N}S_l\subseteq P(N).
+    \]
+    反过来，任取 \(\sigma\in P(N)\)，设其第 \(i\) 位为
+    \[
+        \sigma(i)=l\in N.
+    \]
+    则按定义 \(\sigma\in S_l\)，从而
+    \[
+        \sigma\in\bigcup_{l\in N}S_l.
+    \]
+    因此
+    \[
+        P(N)=\bigcup_{l\in N}S_l.
+    \]
+\end{proof}   
+
+\begin{Corollary}
+    承接上文定义，\\
+    设 \(\alpha \in P(N), a_\alpha \in \mathbb{K}\)，则 \(\sum\limits_{\alpha \in P(N)} a_\alpha = \sum\limits_{l \in N} \sum\limits_{\alpha \in S_l} a_\alpha\)。
+    
+    因此有
+    \[
+        \sum\limits_{j_1 \dots j_n} a_{j_1} \dots a_{j_i} \dots a_{j_n} = \sum\limits_{j_i \in N} \sum\limits_{j_1 \dots \hat{j_i} \dots j_n \in P(N_{j_i})} a_{j_1} \dots a_{j_i} \dots a_{j_n}
+    \]
+\end{Corollary}
+
+\begin{Example}\label{对换的变化}
+    设 \(j_1 \dots j_n \in P(N)\)，\(j_i = k\)。则 \(\varepsilon(j_1 \dots j_n) = (-1)^{i+k} \varepsilon(j_1 \dots \hat{j_i} \dots j_n)\)。
+\end{Example}
+\begin{proof}
+    \begin{align*}
+        \varepsilon(j_1 \dots j_n) &=(-1)^{\tau(j_1 \dots j_n)}\\ &=(-1)^{i-1} (-1)^{\tau(j_i, j_1, \dots, \hat{j_i} \dots j_n)} \quad \text{（先把 \(j_i\) 移至最前，这样有\(\tau_{1}=k-1\)）} \\
+        &= (-1)^{i-1} (-1)^{k-1} (-1)^{\tau(j_1 \dots \hat{j_i} \dots j_n)} \quad \text{（再删去\(j_i\)，\(\tau\)也需要减去\(k-1\)）} \\
+        &= (-1)^{i+k-2} (-1)^{\tau(j_1 \dots \hat{j_i} \dots j_n)} \\
+        &= (-1)^{i+k} \varepsilon(j_1 \dots \hat{j_i} \dots j_n).
+    \end{align*}
+\end{proof}
+
+\begin{Proposition}[按单行/单列展开]
+    设 \(A = (\beta_1 \dots \beta_n) \in M_n(\mathbb{K})\)，则对任一给定 \(i \in N\)，
+    \[
+        |A| = \sum\limits_{k=1}^n a_{ki} (-1)^{i+k} \left|A\begin{pmatrix} 1 \dots \hat{i} \dots n \\ 1 \dots \hat{k} \dots n \end{pmatrix}\right|.
+    \]
+\end{Proposition}
+\begin{proof}
+    \begin{align*}
+        |A| &= \sum\limits_{j_1 \dots j_n \in P(N)} \varepsilon(j_1 \dots j_n) \beta_{j_1}(1) \dots \beta_{j_n}(n) \\
+            &= \sum\limits_{k=1}^n \sum\limits_{j_1 \dots \hat{j_i} \dots j_n \in P(N_i)} \varepsilon(j_1 \dots j_n) \beta_{j_1}(1) \dots \beta_{j_i}(i) \dots \beta_{j_n}(n) \\
+            &= \sum\limits_{k=1}^n a_{ki} \sum\limits_{j_1 \dots \hat{j_i} \dots j_n} (-1)^{i+k} \varepsilon(j_1 \dots \hat{j_i} \dots j_n) \beta_{j_1}(1) \dots \beta_{j_n}(n) \\
+            &= \sum\limits_{k=1}^n a_{ki} (-1)^{i+k} \left|A\begin{pmatrix} 1 \dots \hat{i} \dots n \\ 1 \dots \hat{k} \dots n \end{pmatrix}\right|.
+    \end{align*}
+\end{proof}
+
+\begin{Definition}[代数余子式]
+    \(A \in M_n(\mathbb{K})\)，对 \(\forall i, k \in N\)，
+    \[
+        (-1)^{i+k} \left| A\begin{pmatrix} 1 \dots \hat{i} \dots n \\ 1 \dots \hat{k} \dots n \end{pmatrix} \right|
+    \]
+    记为 \(|A|_{ik}\) 或 \(A_{ik}\)，称为代数余子式。
+    而不带前面\((-1)^{i+k}\)的 \(\left| A\begin{pmatrix} 1 \dots \hat{i} \dots n \\ 1 \dots \hat{k} \dots n \end{pmatrix} \right|\)记为 \(A_{ik}^{\mathcal{C}}\) 或 \(|A|_{ik}^{\mathcal{C}}\) 为余子式。
+\end{Definition}
+
+\begin{Example}
+    \(A \in M_n(\mathbb{K})\)，\(\forall i, k \in N\)，\(|A|_{ik} = |A^T|_{ki}\)。
+\end{Example}
+
+\begin{Definition}[单行单列展开]
+    \leavevmode
+    \(|A| = \sum\limits_{k=1}^n a_{ki} |A|_{ki}\) 为 \(|A|\) 依\(i\)列展开式。
+    应用于 \(A^T\)，有 \(|A| = |A^T| = \sum\limits_{k=1}^n a_{ki}^T |A^T|_{ki} = \sum\limits_{k=1}^n a_{ik} |A|_{ik}\) 为 \(|A|\) 依第\(i\)行展开式。
+\end{Definition}
+
+\begin{Proposition}
+    设 \(A = (a_{ij})_{n \times n} \in M_n(\mathbb{K})\)，\(k, l \in N\)。若 \(k \neq l\)，则
+    \[
+        \sum\limits_{i=1}^n a_{ik} |A|_{il} = \sum\limits_{j=1}^n a_{kj} |A|_{lj} = 0.
+    \]
+\end{Proposition}
+\begin{proof}
+    设 \(A = (\beta_1 \dots \beta_k \dots \beta_l \dots \beta_n)\)（不妨设 \(k < l\)）。
+    令 \(B = (\beta_1 \dots \beta_k \dots \beta_k \dots \beta_n)\)，则有 \(\forall j \in N\)，有 \(B(j, l) = A(j, k)\)。
+    显然 \(|B| = 0\)，从而：
+    \[
+        0 = |B| = \sum\limits_{i=1}^n b_{il} |B|_{il} = \sum\limits_{i=1}^n a_{ik} |A|_{il}.
+    \]
+\end{proof}
+
+\begin{Definition}[Kronecker函数]
+    \(\forall i, j \in N\)，有
+    \[
+        \delta_{ij} = \begin{cases} 1, & i = j, \\ 0, & i \neq j. \end{cases}
+    \]
+\end{Definition}
+
+\begin{Proposition}
+    设 \(A \in M_{n \times n}(\mathbb{K})\)，则 \(\forall i, k \in N\)，
+    \[
+        \delta_{ik} |A| = \sum\limits_{j=1}^n a_{ij} |A|_{jk}^{\mathcal{C}} = \sum\limits_{j=1}^n a_{ji} |A|_{kj}^{\mathcal{C}}.
+    \]
+\end{Proposition}
+
+\begin{Example}[Cramer 法则验证]
+    记 \(E\) 为 \(\mathbb{K}\) 上行列式非零的 \(n\) 阶矩阵 \(A\) 为系数矩阵的线性方程组（有唯一解），以 \(b_1 \dots b_n\) 为常数项。
+    则 \(({\Delta_1}/{\Delta} \dots {\Delta_n}/{\Delta})^T\) 为解向量。代入验证：
+    \begin{align*}
+        \sum\limits_{j=1}^n a_{ij} \left({\Delta_j}/{\Delta}\right) &= |A|^{-1} \sum\limits_{j=1}^n a_{ij} \Delta_j = |A|^{-1} \sum\limits_{j=1}^n a_{ij} \sum\limits_{k=1}^n b_k |A|_{kj}^{} \\
+        &= |A|^{-1} \sum\limits_{k=1}^n b_k \sum\limits_{j=1}^n a_{ij} |A|_{kj}^{} \quad \text{（交换求和顺序）} \\
+        &= |A|^{-1} \sum\limits_{k=1}^n b_k |A| \delta_{ik} = b_i.
+    \end{align*}
+    故等式左右相等，得证。
+\end{Example}
+
+\subsection{行列式的重要例子：Vandermonde行列式}
+
+至此，我们对于行列式的基本定义和其应用已经有了基本的认识了。但对于如此庞然巨物的求解方式，我们还没有一个比较好的处理方式。我们将通过下面Vandermonde行列式这一重要的例子介绍求解行列式的几种基本方式。
+
+\begin{Definition}[Vandermonde矩阵]\label{Vandermonde矩阵}
+    对于\(n\)个变量\(a_1, \dots, a_n\)，其构成的形如
+    \[
+        \begin{pmatrix}
+            1 &1 &1 &\dots &1 \\
+            a_1 &a_2 &a_3 &\dots &a_n\\
+            {a_1}^2 &{a_2}^2 &{a_3}^2 &\dots &{a_n}^2\\
+            \vdots &\vdots &\vdots &\ddots &\vdots\\
+            {a_1}^{n-1} &{a_2}^{n-1} &{a_3}^{n-1} &\dots &{a_n}^{n-1}
+        \end{pmatrix}
+    \]
+    的\(n\)阶矩阵被称为Vandermonde（范德蒙德）矩阵，并记为\(V_n(a_1, \dots, a_n)\)。在没有歧义的情况下可以简记为\(V_n\)。
+
+    其行列式被称为范德蒙德行列式，在数学和物理的各个领域都能见到它的身影。
+\end{Definition}
+
+这种矩阵的行列式应该如何求解呢？显然代入公式是人类所不能及的复杂程度，而试图用单行/列展开似乎也不能得到令人满意的结果。我们不妨先从简单的例子开始尝试。
+
+\begin{Example}
+    求\(\det V_3(a,b,c)\).
+\end{Example}
+
+\begin{Solution}
+    三阶的情况还是可以暴力展开的：
+    \begin{align*}
+        \det V_3(a,b,c) &=(c^2b-b^2c)+(a^2c-c^2a)+(b^2a-a^2b)\\
+        &=c(cb-b^2+a^2-ac)+ab(b-a)\\
+        &=(b-a)(c^2-ca-cb+ab)\\
+        &= (b-a)(c-a)(c-b).
+    \end{align*}
+
+    惊人地得到了比较漂亮而且对称的结果。我们有理由猜测，在\(n\)阶的情况下，\(V_(a_1,a_2,\dots,a_n)\)的行列式应该是
+    \[
+        \prod\limits_{i<j}^n(a_j-a_i).
+    \]
+\end{Solution}
+
+下面就对这个问题给出几种思考方式和对应的解法。
+
+\begin{Solution}[Solution 1]
+    注意到第一类行、列变换并不改变行列式的值，所以我们可以尝试通过若干第一类行变换试图将矩阵化为能够简单地使用单行/列展开，即让某一行/列只有一个元素的形式。
+
+    具体来说，先做行变换，从最后一行开始每行减去其上一行的\(a_1\)倍：
+    \[
+        \begin{vmatrix}
+            1 &1  &\dots &1 \\
+            a_1 &a_2 &\dots &a_n\\
+            {a_1}^2 &{a_2}^2  &\dots &{a_n}^2\\
+            \vdots &\vdots  &\ddots &\vdots\\
+            {a_1}^{n-1} &{a_2}^{n-1} &\dots &{a_n}^{n-1}
+        \end{vmatrix}
+        \xrightarrow{\mathcal{H}_{k-1k}^{a_1}}
+        \begin{vmatrix}
+            1 &1 &\dots &1 \\
+            0 &a_2-a_1 &\dots &a_n-a_1\\
+            0 &(a_2-a_1)a_2 &\dots &(a_n-a_1)a_n\\
+            \vdots &\vdots &\ddots &\vdots\\
+            0 &({a_2}-{a_1}){a_2}^{n-2}&\dots &({a_n}-{a_1}){a_n}^{n-2}
+        \end{vmatrix}
+    \]
+    这样做的好处在于，所得的式子可以单行展开为\(n-1\)阶的行列式：
+    \[
+        =\prod\limits^n_{k=2}(a_k-a_1)
+        \underbrace{\begin{vmatrix}
+            1 &1  &\dots &1 \\
+            a_2 &a_3 &\dots &a_n\\
+            {a_2}^2 &{a_3}^2  &\dots &{a_n}^2\\
+            \vdots &\vdots  &\ddots &\vdots\\
+            {a_2}^{n-2} &{a_3}^{n-2} &\dots &{a_n}^{n-2}
+        \end{vmatrix}}_{n-1\text{阶}}=\prod\limits^n_{k=2}(a_k-a_1)V_n(a_2,\dots,a_n)
+    \]
+    得到了和原有矩阵相似的一个结构。
+    
+    这样即可递归直到\(\det V_1=\abs{1} = 1\)，得到
+    \[
+        V_n(a_1,\dots,a_n)=\prod\limits_{i<j}^n(a_j-a_i).
+    \]
+\end{Solution}
+
+\begin{Solution}[Solution 2]
+    另一种办法更为神秘，不过后文会反映出，这种解法的背后有深刻的意义。
+
+    我们注意到，行列式不过是一个数。而矩阵里如果有变元的话，行列式实际上就是这些变元的一个函数。而由行列式的定义可以知道，这函数还正好是一个\textbf{多项式函数}。这个函数好就好在，一个\(n\)次函数的表达式只有\(n+1\)个系数需要确定：
+    \[
+        f(x) =\sum\limits_{k=0}^na_kx^k= a_0+a_1x+a_2x^2+\dots+a_nx^n
+    \]
+    也就是说，带入\(n+1\)个位置的函数值，就可以确定这个函数的表达式了。
+    
+    因此\(\det V_n(a_1,\dots, a_n)\)就可以视为\(a_1,\dots,a_n\)为变元的，\(n!\)项且每一项均为\(\frac{n(n-1)}{2}\)次的多元多项式函数，求行列式的值也即求这个函数的表达式。我们或许可以通过研究这一函数的性质来唯一确定这个表达式。
+
+    我们没有什么好的办法，但我们可以知道这个函数的根。
+
+    具体来说，我们把\(a_i\)看作变量，其余作为常量，观察这一行列式的函数：对于任意的\(i \ne j\)，如果\(a_i=a_j\)，那么就有两列重复，由\hyperref[重合得0]{Property~\ref{重合得0}}知，此时行列式为零，我们也就找到了一个根。这反映出了多项式的什么性质呢？
+
+    这说明这个多项式有\(a_j-a_i\)这个因式。而上述性质里\(i\)、\(j\)是任取的，也就是说这个多元多项式函数有因式：
+    \[
+        \prod\limits_{i<j}^n(a_j-a_i).
+    \]
+    连乘一共有\(\frac{n(n-1)}{2}\)项，也就是说展开后每一项都是\(\frac{n(n-1)}{2}\)次的。
+
+    但多项式是不是还有其他因式呢？实际上，上述结论其实等价于：
+    \[
+        \det V_n(a_1,a_2,\dots,a_n)=C\prod\limits_{i<j}^n(a_j-a_i)
+    \]
+    其中\(C\)为\(a_1,a_2,\dots,a_n\)的多项式函数。可以通过比较等式两侧已知部分的系数知道，\(C\)只能是零次的。并且更进一步地，随便展开一项比较系数可得\(C=1\)。（实际上除了\(-1\)以外，也没有任何迹象表明可能是别的数）
+
+    就这样，我们得到
+    \[
+        \det V_n(a_1,a_2,\dots,a_n)=\prod\limits_{i<j}^n(a_j-a_i).
+    \]
+\end{Solution}
+
+\begin{Convention}
+    在上述Vandermonde行列式的基础上，“后延一行”得到新的行列式：
+    \[
+        \begin{vmatrix}
+            1 &1 &\dots &1 \\
+            \vdots &\vdots &\vdots &\vdots\\
+            {a_1}^{k-1} &{a_2}^{k-1} &\dots &{a_n}^{k-1}\\
+            {a_1}^{k+1} &{a_2}^{k+1}&\dots &{a_n}^{k+1}\\
+            \vdots &\vdots &\vdots &\vdots\\
+            {a_1}^{n} &{a_2}^{n} &\dots &{a_n}^{n}
+        \end{vmatrix}
+    \]
+    我们记为\(V_n^k(a_1,\dots,a_n)\)。
+\end{Convention}
+
+\begin{Example}
+    试求\(\det V_n^k(a_1,\dots,a_n)\)。
+\end{Example}
+\begin{Solution}[加边法]
+    考虑一个 \(n+1\) 阶的范德蒙德行列式，引入新变量 \(t\)：
+    \[
+    \Delta(t) = \begin{vmatrix}
+        1 & 1 & \dots & 1 & 1 \\
+        a_1 & a_2 & \dots & a_n & t \\
+        a_1^2 & a_2^2 & \dots & a_n^2 & t^2 \\
+        \vdots & \vdots & \ddots & \vdots & \vdots \\
+        a_1^{n} & a_2^{n} & \dots & a_n^{n} & t^n
+    \end{vmatrix}.
+    \]
+    一方面，由范德蒙德行列式公式可知
+    \[
+    \Delta(t) = \Bigl(\prod_{1\le i<j\le n}(a_j-a_i)\Bigr) \cdot \prod_{i=1}^n (t-a_i) = V_n \cdot \prod_{i=1}^n (t-a_i),
+    \]
+    其中 \(V_n = \det V_n(a_1,\dots,a_n)\)。
+
+    另一方面，将 \(\Delta(t)\) 按最后一列展开。记 \(M_m\) 为划掉第 \(m+1\) 行和最后一列后得到的 \(n\) 阶子式，则
+    \[
+    \Delta(t) = \sum_{m=0}^{n} (-1)^{m+n} t^m \cdot M_m.
+    \]
+    注意，\(M_m\) 正是我们要求的行列式：
+    \[
+    M_m = \det V_n^m(a_1,\dots,a_n) =
+    \begin{vmatrix}
+        1 & 1 & \dots & 1 \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_1^{m-1} & a_2^{m-1} & \dots & a_n^{m-1} \\
+        a_1^{m+1} & a_2^{m+1} & \dots & a_n^{m+1} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_1^{n} & a_2^{n} & \dots & a_n^{n}
+    \end{vmatrix}.
+    \]
+    因此我们有恒等式
+    \[
+    \sum_{m=0}^{n} (-1)^{m+n} \det(V_n^m) \, t^m = V_n \cdot \prod_{i=1}^n (t-a_i).
+    \]
+    因此下一步的目标就是通过带入不同的\(t\)的取值，把左边不需要的杂项消去。
+    
+    将右端展开为 \(t\) 的多项式。记 \(e_k\) 为 \(k\) 次初等对称多项式：
+    \[
+    e_0 = 1,\quad e_1 = \sum_{i=1}^n a_i,\quad e_2 = \sum_{1\le i<j\le n} a_i a_j,\quad \dots,\quad e_n = a_1 a_2 \cdots a_n.
+    \]
+    则
+    \[
+    \prod_{i=1}^n (t-a_i) = \sum_{k=0}^n (-1)^{n-k} e_{n-k} \, t^k.
+    \]
+    代入上式得
+    \[
+    \sum_{m=0}^{n} (-1)^{m+n} \det(V_n^m) \, t^m = V_n \sum_{k=0}^n (-1)^{n-k} e_{n-k} \, t^k.
+    \]
+
+    比较两边 \(t^m\) 的系数（\(m=0,1,\dots,n\)）：
+    \[
+    (-1)^{m+n} \det(V_n^m) = V_n \cdot (-1)^{n-m} e_{n-m}.
+    \]
+    解得
+    \[
+    \det(V_n^m) = V_n \cdot \frac{(-1)^{n-m}}{(-1)^{m+n}} \, e_{n-m}
+                = V_n \cdot (-1)^{n-m-(m+n)} e_{n-m}
+                = V_n \cdot (-1)^{-2m} e_{n-m}
+                = V_n \cdot e_{n-m}.
+    \]
+
+    特别地，取 \(m=k\)，即得所求：
+    \[
+    \boxed{\;\det V_n^k(a_1,\dots,a_n) = V_n \cdot e_{n-k}(a_1,\dots,a_n)\;}.
+    \]
+\end{Solution}
+
+\begin{Remark}
+    加边法的核心思想是将原行列式嵌入到一个更高阶的、结构更整齐的行列式中，然后通过展开和比较系数得到结果。这里我们利用了完整的范德蒙德行列式作为“母体”，其按最后一列展开后，每个余子式恰好对应一个缺一行范德蒙德行列式。这种方法不仅给出了公式，还揭示了缺一行行列式与初等对称多项式之间的自然联系。
+\end{Remark}
+
+        % \begin{vmatrix}
+        %     1 &1 &\dots &1 \\
+        %     a_1 &a_2-a_1 &\dots &a_n-a_1\\
+        %     {a_1}^2 &(a_2+a_1)(a_2-a_1)  &\dots &(a_n-a_1)(a_n+a_1)\\
+        %     \vdots &\vdots &\ddots &\vdots\\
+        %     {a_1}^{n-1} &(a_2-a_1)\sum_{k=0}^{n-2}{a_1}^{n-2-k}{a_2}^k &\dots &(a_n-a_1)\sum_{k=0}^{n-2}{a_1}^{n-2-k}{a_n}^k
+        % \end{vmatrix}
+
+\subsection{行列式的多行多列展开}
+
+由于本节较有技巧性，对线性代数B的同学们来说只需要掌握结论\hyperref[Laplace展开]{Proposition~\ref{Laplace展开}}和其应用即可，感兴趣的同学可以详细研究其证明。
+
+\begin{Definition}
+    \leavevmode
+    \(A \in M_{s \times n}(\mathbb{K})\)，\(K = \{i_1 \dots i_k\}, L = \{j_1 \dots j_l\}\) 分别为 \(\{1 \dots s\}\) 与 \(\{1 \dots n\}\) 的子集。\\
+    若规定 \(i_1 < i_2 < \dots < i_k \le s\)，\(j_1 < j_2 < \dots < j_l \le n\)，简记\\
+    子阵\(A_{K, L} = A\begin{pmatrix} i_1 \dots i_k \\ j_1 \dots j_k \end{pmatrix}\)\\
+    当 \(|K| = |L|\)时，定义子式\(|A|_{K, L} = |A_{K, L}|\)。
+\end{Definition}
+
+\begin{Example}
+    \(A \in M_{s \times n}(\mathbb{K})\)，对任意 \(I \subset \{1 \dots s\}, J \subset \{1 \dots n\}\)，\((A_{IJ})^T = (A^T)_{JI}\)。
+\end{Example}
+
+\begin{Convention}
+    \leavevmode
+    \begin{itemize}
+        \item 本章后文中，对\(N\)之子集\(I,J\)，\(I+J\)表示\(\sum\limits_{i\in I}i+\sum\limits_{j\in J}j\)
+        \item 对任意 \(n\) 个元素（不必互异）和\(N\)中一个\(r\)元子集\(I=\{i_1,\dots,i_r\}\)，\(x_1 \dots \widehat{x_I} \dots x_n\) 表示从 \(x_1 \dots x_n\) 中去掉位置上第 \(i_1,\dots,i_r\) 个元素 \(x_{i_1},\dots,x_{i_r}\) 后得到的\(n-r\)元的排列/乘积式。
+    \end{itemize}
+\end{Convention}
+
+\begin{Definition}[余子阵与代数余子式]
+     对于给定的\(I \subset \{1 \dots s\}, J \subset \{1 \dots n\}\)以及矩阵\(A \in M_n(\K)\),
+     定义
+     \[
+        I^c = \{1 \dots n\} \setminus I, J^c = \{1 \dots n\} \setminus J
+     \]
+    并称 \(A_{I^c J^c}\) 为 \(A_{IJ}\) 的余子阵。\\
+    特别地，若 \(A\) 为方阵，\(|I| = |J|\)，则 \(|A_{I^c J^c}|\) 为 \(|A_{IJ}|\) 的余子式。
+    \((-1)^{I+J} |A_{I^c J^c}|\) 为代数余子式。
+\end{Definition}
+
+\begin{Example}
+    记 \(I=\{i_1, i_2, \dots,i_r\}\) 为 \(N\) 中任一给定\(r\)元子集。
+    在此之下对于\(N\)中一个\(r\)元子集\(J_l=\{j_1, j_2, \dots,j_r\}\)（这样的\(J_l\)共有\(l=C_n^r\)个，）
+    记所有的\(N\)中一个\(r\)元子集为\(N_{(r)}\)，
+    并定义\(S_{J_l}\)为：
+    \[
+        \{m_1, \dots m_{i_1-1}, j_1 , m_{i_1+1} \dots m_{i_r-1}, j_r , m_{i_r+1},\dots ,m_n \mid m_1 ,\dots ,\widehat{m_{J_l}}\dots ,m_n \in P(N_{J_l})\}
+    \]
+    
+    其中对于\(\forall J_l\)，有 \(N_l = N \setminus J_l\)。
+    
+    则\(|S_{J_l}| = (n-r)!\)， \(\forall p, q \in N, p \neq q\)，\(S_{J_p} \cap S_{J_q} = \varnothing\)，且\(P(N) = \bigcup\limits_{S_l\in N_{(r)}} S_{J_l}\)。
+\end{Example}
+
+\begin{proof}
+    实际上这样的\(S_{J_l}\)就是将位于第\(i_1,\dots,i_r\)的元素固定为\(i_1,\dots,i_r\)。
+    证法同\hyperref[单行单列展开的分解]{Example~\ref{单行单列展开的分解}}.
+\end{proof}
+
+\begin{Remark}
+    实际上上文也可以视为，对每个\(P(N)\)中的排列 \(\sigma\)，它同样可以被视为一个映射（见\hyperref[排列的映射视角]{Remark~\ref{排列的映射视角}}），它在集 \(I\) 上的像集为
+    \[
+        \sigma(I)=\{\sigma(i)\mid i\in I\}.
+    \]
+    由于 \(\sigma\) 是双射，\(\sigma(I)\) 是 \(N\) 的一个 \(r\) 元子集。于是可按像集 \(J=\sigma(I)\) 将全部排列分组，每一组归到\(S_{J_l}\)。
+\end{Remark}
+
+\begin{Corollary}
+    则也可以对此进行分步求和。承接上文定义，\\
+    设 \(\alpha \in P(N), a_\alpha \in \mathbb{K}\)，则 \(\sum\limits_{\alpha \in P(N)} a_\alpha = \sum\limits_{S_l \in N_(r)} \sum\limits_{\alpha \in S_{J_l}} a_\alpha\)。
+    
+    因此有
+    \[
+        \sum\limits_{j_1 \dots j_n} a_{j_1} \dots a_{j_i} \dots a_{j_n} = \sum\limits_{\{j_{i_1}, \dots, j_{i_r}\} \in N_r} \sum\limits_{j_1 \dots \hat{j_i} \dots j_n \in P(N_{j_i})} a_{j_1} \dots a_{j_i} \dots a_{j_n}
+    \]
+\end{Corollary}
+
+\begin{Example}
+    设 \(j_1j_2\cdots j_n\in P(N)\)，其中
+    \[
+        N=\{1,2,\dots,n\}.
+    \]
+    取定
+    \[
+        I=\{i_1<i_2<\cdots<i_r\}\subseteq N,
+    \]
+    并令
+    \[
+        J=\{j_{i_1},j_{i_2},\dots,j_{i_r}\}.
+    \]
+则
+    \[
+        \varepsilon(j_1j_2\cdots j_n)
+        =
+        (-1)^{\sum_{t=1}^r i_t+\sum_{t=1}^r j_{i_t}}
+        \varepsilon(j_{i_1}j_{i_2}\cdots j_{i_r})
+        \varepsilon(j_1\dots\widehat{j_I}\dots j_n).
+    \]
+\end{Example}
+
+\begin{Remark}
+    特别地，当 \(r=1\)，即 \(I=\{i\}\)、\(j_i=k\) 时，上式退化为
+    \[
+        \varepsilon(j_1\cdots j_n)
+        =
+        (-1)^{i+k}
+        \varepsilon(j_1\cdots \widehat{j_i}\cdots j_n),
+    \]
+    这正是单行删除的公式。
+\end{Remark}
+
+\begin{proof}
+    仿照\hyperref[对换的变化]{Example~\ref{对换的变化}}，按 \(i_1,i_2,\dots,i_r\) 的顺序逐个删除。
+
+    删到第 \(t\) 次时，前面已经删去了 \(i_1,\dots,i_{t-1}\)，它们都小于 \(i_t\)。因此原位置 \(i_t\) 在当前剩余排列中的排名为
+    \[
+        i_t-(t-1).
+    \]
+    再看值 \(j_{i_t}\)。当前剩余值中，前面已经删去了
+    \[
+        j_{i_1},\dots,j_{i_{t-1}}.
+    \]
+    其中比 \(j_{i_t}\) 小的个数为
+    \[
+        T_t=\abs{\{s<t\mid j_{i_s}<j_{i_t}\}}.
+    \]
+    因此 \(j_{i_t}\) 在当前剩余值中是第\(j_{i_t}-T_t\)小的。\\
+    对第 \(t\) 次删除套用单行公式，符号贡献为
+    \[
+        (-1)^{(i_t-(t-1))+(j_{i_t}-T_t)}.
+    \]
+    将 \(t=1,\dots,r\) 全部乘起来，指数为
+    \[
+        \sum_{t=1}^r i_t-\frac{r(r-1)}2
+        +\sum_{t=1}^r j_{i_t}
+        -\sum_{t=1}^rT_t.
+    \]
+    而\(T\)实际上统计了所有的正序数对,因此有
+    \[
+        \sum_{t=1}^rT_t+\tau(j_{i_1}\cdots j_{i_r})
+        =
+        \binom r2.
+    \]
+    代入得总指数为
+    \[
+        \sum_{t=1}^r i_t+\sum_{t=1}^r j_{i_t}
+        -\frac{r(r-1)}2-\binom r2
+        +\tau(j_{i_1}\cdots j_{i_r}).
+    \]
+    由于
+    \[
+        \frac{r(r-1)}2+\binom r2=r(r-1)
+    \]
+    为偶数，故
+    \[
+        (-1)^{-\frac{r(r-1)}2-\binom r2}=1.
+    \]
+    于是这 \(r\) 次删除的总符号贡献为
+    \[
+        (-1)^{\sum_{t=1}^r i_t+\sum_{t=1}^r j_{i_t}}
+        \varepsilon(j_{i_1}\cdots j_{i_r}).
+    \]
+    删除后剩下的排列正是 \(j^{(I^c)}\)，其符号为
+    \[
+        \varepsilon(j^{(I^c)}).
+    \]
+    因此
+    \[
+        \varepsilon(j_1j_2\cdots j_n)
+        =
+        (-1)^{\sum_{t=1}^r i_t+\sum_{t=1}^r j_{i_t}}
+        \varepsilon(j_{i_1}j_{i_2}\cdots j_{i_r})
+        \varepsilon(j^{(I^c)}).
+    \]
+    证毕。
+\end{proof}
+
+\begin{Proposition}[Laplace（多行多列）展开]\label{Laplace展开}
+    设 \(A=(a_{ij})\in M_n(\K)\)，取定
+    \[
+        I=\{i_1<i_2<\cdots<i_r\}\subseteq N=\{1,\dots,n\}.
+    \]
+    若\(I\)视为列标集,则
+    \[
+        |A|
+        =
+        \sum\limits_{J \in N_{(r)}}
+        (-1)^{I+J}
+        |A_{IJ}|\,|A_{I^cJ^c}|.
+    \]
+    类似地，将\(I\)视为行标集,则有
+    \[
+        |A|
+        =
+        \sum\limits_{J \in N_{(r)}}
+        (-1)^{I+J}
+        |A_{JI}|\,|A_{J^cI^c}|.
+    \]
+\end{Proposition}
+
+\begin{proof}
+    由行列式定义，
+    \[
+        |A|
+        =
+        \sum_{\sigma\in P(N)}
+        \varepsilon(\sigma)
+        \prod_{k=1}^n a_{k,\sigma(k)}.
+    \]
+    由前知，\(\sigma\)可以分组，从而有
+    
+    \[
+        |A|
+        =
+        \sum\limits_{J \in N_{(r)}}
+        \sum\limits_{ \sigma(I)=J}
+        \varepsilon(\sigma)
+        \prod_{k=1}^n a_{k,\sigma(k)}.
+    \]
+    下面固定一个 \(J\)，计算内层和。
+
+    将 \(I\) 与 \(J\) 按升序写成
+    \[
+        I=\{i_1<\cdots<i_r\},
+        \qquad
+        J=\{j_1<\cdots<j_r\},
+    \]
+    并将补集写成
+    \[
+        I^c=\{i_{r+1}<\cdots<i_n\},
+        \qquad
+        J^c=\{j_{r+1}<\cdots<j_n\}.
+    \]
+    若 \(\sigma(I)=J\)，则存在唯一的两组排列
+    \[
+        \alpha\in P(\{1,\dots,r\}),\qquad
+        \beta\in P(\{1,\dots,n-r\}),
+    \]
+    使得
+    \[
+        \sigma(i_t)=j_{\alpha(t)}\quad (1\le t\le r),
+        \qquad
+        \sigma(i_{r+s})=j_{r+\beta(s)}\quad (1\le s\le n-r).
+    \]
+    其中\(\alpha\)描述的是\(\sigma(I)=J\)的双射；而\(\beta\)描述的是其补集中的双射。\\
+    于是
+    \[
+        \prod_{k=1}^n a_{k,\sigma(k)}
+        =
+        \left(\prod_{t=1}^r a_{i_t,j_{\alpha(t)}}\right)
+        \left(\prod_{s=1}^{n-r} a_{i_{r+s},j_{r+\beta(s)}}\right).
+    \]
+
+    同样地，我们还需要拆掉前面的\(\varepsilon(\sigma)\)。\\把行按 \(I\) 中顺序提前、列按 \(J\) 中顺序提前，所得行置换与列置换的符号分别为
+    \[
+        (-1)^{\sum_{i\in I}i-\frac{r(r+1)}2},
+        \qquad
+        (-1)^{\sum_{j\in J}j-\frac{r(r+1)}2}.
+    \]
+    而 \(\sigma\) 在这两组块内分别对应 \(\alpha,\beta\)，块内排列的符号为
+    \[
+        \varepsilon(\alpha)\varepsilon(\beta).
+    \]
+    因此
+    \[
+        \varepsilon(\sigma)
+        =
+        (-1)^{I+J}
+        \varepsilon(\alpha)\varepsilon(\beta),
+    \]
+    其中用到了 \(r(r+1)\) 为偶数，故 \((-1)^{r(r+1)}=1\)。
+
+    于是固定 \(J\) 的内层和为
+    \[
+    \begin{aligned}
+        &\sum\limits_{\sigma(I)=J}
+        \varepsilon(\sigma)
+        \prod_{k=1}^n a_{k,\sigma(k)}\\
+        &\qquad=
+        (-1)^{I+J}
+        \left(
+        \sum_{\alpha\in P(\{1,\dots,r\})}
+        \varepsilon(\alpha)
+        \prod_{t=1}^r a_{i_t,j_{\alpha(t)}}
+        \right)
+        \left(
+        \sum_{\beta\in P(\{1,\dots,n-r\})}
+        \varepsilon(\beta)
+        \prod_{s=1}^{n-r} a_{i_{r+s},j_{r+\beta(s)}}
+        \right)\\
+        &\qquad=
+        (-1)^{I+J}
+        |A_{I,J}|\,|A_{I^c,J^c}|.
+    \end{aligned}
+    \]
+    对 \(J\) 求和，即得
+    \[
+        |A|
+        =
+        \sum\limits_{J \in N_(r)}
+        (-1)^{I+J}
+        |A_{I,J}|\,|A_{I^c,J^c}|.
+    \]
+    这就是按行集 \(I\) 的拉普拉斯展开。按列集 \(J\) 展开同理，或对 \(A^T\) 使用按行展开即可。
+\end{proof}

@@ -1,0 +1,442 @@
+% chapters/ch01-linear-systems.tex
+
+\newpage
+
+\section{线性方程组的解与初等行变换}
+
+\subsection{线性方程组的初等变换}
+
+\begin{Definition}[解向量与解集]\label{解集}
+    设 \(c_i \in \K \ (i=1,2,\cdots,n)\)。若 \(x_i = c_i \ (i=1,2,\cdots,n)\) 为以 \(x_1, x_2, \cdots, x_n\) 为变量的线性方程组 \(E\) 之解，则 \(\gamma = (c_1, c_2, \cdots, c_n)^T\) 为 \(E\) 的解向量。所有 \(\gamma\) 的集合记为解集 \(S_E\)。
+\end{Definition}
+
+\begin{Definition}[同解]
+    若 \(E_1, E_2\) 的解集相同（即 \(S_{E_1} = S_{E_2}\)），则称 \(E_1, E_2\) 同解。
+\end{Definition}
+
+\begin{Remark}
+    同解变换是对方程组做任何变换的基石。如果一个变换不能保证让方程组保持变换前后的解集相同，那么这个变换对于解方程组来讲没有研究的价值。
+\end{Remark}
+
+\begin{Remark}
+    如何保证同解变换？一般思路：一解为 \(E_1\) 解则必为 \(E_2\) 解，同时反之亦然成立，即可证明。
+\end{Remark}
+
+
+回顾我们初中时研究线性方程组的加减消元法，我们实际上在做如下操作：
+
+\begin{enumerate}
+    \item 利用等式的基本性质，将原方程组的两个中某个未知数的系数化成相等或相反数的形式；
+    \item 再利用等式的基本性质将变形后的两个方程相加或相减，消去一个未知数，得到一个只包含更少变量方程。
+    \item 反复利用这种方法，在比较理想的情况下能得到形如\(ax=b\)的一元线性方程组，这个方程是易于求解的。
+    \item 最后反代求解出的变量至其他方程组中便可将方程组中变量减少\(1\)。
+\end{enumerate}
+
+下面我们把这种求解线性方程组的思路规范化。
+
+\begin{Definition}[线性方程组的初等行变换]
+    考虑对线性方程组 \(E\) 做的以下三种变换/映射（即初等变换 \(\mathcal{H}\)）：（由于篇幅限制，这里我们将每个方程\(a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n = b_i\)省略地记作\(\sum\limits^n_{k=1}a_{ik}x_k=b_i\)）
+    \begin{enumerate}
+        \item \(\mathcal{H}_{ij}^\lambda\)：将 \(E\) 的第 \(i\) 个方程乘以 \(\lambda\) 倍加至第 \(j\) 个方程。
+        \[
+            \begin{cases}
+                \quad \vdots\\
+                \sum\limits^n_{k=1}a_{ik}x_k=b_i \\
+                \quad \vdots \\
+                \sum\limits^n_{k=1}a_{jk}x_k=b_j \\
+                \quad \vdots
+            \end{cases}
+            \to
+            \begin{cases}
+                \quad \vdots\\
+                \sum\limits^n_{k=1}a_{ik}x_k=b_i \\
+                \quad \vdots \\
+                \sum\limits^n_{k=1}(\lambda a_{ik}+a_{jk})x_k=(\lambda b_i + b_j) \\
+                \quad \vdots
+            \end{cases}
+        \] 
+        
+        \item \(\mathcal{H}_{ij}\)：互换 \(E\) 中第 \(i, j\) 个方程之位置。 
+        \[
+            \begin{cases}
+                \quad \vdots\\
+                \sum\limits^n_{k=1}a_{ik}x_k=b_i \\
+                \quad \vdots \\
+                \sum\limits^n_{k=1}a_{jk}x_k=b_j \\
+                \quad \vdots
+            \end{cases}
+            \to
+            \begin{cases}
+                \quad \vdots\\
+                \sum\limits^n_{k=1}a_{jk}x_k=b_j \\
+                \quad \vdots \\
+                \sum\limits^n_{k=1}a_{ik}x_k=b_i \\
+                \quad \vdots
+            \end{cases}
+        \]
+        
+        \item \(\mathcal{H}_i^\mu\)：用 \(\K\) 中非零量 \(\mu\) 乘 \(E\) 中第 \(i\) 个方程。 
+        \[
+            \begin{cases}
+                \quad \vdots\\
+                \sum\limits^n_{k=1}a_{ik}x_k=b_i \\
+                \quad \vdots
+            \end{cases}
+            \to
+            \begin{cases}
+                \quad \vdots\\
+                \sum\limits^n_{k=1}\mu a_{ik}x_k=\mu b_i \\
+                \quad \vdots
+            \end{cases}
+        \]
+    \end{enumerate}
+\end{Definition}
+
+则直接代入易证以下命题：
+
+\begin{Proposition}
+    \(\mathcal{H}\) 为初等变换，有 \(E \xrightarrow{\mathcal{H}} E'\)，则有 \(S_E \subset S_{E'}\)。
+\end{Proposition}
+
+\begin{Proposition}
+    \(E, E_1, E_2, E_3\) 满足 \(E \xrightarrow{\mathcal{H}_{ij}^\lambda} E_1, \quad E \xrightarrow{\mathcal{H}_{ij}} E_2, \quad E \xrightarrow{\mathcal{H}_i^\mu} E_3\)。
+    则有：\(E_1 \xrightarrow{\mathcal{H}_{ij}^{-\lambda}} E, \quad E_2 \xrightarrow{\mathcal{H}_{ij}} E, \quad E_3 \xrightarrow{\mathcal{H}_i^{1/\mu}} E\)。
+\end{Proposition}
+
+从而可证 \(S_{E'} \subset S_E\)，故 \(S_{E'} = S_E\)，从而得证 \(\mathcal{H}\) 为同解变换。
+
+\begin{Corollary}\label{初等变换同解}
+    归纳可证 \(E\) 做有限次 \(\mathcal{H}\) 变换，解仍相同。
+\end{Corollary}
+
+\subsection{用初等行变换线性方程组}
+
+对于 \(s\) 个方程、\(n\) 个未知数的方程组，且各行首个非零系数（主元）依次出现，我们先做如下直观讨论：
+
+\textbf{情形一： \(s = n\) 时：}
+对于 \(n=1\)，显然有解 \(x_1 = \frac{b_1}{a_{11}}\) 且唯一。
+对于 \(n>1\)，可从最后一行解出 \(x_n = \frac{b_n}{a_{nn}} = c_n\)，将其代入上一行，从而转化为 \(n-1\) 阶方程组。依此类推，递归回代可得唯一解。
+
+\textbf{情形二： \(s > n\) 时：}
+则第 \(n+1\) 至 \(s\) 个方程为 \(0 = b_{n+1}, \cdots, 0 = b_s\)。
+若 \(b_{n+1}, b_{n+2}, \cdots, b_s\) 不全为 \(0\)，则无解；若全为 \(0\)，则退化为情况 ①，有唯一解。
+
+\textbf{情形三： \(s < n\) 时：}
+主元数少于未知数，直观上会有无穷多解。例如：
+\begin{align*}
+    a_{11}x_1 + a_{12}x_2 + a_{13}x_3 + a_{14}x_4 + a_{15}x_5 &= b_1, \\
+    a_{23}x_3 + a_{24}x_4 + a_{25}x_5 &= b_2, \\
+    a_{33}x_3 + a_{34}x_4 + a_{35}x_5 &= b_3.
+\end{align*}
+对于 \(\forall c_2, c_5 \in \K\)，若令 \(x_2 = c_2, x_5 = c_5\)，则它们变为常数，可移项至等式右边。另命名 \(y_1 = x_1, y_3 = x_3, y_4 = x_4\)，则有：
+\begin{align*}
+    a_{11}y_1 + a_{13}y_3 + a_{14}y_4 &= b_1 - a_{12}c_2 - a_{15}c_5, \\
+    a_{23}y_3 + a_{24}y_4 &= b_2 - a_{25}c_5, \\
+    a_{34}y_4 &= b_3 - a_{35}c_5.
+\end{align*}
+这即转化为 \(s=n\) 的情况，有唯一解。而 \(c_2, c_5\) 任取，因此原方程组有无穷多解。
+
+
+
+\subsection{向量的加法与数乘}
+
+\begin{Definition}[\(\K^n\) 上的线性运算]
+    设\(\alpha = (a_1, a_2, \cdots, a_n) \in \K^n\), \(\beta = (b_1, b_2, \cdots, b_n) \in \K^n\)。
+    \begin{itemize}
+        \item 在 \(\K^n\) 上定义\textbf{加法}：\(+ : \K^n \times \K^n \to \K^n\)，即 \((\alpha, \beta) \mapsto (a_1+b_1, a_2+b_2, \cdots, a_n+b_n)\)。（严格地说应为 \(+(\alpha, \beta) = (\cdots)\)，即“\(+\)”为函数名）
+        \item 在 \(\K^n\) 上定义\textbf{数乘}：\(\cdot : \K \times \K^n \to \K^n\)，即 \((k, \alpha) \mapsto (ka_1, ka_2, \cdots, ka_n)\)。
+    \end{itemize}
+\end{Definition}
+
+\subsection{矩阵形的初等变换与阶梯形矩阵}
+
+线性方程组的表示方式太繁琐了。我们应该找一个更简便的线性方程组的表示方式。我们发现，实际上变量的形式与解方程本身是无关的，方程的解只与各项系数和常项有关。由此，我们引出了矩阵的表示方式。
+
+\begin{Definition}[增广矩阵与系数矩阵]
+    对于一个线性方程组 \(E\):
+    \[
+        E:\begin{cases}
+            a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1, \\
+            a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2, \\
+            \quad \vdots \\
+            a_{s1}x_1 + a_{s2}x_2 + \cdots + a_{sn}x_n = b_s
+        \end{cases}
+    \]
+    上述方程组可对应增广矩阵 \(\tilde{A}\)：
+    \[
+        \tilde{A} = \begin{pmatrix} 
+        a_{11} & a_{12} & \cdots & a_{1n} & b_1 \\ 
+        a_{21} & a_{22} & \cdots & a_{2n} & b_2 \\ 
+        \vdots & \vdots & & \vdots & \vdots \\ 
+        a_{s1} & a_{s2} & \cdots & a_{sn} & b_s 
+        \end{pmatrix}.
+    \]
+    上述方程组中各系数可对应系数矩阵 \(A\)：
+    \[
+        A = \begin{pmatrix} 
+        a_{11} & a_{12} & \cdots & a_{1n} \\ 
+        a_{21} & a_{22} & \cdots & a_{2n} \\ 
+        \vdots & \vdots & & \vdots\\ 
+        a_{s1} & a_{s2} & \cdots & a_{sn}
+        \end{pmatrix}.
+    \]
+\end{Definition}
+
+同样地,线性方程组的初等行变换可以放到矩阵上:
+
+\begin{Definition}[矩阵初等行变换]
+    记 
+    \[
+        A = \begin{pmatrix} \alpha_1 \\ \alpha_2 \\ \vdots \\ \alpha_s \end{pmatrix} \in M_{s \times n}(\K)
+    \]
+    仿照线性方程组,将下列对矩阵的变换称作矩阵的初等行变换：
+    
+    \noindent
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \(\mathcal{H}_{ij}^\lambda\)：第 \(i\) 行乘 \(\lambda\) 加到第 \(j\) 行\\[0.5em]
+        $A =
+        \begin{pmatrix}
+            \vdots \\
+            \alpha_i \\
+            \vdots \\
+            \alpha_j \\
+            \vdots
+        \end{pmatrix}
+        \to
+        \begin{pmatrix}
+            \vdots \\
+            \alpha_i\\
+            \vdots \\
+             \lambda \alpha_i +\alpha_j  \\
+            \vdots
+        \end{pmatrix}$
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \(\mathcal{H}_{ij}\)：交换第 \(i, j\) 行\\[0.5em]
+        $A =
+        \begin{pmatrix}
+            \vdots \\
+            \alpha_i \\
+            \vdots \\
+            \alpha_j \\
+            \vdots
+        \end{pmatrix}
+        \to
+        \begin{pmatrix}
+            \vdots \\
+            \alpha_j \\
+            \vdots \\
+            \alpha_i \\
+            \vdots
+        \end{pmatrix}$
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \(\mathcal{H}_i^\mu\)：第 \(i\) 行乘 \(\mu\ (\mu \neq 0)\)\\[0.5em]
+        $A =
+        \begin{pmatrix}
+            \vdots \\
+            \alpha_i \\
+            \vdots
+        \end{pmatrix}
+        \to
+        \begin{pmatrix}
+            \vdots \\
+            \mu \alpha_i \\
+            \vdots
+        \end{pmatrix}$
+    \end{minipage}
+    
+    \vspace{0.8em}
+
+\end{Definition}
+
+我们现在有了一套表达清晰且易于使用的数学工具了，可以着手研究一般情况下的方程该如何求解了。回望之前解线性方程组过程中，我们希望让方程中的变元不断变少，最终得到方程左侧只剩下一个变元的情况，由此先求解出一个变元的取值，并不断反代回其他方程。那么这种形态的方程组在矩阵侧的对应是什么呢？
+
+\begin{Remark}
+    \textbf{本章接下来的讨论中都是对系数矩阵进行讨论的，而不是增广矩阵。}
+\end{Remark}
+
+\begin{Definition}[行标、列标、零行、主元]
+    \leavevmode
+    \begin{itemize}
+        \item 对于矩阵，第 \(i\) 行，以及第 \(i\) 行的所有矩阵元的行标为 \(i\)。
+        \item 对于矩阵，第 \(j\) 列，以及第 \(j\) 列的所有矩阵元的列标为 \(j\)。
+        \item 对于矩阵，若一行的元素全部为 \(0\)，则该行称为零行。
+        \item 对于矩阵中的第 \(k\) 行，该行不为零行，则从第一列开始的首个非零元称为该行的主元。
+    \end{itemize}
+\end{Definition}
+
+\begin{Definition}[行阶梯形矩阵]
+    设 \(A \in M_{s \times n}(\K)\)。若矩阵满足：
+    \begin{enumerate}
+        \item 零行处于非零行下方；
+        \item 对于两个非零行，下一行主元的列标严格大于上一行主元的列标。
+    \end{enumerate}
+    则称该矩阵为行阶梯形矩阵。
+\end{Definition}
+
+实际上，每个矩阵是否能化成这种阶梯型是需要证明的。不过我们先姑且认为可以通过初等行变换把矩阵化成阶梯型。我们先聚焦于这种特殊矩阵的解法。
+
+\begin{Proposition}
+    记阶梯形矩阵 \(A\) 中非零行数为 \(r\)。有 \(r \leq n\) 且 \(r \leq s\)。
+\end{Proposition}
+
+\begin{proof}
+    由定义，非零行数不大于总行数，故 \(r \le s\)。 \\
+    而每一非零行都对应一个主元，故主元总数即为 \(r\)。\\
+    对于阶梯形矩阵，不存在两个主元的列标相同，因而 \(r \le n\)。
+\end{proof}
+
+因而可以分四种情况讨论阶梯型的\textbf{系数矩阵}对应方程组的解。矩阵简图中，\(\bigcirc\) 表示主元，\(\square\) 表示非主元，空白表示 \(0\)。   
+
+\vspace{1em}
+
+% ================= 情况 1 =================
+\noindent
+\begin{minipage}[t]{0.32\textwidth}\label{线性方程组情形一}
+    \textbf{一、 \(s = n = r\) 时：}\\[0.5em]
+    $\begin{pmatrix}
+        \bigcirc & \square & \cdots & \square \\
+                 & \bigcirc & \cdots & \square \\
+                 &          & \ddots & \vdots \\
+                 &          &        & \bigcirc
+    \end{pmatrix}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.64\textwidth}
+    \vspace{0pt}
+    对于 \(n=1\)，显然有解 \(x_1 = \frac{b_1}{a_{11}}\) 且唯一。\par
+    对于 \(n>1\)，可从最后一行解出 \(x_n = \frac{b_n}{a_{nn}} = c_n\)，将其代入上一行，从而转化为 \(n-1\) 阶方程组。依此类推，递归回代可得唯一解。
+\end{minipage}
+
+\vspace{1.5em}
+
+% ================= 情况 2 =================
+\noindent
+\begin{minipage}[t]{0.32\textwidth}
+    \textbf{二、 \(s > n = r\) 时：}\\[0.5em]
+    $\begin{pmatrix}
+        \bigcirc & \square & \cdots & \square \\
+                 & \bigcirc & \cdots & \square \\
+                 &          & \ddots & \vdots \\
+                 &          &        & \bigcirc \\
+                 \\
+                 &
+    \end{pmatrix}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.64\textwidth}
+    \vspace{0pt}
+    若第 \(n+1\) 至 \(s\) 行（全零行）的常数项若不全为 \(0\)，则会出现恒不等式，无解；反之，若全为 \(0\)，则退化为情况一，有唯一解。
+\end{minipage}
+
+\vspace{1.5em}
+
+% ================= 情况 3 =================
+\noindent
+\begin{minipage}[t]{0.32\textwidth}\label{线性方程组情形三}
+    \textbf{三、 \(r = s < n\) 时：}\\[0.5em]
+    $\begin{pmatrix}
+        \bigcirc & \square & \square & \cdots & \square & \square \\
+                 &          & \bigcirc & \cdots & \square & \square \\
+                 &          &          & \ddots & \vdots & \vdots \\
+                 &          &          &        & \bigcirc & \square
+    \end{pmatrix}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.64\textwidth}
+    \vspace{0pt}
+    这种情况是我们需要重点考虑的。由于第三章的时候会经常用到这个结论，因此我们专门把它提出来当作一个命题来写。见下文。
+\end{minipage}
+
+\vspace{1.5em}
+
+% ================= 情况 4 =================
+\noindent
+\begin{minipage}[t]{0.32\textwidth}\label{线性方程组情形四}
+    \textbf{四、 \(r < s\) 且 \(r < n\) 时：}\\[0.5em]
+    $\begin{pmatrix}
+        \bigcirc & \square & \square & \cdots & \square & \square \\
+                 &          & \bigcirc & \cdots & \square & \square \\
+                 &          &          & \ddots & \vdots & \vdots \\
+                 &          &          &        & \bigcirc & \square \\
+                 \\
+                 &
+    \end{pmatrix}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.64\textwidth}
+    \vspace{0pt}
+    既含有全零行，主元数又少于未知数。若全零行的常数项不全为 \(0\)，则无解；否则退回至情况三，有无穷多解。
+\end{minipage}
+
+\vspace{1em}
+
+\begin{Proposition}\label{变量多于方程数的线性方程组的解法}
+    设主元个数为\(r\),系数矩阵\(A \in M_{s \times n}(\K)\).若有\(r = s < n\),那么该方程必有无穷多解。
+\end{Proposition}
+\begin{proof}
+    命题即主元数少于未知数。对于自由变量，任取数域中的值代替：\par
+    记主元对应列标组成的集合为 \(\{m_1, m_2, \cdots, m_r\}\)，并记 \(\{l_1, l_2, \cdots, l_{n-r}\} = \{1, 2, \cdots, n\} \setminus \{m_1, m_2, \cdots, m_r\}\)，这些列标所对应的变量则可自由替换，被称为自由变量。\par 
+    取 \((x_{l_1},x_{l_2},\cdots,x_{l_{n-r}})=(c_1,c_2,\cdots,c_{n-r})\) 可经过变元、移项得到新的方程：
+    \[
+        \tilde{A}=\begin{pmatrix}
+            \tilde{a}_{11} & \tilde{a}_{12} & \cdots & \tilde{a}_{1r} & \tilde{b}_1\\
+            \tilde{a}_{21} & \tilde{a}_{22} & \cdots & \tilde{a}_{2r} & \tilde{b}_2\\
+            \vdots & \vdots & \ddots & \vdots & \vdots\\
+            \tilde{a}_{r1} & \tilde{a}_{r2} & \cdots & \tilde{a}_{rr} & \tilde{b}_r
+        \end{pmatrix}
+    \]
+    其中原来的主元记为 \(y_i = x_{m_i}\)，\(\tilde{a}_{ij} = a_{i m_j}\)，而 \(\tilde{b}_i\) 仅由 \(b_i\) 和 \((c_1,c_2,\cdots,c_{n-r})\) 确定，因而为常数。
+    这即转化为 \(s=n\) 的情况，有唯一解。由于 \((c_1,c_2,\cdots,c_{n-r})\) 任取，因此原方程有无穷多解。\textbf{}
+\end{proof}
+
+\begin{Corollary}\label{变量多于方程数的齐次线性方程组有非零解}
+    特别地，对于齐次方程组，系数矩阵\(A \in M_{s \times n}(\K)\)若有\(s < n\),那么该方程必有无穷多解，也即该方程有非零解。
+\end{Corollary}
+
+至此我们可以看出，阶梯型矩阵的解集有三种情况：无解、唯一解、无穷多解，并且我们给出了每一种类型的解方程的流程。这就是大名鼎鼎的高斯消元法。
+接下来我们补充逻辑链中没有连起来的部分,任意矩阵是否能通过初等行变换化为阶梯形矩阵。
+
+\begin{Proposition}\label{任意矩阵可化为阶梯形矩阵}
+    任意矩阵均能通过有限次初等行变换化为与之同型的阶梯形矩阵。
+\end{Proposition}
+
+\begin{proof}
+    对矩阵的行数 \(s\) 进行数学归纳。
+    
+    \textbf{基础情况：} 当 \(s=1\) 时，若该行全为 \(0\)，则已是阶梯形矩阵；若该行有非零元，仅有一行的矩阵显然满足阶梯形矩阵的定义（不存在两行主元列标比较的问题），命题成立。
+    
+    \textbf{归纳步骤：} 假设对于任意 \((s-1) \times n\) 矩阵命题均成立。现考察 \(s \times n\) 矩阵 \(A\)。
+    \begin{enumerate}
+        \item 若 \(A\) 的所有元素全为 \(0\)，则 \(A\) 已经是阶梯形矩阵，命题成立。
+        \item 否则，设 \(A\) 中从左向右第一个包含非零元的列为第 \(j\) 列。不妨设该列中 \(a_{kj} \neq 0\)（\(1 \le k \le s\)）。
+        若 \(k \neq 1\)，通过互换第 \(1\) 行与第 \(k\) 行（初等行变换 \(\mathcal{H}_{1k}\)），使左上角首个非零元 \(a_{1j} \neq 0\)。
+        接着，对于 \(i=2, 3, \dots, s\)，利用第 \(1\) 行消去第 \(i\) 行的第 \(j\) 个元素：执行 \(\mathcal{H}_{1i}^{-a_{ij}/a_{1j}}\)。
+        此时矩阵 \(A\) 化为如下形式：
+        \[
+            \begin{pmatrix}
+            0 & \cdots & 0 & a_{1j} & a_{1,j+1} & \cdots & a_{1n} \\
+            0 & \cdots & 0 & 0 & a'_{2,j+1} & \cdots & a'_{2n} \\
+            \vdots & & \vdots & \vdots & \vdots & \ddots & \vdots \\
+            0 & \cdots & 0 & 0 & a'_{s,j+1} & \cdots & a'_{sn}
+            \end{pmatrix}
+        \]
+        其中第 \(j\) 列仅有首个元素非零。
+        \item 将右下方的 \((s-1) \times (n-j)\) 子矩阵记为 \(A'\)。由归纳假设，存在有限次初等行变换将 \(A'\) 化为阶梯形矩阵 \(B'\)。对原矩阵的后 \(s-1\) 行执行相同的初等行变换。因为变换仅在子矩阵 \(A'\) 内进行，不会影响第 \(1\) 行以及前 \(j\) 列的 \(0\)。
+        \item 变换后，矩阵前 \(j-1\) 列全为 \(0\)，第 \(j\) 列主元位于第 \(1\) 行，且后 \(s-1\) 行构成了阶梯形矩阵，其主元的列标必然大于 \(j\)。这完全符合行阶梯形矩阵的定义。
+    \end{enumerate}
+    综上，由数学归纳法可知，命题对于任意行数的矩阵均成立。
+\end{proof}
+
+\begin{Proposition}[解集 \(S_E\) 的三种可能]
+    综上，方程组的解集 \(S_E\) 只有三种可能：
+    \begin{enumerate}
+        \item \(S_E = \varnothing\)（无解）；
+        \item \(\operatorname{card}(S_E) = 1\)（唯一解）；
+        \item \(S_E\) 有无穷个元素（无穷多解）。
+    \end{enumerate}
+\end{Proposition}
+
+\begin{Corollary}[齐次线性方程组的解]
+    特别地，对于齐次方程组，必有零解，即不可能无解；若有非零解，对应情况 三/四 有无穷解；否则对应情况 一/二，有唯一解。    
+\end{Corollary}

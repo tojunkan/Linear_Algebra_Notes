@@ -1,0 +1,107 @@
+% v4 骨架：表出外层 + 两个上下侧栏 + 两簇 + 三栏对应
+% 空间簇内含 生成空间/子空间 两小框；向量组簇内含 相关/无关 两小框。
+% 只画骨架，不填 55 个刻画；不覆盖 v1–v3。
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[fontset=windows]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\begin{document}
+\begin{tikzpicture}[
+  outer/.style={draw=green!45!black, fill=green!3, dashed, rounded corners=10pt},
+  layer/.style={draw=blue!45, fill=blue!2, dashed, rounded corners=6pt},
+  sublayer/.style={draw=gray!40, fill=gray!2, dashed, rounded corners=4pt},
+  node/.style={draw=blue!50!black, fill=white, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  core/.style={node, draw=orange!60!black, fill=orange!8, thick},
+  side/.style={draw=green!45!black, fill=green!6, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  small/.style={node, font=\scriptsize, minimum height=7mm},
+  tinybox/.style={draw=gray!50, fill=gray!3, dashed, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=3pt},
+  edge/.style={-{Stealth[length=2mm]}, thick, draw=blue!60},
+  both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=blue!60},
+  thm/.style={-{Stealth[length=2mm]}, thick, draw=red!65},
+  dsh/.style={-{Stealth[length=2mm]}, thick, dashed, draw=gray!65},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+]
+
+% ================= 外层“表出” =================
+\draw[outer] (-12,1.2) rectangle (12,-12.8);
+\node[font=\small, text=green!45!black, anchor=north west] at (-11.8,1.1) {表出（外层：两个侧栏 + 两簇）};
+
+% ================= 上簇：线性空间 =================
+\draw[layer] (-1.5,-0.2) rectangle (11.4,-5.6);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-1.3,-0.3) {线性空间（上簇）};
+
+\draw[sublayer] (-1.2,-1.3) rectangle (4.2,-5.1);
+\node[font=\scriptsize, anchor=north west] at (-1.0,-1.4) {空间};
+\node[small, text width=3.4cm] (gen) at (1.5,-2.4) {生成空间 \(\langle W\rangle\)};
+\node[small, text width=3.4cm] (sub) at (1.5,-4.1) {子空间};
+\draw[both] (gen) -- node[lab,right] {显然 / 需证} (sub);
+
+\node[node, text width=3.0cm] (basis) at (6.3,-2.6) {基\\（极大组的对应）};
+\node[node, text width=3.0cm] (dim)  at (9.8,-2.6) {维数\\（秩的对应）};
+
+% ================= 下簇：向量组 =================
+\draw[layer] (-1.5,-6.6) rectangle (11.4,-12.0);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-1.3,-6.7) {向量组（下簇）};
+
+\draw[sublayer] (-1.2,-7.3) rectangle (4.2,-11.5);
+\node[font=\scriptsize, anchor=north west] at (-1.0,-7.4) {向量组};
+\node[small, text width=3.4cm] (dep) at (1.5,-8.4) {相关};
+\node[small, text width=3.4cm] (ind) at (1.5,-10.2) {无关};
+\draw[both] (dep) -- node[lab,right] {定义 / 排中律} (ind);
+
+\node[node, text width=3.2cm, minimum height=18mm] (max) at (6.3,-9.0) {极大无关组\\ 无关 + 表出所有};
+\node[core, text width=3.4cm, minimum height=18mm] (rank) at (9.8,-9.0) {秩\\ 信息量 / 不变量\\（任意极大组等势）};
+
+% 三栏竖直对应
+\draw[both] (1.5,-5.1) -- node[lab,right] {对应：向量组 \(\leftrightarrow\) 空间} (1.5,-7.3);
+\draw[both] (6.3,-3.6) -- node[lab,right] {对应：极大 \(\leftrightarrow\) 基} (6.3,-8.1);
+\draw[both] (9.8,-3.6) -- node[lab,right] {对应：秩 \(\leftrightarrow\) 维数} (9.8,-8.1);
+
+% ================= 侧栏（上下叠放） =================
+\node[side, text width=5.4cm, minimum height=18mm] (grpExp) at (-8.7,-2.6)
+  {向量组被表出\\ \(W_1\) 由 \(W_2\) 表出\\ 预序（自反、传递）\(\to\) 对称化得等价};
+
+\node[side, text width=5.4cm] (vecExp) at (-8.7,-7.4)
+  {向量被表出};
+
+\node[side, text width=5.4cm] (vecSpace) at (-8.7,-9.0)
+  {空间里任意向量\\ 能否表出（张成）/ 是否唯一（基）};
+
+\node[side, text width=5.8cm] (vecGroup) at (-8.7,-10.6)
+  {向量组内的向量\\ 零向量表出唯一 \(\iff\) \mbox{无关}；不唯一 \(\iff\) \mbox{相关}};
+
+% 侧栏内部
+\draw[edge] (vecExp.south) -- (vecSpace.north);
+\draw[edge] (vecExp.west) -- (-11.75,-7.4) -- (-11.75,-10.6) -- (vecGroup.west);
+
+% 侧栏到两簇
+\draw[edge] (grpExp.east) -- node[lab,above] {生成空间包含 / 秩不等式} (gen.west);
+
+\draw[edge] (vecSpace.east) -- (-4.0,-9.0) -- (-4.0,-4.1) --
+  node[lab,right] {张成 / 唯一表出} (sub.west);
+
+\draw[edge] (vecGroup.east) -- (-3.0,-10.6) -- (-3.0,-10.2) --
+  node[lab,right] {组内表出 \(\iff\) 相关/无关} (ind.west);
+
+% ================= 边缘概念（外层之外，底部两角） =================
+\node[tinybox] (short) at (-13.6,-11.8) {缩短 / 延伸};
+\node[tinybox] (det)   at (13.6,-11.8)  {行列式判据};
+
+\draw[dsh] (short.east) -- (-12.6,-11.8) -- (1.5,-11.8) --
+  node[lab,above] {稳定相关/无关} (1.5,-11.5);
+\draw[dsh] (det.west) -- (12.6,-11.8) -- (4.0,-11.8) --
+  node[lab,above] {方阵特例} (4.0,-11.5);
+
+% ================= 图例 =================
+\node[font=\scriptsize, anchor=west, align=left] at (-12.2,-13.6)
+  {蓝实线：定义 / 对应；灰虚线：子问题 / 边缘。\\
+   外层“表出”包住两个侧栏和两簇；本图只画骨架，未填 55 个刻画。};
+\end{tikzpicture}
+\end{document}

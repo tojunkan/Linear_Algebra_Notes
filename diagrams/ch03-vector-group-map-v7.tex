@@ -1,0 +1,128 @@
+% v7：在 v4 骨架上，把“相关/无关”的刻画尽量画成边与边标签。
+% 不新增 node；组内表出、表出唯一沿用侧栏框。
+% 秩相关两条线（无关↔秩、极大↔秩）按本轮要求删去。
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage[fontset=windows]{ctex}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\begin{document}
+\begin{tikzpicture}[
+  outer/.style={draw=green!45!black, fill=white, dashed, rounded corners=10pt},
+  layer/.style={draw=blue!45, fill=white, dashed, rounded corners=6pt},
+  sublayer/.style={draw=gray!40, fill=white, dashed, rounded corners=4pt},
+  node/.style={draw=blue!50!black, fill=white, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  core/.style={node, draw=orange!60!black, fill=white, thick},
+  side/.style={draw=green!45!black, fill=white, rounded corners=3pt,
+    align=center, font=\small, inner sep=4pt, minimum height=9mm},
+  small/.style={node, font=\scriptsize, minimum height=7mm},
+  tinybox/.style={draw=gray!50, fill=white, dashed, rounded corners=2pt,
+    align=center, font=\scriptsize, inner sep=3pt},
+  edge/.style={-{Stealth[length=2mm]}, thick, draw=blue!60},
+  both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=blue!60},
+  thm/.style={-{Stealth[length=2mm]}, thick, draw=red!65},
+  dsh/.style={-{Stealth[length=2mm]}, thick, dashed, draw=gray!65},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+]
+
+% ================= 外层“表出” =================
+\draw[outer] (-12,1.2) rectangle (12,-12.8);
+\node[font=\small, text=green!45!black, anchor=north west] at (-11.8,1.1) {表出};
+
+% ================= 上簇：线性空间 =================
+\draw[layer] (-1.5,-0.2) rectangle (11.4,-5.6);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-1.3,-0.3) {线性空间};
+
+\draw[sublayer] (-1.2,-1.3) rectangle (4.2,-5.1);
+\node[font=\scriptsize, anchor=north west] at (-1.0,-1.4) {空间};
+\node[small, text width=3.4cm] (gen) at (1.5,-2.4) {子空间};
+\node[small, text width=3.4cm] (sub) at (1.5,-4.1) {生成空间 \(\langle W\rangle\)};
+\draw[both] (gen.south) -- node[lab,right] {显然 / 需证} (sub.north);
+
+\node[node, text width=1.0cm] (basis) at (6.3,-2.6) {基};
+\node[node, text width=1.0cm] (dim)  at (9.8,-2.6) {维数};
+
+% ================= 下簇：向量组 =================
+\draw[layer] (-1.5,-6.6) rectangle (11.4,-12.0);
+\node[font=\scriptsize, text=blue!50!black, anchor=north west] at (-1.3,-6.7) {向量组};
+
+\draw[sublayer] (-1.2,-7.3) rectangle (4.2,-11.5);
+\node[font=\scriptsize, anchor=north west] at (-1.0,-7.4) {向量组};
+\node[small, text width=3.4cm] (dep) at (1.5,-8.4) {相关};
+\node[small, text width=3.4cm] (ind) at (1.5,-10.2) {无关};
+\draw[both] (dep.south) -- node[lab,right] {排中律（需证）} (ind.north);
+
+\node[node, text width=2.0cm, minimum height=10mm] (max) at (6.3,-9.0) {极大无关组};
+\node[core, text width=1.0cm, minimum height=10mm] (rank) at (9.8,-9.0) {秩};
+
+% 三栏竖直对应
+\draw[both] (sub.south) -- node[lab,right] {对应：向量组 \(\leftrightarrow\) 空间} (dep.north);
+\draw[both] (basis.south) -- node[lab,right] {对应：极大 \(\leftrightarrow\) 基} (max.north);
+\draw[both] (rank.north) -- node[lab,right] {对应：秩 \(\leftrightarrow\) 维数} (dim.south);
+
+% ================= 侧栏（上下叠放） =================
+\node[side, text width=5.4cm, minimum height=18mm] (grpExp) at (-8.7,-2.4)
+  {向量组\(W_1\) 由 \(W_2\) 表出};
+
+\node[side, text width=2.4cm] (vecExp) at (-10.0,-9.3)
+  {向量被表出};
+
+\node[side, text width=2.4cm] (vecSpace) at (-7.0,-8.4)
+  {表出唯一};
+
+\node[side, text width=2.4cm] (vecGroup) at (-7.0,-10.2)
+  {组内表出};
+
+% 侧栏内部
+\draw[edge] (vecExp.east) -- (vecSpace.west);
+\draw[edge] (vecExp.east) -- (vecGroup.west);
+
+% 侧栏到两簇（保留 v4 骨架线）
+\draw[edge] (grpExp.east) -- node[lab,above] {生成空间包含 / 秩不等式} (gen.west);
+
+
+
+
+% ================= 相关/无关 的四条刻画线 =================
+% 相关 ↔ 表出唯一
+\draw[both] (vecSpace.east) -- node[lab,above] {零向量表出不唯一\\} (dep.west);
+
+% 无关 ↔ 表出唯一（下弯，避开与“组内表出↔相关”的交叉）
+\draw[both] (vecSpace.east) -- node[lab, below,pos=0.3] {生成空间里任何向量表出唯一} (ind.west);
+
+% 相关 ↔ 组内表出（上弯；不另加标签：node 本身即“组内表出”）
+\draw[both] (vecGroup.east) to[out=20,in=200] (dep.west);
+
+% 无关 ↔ 组内表出
+\draw[both] (vecGroup.east) -- node[lab,below,pos=0.4] {任一向量不能由其余表出} (ind.west);
+
+% ================= 极大无关组的两条刻画线 =================
+\draw[both] (dep.east) -- node[lab,above] {删减} (max.west);
+\draw[both] (ind.east) to[out=20,in=-90] node[lab,below,pos=0.55] {扩充} (max.south);
+
+% ================= 行列式判据 =================
+\node[tinybox] (det) at (10.8,-11.3) {行列式判据};
+\draw[dsh] (ind.south east) --
+  node[lab,above] {\(n\) 个 \(n\) 维向量 \(\det\neq0\)} (det.west);
+
+% ================= 无关的边界与单向注记 =================
+\draw[dsh] (ind.south) to[out=-150,in=-30,looseness=5]
+  node[lab,below,align=left] {空集无关}
+  (ind.south);
+
+
+% ================= 边缘概念（外层之外，底部左角） =================
+\node[tinybox] (short) at (-13.6,-11.8) {缩短 / 延伸};
+\draw[dsh] (short.east) -- (short.east -| ind.south west) --
+  node[lab,above,pos=0.3] {保持相关/无关} (ind.south west);
+
+% ================= 图例 =================
+\node[font=\scriptsize, anchor=west, align=left] at (-12.2,-13.6)
+  {蓝实线：定义 / 等价 / 刻画；灰虚线：边界、特例与单向注记。\\
+   本轮只填“相关/无关”一簇；秩相关的两条线暂不画。};
+\end{tikzpicture}
+\end{document}

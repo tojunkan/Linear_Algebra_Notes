@@ -1,0 +1,216 @@
+% chapters/ch00-notation.tex
+
+\newpage
+
+\section{符号与约定}
+
+\subsection{线性代数研究的问题}
+
+从历史角度上看，线性代数最初是用来求解线性方程组的。然而这却引出了一个非常有用且非常基本的数学模型——线性空间与线性映射。我们习以为常的加法、数字的乘法将成为这个数学模型最基础的公理，而正因为它太过广泛地出现在数学各处，因此线性代数实际上教会了我们一整套处理各种只要符合线性的数学问题。
+
+我们将沿袭历史的脉络，先观察线性方程组是如何求解的。由此我们不断深挖，一窥线性空间下数学大厦的深处。
+
+\subsection{集合基础}
+
+\begin{Convention}[集合相关记号]
+    本课程中，常用如下记号：
+    \begin{itemize}
+        \item \(x \in A\) 表示 \(x\) 属于集合 \(A\)；
+        \item \(\varnothing\) 表示空集。
+    \end{itemize}
+\end{Convention}
+
+\begin{Convention}[元素相等]
+    若 \(a_1 \in A\) 且 \(a_2 \in A\)，\(a_1 = a_2\) 意为 \(a_1, a_2\) 代表集合 \(A\) 中的同一元素。
+\end{Convention}
+
+\begin{Definition}[子集]
+    若对于任意 \(x \in A\)，都有 \(x \in B\)，则称 \(A\) 为 \(B\) 的子集，记作 \(A \subset B\)。
+\end{Definition}
+
+\begin{Remark}
+    有些资料中\(\subset\)被视作真子集。本资料中并不严格限制为真子集，即\(\subset\)与\(\subseteq\)的意义一致。需要强调真子集的时候会使用\(\subsetneq\)。
+\end{Remark}
+
+\begin{Definition}[集合相等]
+    若 \(A \subset B\) 且 \(B \subset A\)，则称集合 \(A\) 与 \(B\) 相等，记作 \(A = B\)。
+\end{Definition}
+
+\begin{Definition}[交、并与差集]
+    设 \(A, B\) 为集合，定义：
+    \begin{itemize}
+        \item \(A\) 与 \(B\) 的交集为 \(A \cap B = \{x \mid x \in A \text{ 且 } x \in B\}\)；
+        \item \(A\) 与 \(B\) 的并集为 \(A \cup B = \{x \mid x \in A \text{ 或 } x \in B\}\)；
+        \item \(A\) 与 \(B\) 的差集为 \(A \setminus B = \{x \mid x \in A \text{ 且 } x \notin B\}\)（有时也记作 \(A - B\)）。
+    \end{itemize}
+\end{Definition}
+
+\begin{Definition}[集合的阶数]设\(A\)为集合。
+    \begin{itemize}
+        \item 若 \(A\) 有有限个元素，则称之为有限集合，否则为无限集合。
+        \item 对于有限集合 \(A\)，记\(|A|\) 为其元素个数，有限集合记为 \(|A| < \infty\)。
+        \item 若\(A\)有无限个元素，则记\(\mid A\mid = \infty\)。
+    \end{itemize}
+\end{Definition}
+
+\begin{Definition}[笛卡尔积]
+    设 \(A, B\) 为集合，定义 \(A\) 与 \(B\) 的笛卡尔积为所有有序二元组构成的集合，即
+    \[
+        A \times B = \{(a, b) \mid a \in A, b \in B\}.
+    \]
+    此定义可自然推广至 \(n\) 个集合之间的笛卡尔积。
+\end{Definition}
+
+\begin{Convention}[有序元组的相等]
+    两个有序二元组相等当且仅当其对应分量相等，即
+    \[
+        (a_1, b_1) = (a_2, b_2) \iff a_1 = a_2 \text{ 且 } b_1 = b_2.
+    \]
+    此定义可自然推广至 \(n\) 元组。
+\end{Convention}
+
+\begin{Definition}[\(A^n\)]
+    设 \(A\) 为集合，定义 \(A^n\) 为所有由 \(A\) 中元素构成的 \(n\) 元有序组构成的集合，即
+    \[
+        A^n = \{(a_1, a_2, \cdots, a_n) \mid \forall i \in \{1, 2, \cdots, n\}, a_i \in A\}.
+    \]
+\end{Definition}
+
+\subsection{线性方程组与矩阵}
+
+\begin{Definition}[线性方程组]
+    设 \(\K\) 为数域，形如
+    \[
+        E:\begin{cases}
+            a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1, \\
+            a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2, \\
+            \quad \vdots \\
+            a_{s1}x_1 + a_{s2}x_2 + \cdots + a_{sn}x_n = b_s
+        \end{cases}
+    \]
+    的方程组称为数域 \(\K\) 上的 \(n\) 元线性方程组。其中 \(x_1, x_2, \cdots, x_n\) 为未知量，\(a_{ij}\) 为系数，\(b_i\) 为常数项，或简称常项。  \\
+    特别地，当常数项均为\(0\)时，将这种线性方程组称为齐次线性方程组；否则称为非齐次线性方程组。
+\end{Definition}
+
+本课程后期会学习线性方程组的其他表示方式。
+
+\begin{Definition}[线性方程组的解]
+    若取定一组数 \(c_1, c_2, \cdots, c_n\)，代入后使\(n\)元方程组\(E\)中各等式成立（即变为恒等式），则称有序组 \((c_1, c_2, \cdots, c_n)\) 为该线性方程组的一个解。
+\end{Definition}
+
+\begin{Remark}
+    当 \(x_i\) 仅为形式变量时，其运算性质（如加法、乘法、等号）并未在数的意义下严格定义。
+\end{Remark}
+
+\begin{Definition}[零解与非零解]
+    对于上述线性方程组，若某解 \((c_1, c_2, \cdots, c_n)\) 满足 \(\forall i \in \{1, 2, \cdots, n\}, c_i = 0\)，则称该解为零解；否则称为非零解。
+\end{Definition}
+
+\begin{Definition}[矩阵]
+    数域 \(\K\) 中 \(s\) 行 \(n\) 列的数表
+    \[
+        A=\begin{pmatrix}
+            a_{11} & a_{12} & \cdots & a_{1n} \\
+            a_{21} & a_{22} & \cdots & a_{2n} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            a_{s1} & a_{s2} & \cdots & a_{sn}
+        \end{pmatrix}
+    \]
+    称为数域 \(\K\) 上的 \(s \times n\) （即\(s\)行\(n\)列）矩阵，简记为 \((a_{ij})_{s \times n}\)，并记所有数域 \(\K\) 上的\(s\)行\(n\)列的矩阵为\(M_{s \times n}(\K)\)。\\
+    特别地，当\(s = n\)时，也称矩阵为方阵，矩阵的行（列）数为阶数，同时所有数域 \(\K\) 上的\(n\)阶矩阵组成的集合记为\(M_n(\K)\)。\\
+    矩阵（即上文中数表）中 \(a_{ij}\) 称为矩阵的第 \((i, j)\)（\(i\)行\(j\)列） 元（或称之为矩阵元）。
+\end{Definition}
+
+\begin{Convention}[零矩阵]
+    $\bm{0}$ 表示全部矩阵元均为\(0\)的矩阵。其具体的行列数由上下文决定。
+\end{Convention}
+
+\begin{Definition}[行向量]
+    若矩阵仅有一行，即形如 \(\alpha = (a_1, a_2, \cdots, a_n) \in M_{1 \times n}(\K)\)，则称此类矩阵为行向量。
+
+    其中\(\alpha(i)=a_i\quad (i \in \{1,2,\cdots,n \})\)称为其第\(i\)个分量。
+\end{Definition}
+
+\begin{Definition}[矩阵的转置]
+    设矩阵 \(A = (a_{ij})_{s \times n}\)，定义其转置为 \(n \times s\) 矩阵 \(B = (b_{ij})_{n \times s}\)，其中对应元素满足
+    \[
+        b_{ji} = a_{ij}, \quad \forall i \in \{1, \cdots, s\}, j \in \{1, \cdots, n\}.
+    \]
+    记作 \(A^T\)。
+\end{Definition}
+
+\begin{Definition}[列向量]
+    若矩阵仅有一列，即形如 \(\beta = (b_1, b_2, \cdots, b_n)^T \in M_{n \times 1}(\K)\)，则称此类矩阵为列向量。
+
+    其中\(\beta(i)=b_i\quad (i \in \{1,2,\cdots,n \})\)称为其第\(i\)个分量。
+\end{Definition}
+
+\begin{Convention}
+    本课程中不同于通用记号，为与行向量做区分，将数域 \(\K\) 上全体 \(n\) 维列向量的集合记为 \({}^n\K\)，而行向量仍与通用的\(\K^n\)保持一致。
+\end{Convention}
+
+\subsection{映射与数域}
+
+\begin{Definition}[映射]
+    设 \(A, B\) 为集合，给定一个对应规则 \(f\)。若对于 \(A\) 中任意元素 \(a\)，均能唯一确定 \(B\) 中的一个元素 \(b\) 与之对应，则称 \(f\) 为从 \(A\) 到 \(B\) 的映射，记作 \(f: A \to B\)。
+\end{Definition}
+
+\begin{Definition}[像、定义域与值域]
+    在映射 \(f: A \to B\) 中，若 \(a \in A\) 对应到 \(b \in B\)，记作 \(f(a) = b\)，此时称 \(b\) 为 \(a\) 的像（或写作 \(a \mapsto b\)）。\(A\) 称为 \(f\) 的定义域，\(B\) 称为 \(f\) 的值域（或陪域）。
+\end{Definition}
+
+\begin{Definition}[变换]
+    \leavevmode
+    \begin{itemize}
+        \item 集合 \(A \to A\) 的映射称为 \(A\) 上的变换。
+        \item 对集合 \(A \to A\) 的映射，若\(A\)中每个元素映射到自身,则称之为恒等映射（恒同映射），并记这种映射为\(\bm{1}_A\)。
+        \item 对 \(f: A \to B\)，若 \(A\) 中不同元素的像不同，则称 \(f\) 为单射。
+        \item 若 \(\forall b \in B, \exists a \in A\) 使 \(f(a) = b\) 成立，则称 \(f\) 为满射。（记 \(f(A) = \{f(a) \mid a \in A\}\) 为像集。若 \(B = f(A)\)，则 \(f\) 为满射）。
+        \item 其中既单又满的映射为双射，又称一一映射。
+        \item 双射的变换称为置换（或排列）。
+    \end{itemize}
+\end{Definition}
+
+\begin{Remark}
+    注意区分：一般映射仅仅要求 \(A\) 中的每个元素都有像，且每个元素只对应一个像，但这些像未必能填满集合\(B\)；而满射进一步要求 \(B\) 中的每个元素都被映射到。
+\end{Remark}
+
+
+\begin{Definition}[二元运算]\label{二元运算}
+    设 \(A\) 为集合，若映射 \(f: A \times A \to A\)（即运算结果仍属于 \(A\)，满足封闭性），则称 \(f\) 为集合 \(A\) 上的二元运算。
+\end{Definition}
+
+\begin{Example}
+    例如，通常的加法“\(+\)”即是 \(\R \times \R \to \R\) 的映射:
+    \(+: \R \times \R \to \R, (a, b) \mapsto a+b\)\\
+    或者说，实际上\(2+3=5\)应该写成：
+    \[
+        +(2, 3) = 5
+    \]
+    不过这样写太过迂腐了，我们还是更习惯简记的中缀的表达。
+\end{Example}
+
+\begin{Definition}[数域]
+    设 \(\K\) 为复数集 \(\C\) 的子集，若满足以下条件：
+    \begin{enumerate}
+        \item \(0, 1 \in \K\)；
+        \item \(\forall a, b \in \K\)，\(a+b \in \K\)、\(ab \in \K\) 且 \(a-b \in \K\)；
+        \item \(\forall a, b \in \K\)，若 \(b \neq 0\)，则 \(a/b \in \K\)。
+    \end{enumerate}
+    则称集合 \(\K\) 为一个数域。
+\end{Definition}
+
+\begin{Definition}[数乘运算]
+    设 \(A\) 为集合，\(\K\) 为数域。若存在映射 \(f: \K \times A \to A\)，则称 \(f\) 为 \(A\) 上的 \(\K\) 乘积运算（或数乘运算）。
+\end{Definition}
+
+\subsection{常用缩写}
+
+\begin{Convention}
+    \begin{itemize}
+        \item \(RHS\)即right hand side，表示等式的右侧；
+        \item \(LHS\)即left hand side，表示等式的右侧；
+        \item \(s.t.\)即such that，表示“使”；
+        \item \(i.e.\)即拉丁语id est，表示“即”，“换句话说”；
+    \end{itemize}
+\end{Convention}

@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{hyperref}
+\usepackage{array}
+
+% ---------- 定理环境 ----------
+\theoremstyle{definition}
+\newtheorem{Definition}{Definition}[subsection]
+\newtheorem{Example}{Example}[subsection]
+\newtheorem{Property}{Property}[subsection]
+\newtheorem{Question}{Question}[subsection]
+\newtheorem{Convention}{Convention}[subsection]
+
+\theoremstyle{plain}
+\newtheorem{Theorem}{Theorem}[subsection]
+\newtheorem{Lemma}[Theorem]{Lemma}
+\newtheorem{Proposition}[Theorem]{Proposition}
+\newtheorem{Corollary}[Theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{Remark}{Remark}[subsection]
+
+\renewcommand{\proofname}{Proof}
+\newenvironment{Solution}{\begin{proof}[Solution]}{\end{proof}}
+
+% 2. 在 Definition 环境结束的地方，把 Property 计数器重置为 0
+\AtEndEnvironment{Definition}{\setcounter{Property}{0}}
+
+% 3. 修改 Property 的显示格式（把 Definition 的编号加在最前面）
+\renewcommand{\theProperty}{\arabic{Property}}
+
+% ---------- 常用自定义命令 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+
+\title{线性代数B 笔记\\Linear Algebra B Lecture Notes}
+\author{Du Uni}
+\date{2026年秋季学期}
+
+%\includeonly{chapters/ch08-linear-mapping}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\setcounter{section}{-1}   % 核心：让下一个 section 变成 0
+\include{chapters/ch00-notation}
+\include{chapters/ch01-linear-systems}
+\include{chapters/ch02-determinants}
+\include{chapters/ch03-linear-systems-advanced}
+\include{chapters/ch04-matrix-operations}
+\include{chapters/ch05-equivalence-similarity}
+\include{chapters/ch06-matrix-geometry}
+\include{chapters/ch07-linear-space}
+\include{chapters/ch08-linear-mapping}
+
+\end{document}

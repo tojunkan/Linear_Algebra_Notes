@@ -1,0 +1,1830 @@
+% chapters/ch06-matrix-geometry.tex
+
+\newpage
+
+\section{矩阵与解析几何}
+
+\subsection{引子：坐标、向量与直角坐标系}
+
+在解析几何的初步建构中，需要明确一个极其反直觉、但贯穿始终的核心区别：\emph{坐标}（Coordinate）与\emph{向量}（Vector）本质上是两个世界的东西。
+
+点集 \(E\) 通过伴随映射
+\[
+    \phi:E\times E\to \R^n
+\]
+将物理世界中的有向线段翻译为代数空间中的，抽象的向量。向量是形而上的代数实体，而坐标仅仅是这个向量在特定（有序的）基底（矩阵 \(\Phi\)）下的一组系数。
+
+\begin{Definition}[坐标系与基变换]
+    设 \(\Phi=(\alpha_1,\alpha_2,\dots,\alpha_n)\) 为 \(\R^n\) 的一组基。对于一点\(\),与坐标系的远点\(O\)之间的有向线段\(OP\)所对应的向量\(\overrightarrow{OP} =\vec v\)，其坐标表示记为
+    \[
+        \beta=(x_1,x_2,\dots,x_n)^T,
+    \]
+    则满足
+    \[
+        \vec v=\Phi\beta=\sum_{i=1}^n x_i\alpha_i.
+    \]
+\end{Definition}
+
+所有的几何度量，例如长度与夹角，均由欧几里得内积决定。在一般坐标系下，两个向量，如果通过坐标表示， \(\vec u,\vec v\) 的内积公式为
+\[
+    \langle \vec u,\vec v\rangle
+    =(\Phi\alpha)^T(\Phi\beta)
+    =\alpha^T(\Phi^T\Phi)\beta
+    =\alpha^T G\beta,
+\]
+
+\begin{Definition}
+    给定\({}^n\K\)一个有序的基底\(\Phi\),定义矩阵\(G \in M_n(\K)\)，满足：
+    \[
+        G=\Phi^T\Phi
+    \]
+    被称为度规矩阵，或 Gram 矩阵。
+\end{Definition}
+
+\begin{Remark}[直角坐标系的特殊性]
+    为了计算内积，在一般坐标系下，你不得不把坐标乘上 \(\Phi\) 去“退化”回向量。但当且仅当 \(\Phi\) 是正交矩阵时，即
+    \[
+        \Phi^T\Phi=I_n,
+    \]
+    度规矩阵退化为单位阵。此时
+    \[
+        \langle \vec u,\vec v\rangle=\alpha^T\beta.
+    \]
+    这意味着，在直角坐标系下，直接拿坐标做点积，与还原为向量算内积的形式绝对一致。你不需要在坐标和向量之间来回切换，坐标本身就可以完美替代向量参与运算。这种极其优美的计算简便性，正是我们要将研究对象严格限制在“直角坐标系之间的变换”，即正交变换上的根本动机。
+\end{Remark}
+
+\subsection{坐标系变换的算子与矩阵}
+
+我们不妨类比线性方程组的初等行变换。线性方程组有变换算子 \(\mathcal H\)，坐标系同样有基变换算子 \(\mathcal B\)。
+
+\begin{Definition}[一般坐标系变换算子]
+    设旧基为 \(\Phi\)，经过算子 \(\mathcal B\) 作用后得到新基 \(\Psi\)。由于 \(\Psi\) 的列向量均可由 \(\Phi\) 线性表出，必然存在唯一的矩阵 \(\mathbf B\)，使得
+    \[
+        \Psi=\Phi\mathbf B.
+    \]
+    称 \(\mathbf B\) 为算子 \(\mathcal B\) 的过渡矩阵。
+\end{Definition}
+
+一般坐标系下的初等变换包括：
+\begin{enumerate}
+    \item 拉伸 \(\mathcal B_i^\mu\)：将第 \(i\) 列基伸长 \(\mu\) 倍，其中 \(\mu\neq 0\)。对应矩阵为
+    \[
+        \mathbf B_i^\mu
+        =\diag(1,\dots,1,\mu,1,\dots,1),
+    \]
+    其中 \(\mu\) 位于第 \(i\) 个对角位置。
+    \item 剪切 \(\mathcal B_{ij}^\lambda\)：将第 \(j\) 列基的 \(\lambda\) 倍加到第 \(i\) 列。对应矩阵为
+    \[
+        \mathbf B_{ij}^\lambda=I+\lambda E_{ij},
+    \]
+    其中 \(E_{ij}\) 表示第 \((i,j)\) 元为 \(1\)、其余元为 \(0\) 的矩阵。
+\end{enumerate}
+
+\begin{Remark}
+    上述一般变换会改变基的长度或夹角，即一般有
+    \[
+        \mathbf B^T\mathbf B\neq I,
+    \]
+    从而破坏内积，使度规矩阵 \(G\neq I\)。如果只研究直角坐标系的话，实际上有更优雅的两种变换。
+\end{Remark}
+
+\subsection{正交矩阵}
+
+\begin{Definition}[正交基变换与正交矩阵]
+    在直角坐标系之间变换，只允许两种基本操作：
+    \begin{enumerate}
+        \item 旋转 \(\mathcal B_{ij}^\theta\)：在第 \(i,j\) 列张成的平面内旋转 \(\theta\) 角度，对应矩阵 \(R_{ij}^\theta\)，即 Givens 矩阵。
+        \item 反射 \(\mathcal B_i\)：关于以第 \(i\) 列基为法向量的超平面作镜像映射，对应矩阵 \(F_i\)。
+    \end{enumerate}
+    所有直角坐标系之间的过渡矩阵 \(O\) 满足
+    \[
+        O^TO=I_n,
+    \]
+    称之为正交矩阵。由此立即可得
+    \[
+        \abs{O}=\pm 1,
+    \]
+    且特征值的模长为 \(1\)。
+\end{Definition}
+
+下面把上述两类基本积木写成显式矩阵。
+
+\begin{Definition}[旋转矩阵]
+    定义旋转矩阵 \(R_{ij}^\theta\)，其中 \(i,j\in\{1,\dots,n\}\) 且 \(i\neq j\)，\(\theta\in\R\)。该矩阵元素 \(r_{kl}\) 定义如下：
+    \[
+        r_{kl}=
+        \begin{cases}
+            1, & k=l \text{ 且 } k\notin\{i,j\},\\[2mm]
+            \cos\theta, & k=l=i \text{ 或 } k=l=j,\\[2mm]
+            \sin\theta, & k=i,\ l=j,\\[2mm]
+            -\sin\theta, & k=j,\ l=i,\\[2mm]
+            0, & \text{其他情况}.
+        \end{cases}
+    \]
+    即
+    \[
+        R_{ij}^\theta=
+        \begin{pmatrix}
+            1 & & & & & \\
+              & \ddots & & & & \\
+              & & \cos\theta & & \sin\theta & \\
+              & & & \ddots & & \\
+              & & -\sin\theta & & \cos\theta & \\
+              & & & & & 1
+        \end{pmatrix}.
+    \]
+    其中第 \(i,j\) 行与第 \(i,j\) 列交叉位置构成块
+    \[
+        \begin{pmatrix}
+            \cos\theta & \sin\theta\\
+            -\sin\theta & \cos\theta
+        \end{pmatrix}.
+    \]
+    该矩阵的阶数由上下文确定。
+\end{Definition}
+
+\begin{Definition}[反射矩阵]
+    定义反射矩阵 \(F_m\)，其中 \(m\in\{1,\dots,n\}\)。该矩阵元素 \(f_{kl}\) 定义如下：
+    \[
+        f_{kl}=
+        \begin{cases}
+            1, & k=l\neq m,\\
+            -1, & k=l=m,\\
+            0, & \text{其他情况}.
+        \end{cases}
+    \]
+    即
+    \[
+        F_m=
+        \begin{pmatrix}
+            1 & & & & \\
+              & \ddots & & & \\
+              & & -1 & & \\
+              & & & \ddots & \\
+              & & & & 1
+        \end{pmatrix},
+    \]
+    其中第 \(m\) 个对角元为 \(-1\)。该矩阵的阶数由上下文确定。
+\end{Definition}
+
+\begin{Example}
+    \(R_{ij}^\theta\) 与 \(F_m\) 均为正交矩阵。
+\end{Example}
+
+\begin{proof}
+    对于 \(R_{ij}^\theta=(\gamma_1,\dots,\gamma_n)\)，需验证
+    \[
+        \gamma_k^T\gamma_l=\delta_{kl}.
+    \]
+    显然
+    \[
+        \norm{\gamma_i}
+        =\sqrt{\cos^2\theta+(-\sin\theta)^2}=1,
+        \qquad
+        \norm{\gamma_j}
+        =\sqrt{\sin^2\theta+\cos^2\theta}=1,
+    \]
+    且
+    \[
+        \gamma_i^T\gamma_j=0.
+    \]
+    其余列均为标准单位向量，并且相互正交。
+    
+    对于 \(F_m=(\gamma_1,\dots,\gamma_n)\)，只需注意
+    \[
+        \norm{\gamma_m}=(-1)^2=1,
+    \]
+    其余列均为标准单位向量且相互正交。证毕。
+\end{proof}
+
+\begin{Example}
+    设 \(A\in M_n(\R)\)，且 \(A^TA=I_n\)。记
+    \[
+        A=(\alpha_1,\dots,\alpha_n)=(\beta_1,\dots,\beta_n)^T,
+    \]
+    其中 \(\alpha_i\in\R^n\)，\(\beta_j\in\R^n\)，\(i,j=1,\dots,n\)。则对任意 \(i,j\)，有
+    \[
+        \norm{\alpha_i}=1,\qquad \norm{\beta_j}=1.
+    \]
+\end{Example}
+
+\begin{proof}
+    由
+    \[
+        A^TA=I_n=AA^T
+        \quad\Longleftrightarrow\quad
+        A^T=A^{-1},
+    \]
+    得
+    \[
+        \begin{cases}
+            (A^TA)_{ii}=\sum\limits_{k=1}^n a_{ki}a_{ki}=\norm{\alpha_i}^2=1,\\[2mm]
+            (AA^T)_{jj}=\sum\limits_{k=1}^n a_{jk}a_{jk}=\norm{\beta_j}^2=1.
+        \end{cases}
+    \]
+    故 \(\norm{\alpha_i}=1=\norm{\beta_j}\)。
+\end{proof}
+
+\subsection{正交矩阵的结构定理}
+
+我们想探究：如果不加任何限制，一个正交矩阵内部究竟长什么样？下面用两种视角，即相对视角与绝对视角，去解构它。
+
+\subsubsection{相对视角：实舒尔分解（块对角化）}
+
+\begin{Lemma}
+    记实正交矩阵 \(O\) 的一个虚数特征值 \(\lambda\) 对应的特征向量为 \(\eta\in\C^n\)，记
+    \[
+        \eta=\alpha+i\beta,
+    \]
+    其中 \(\alpha,\beta\in\R^n\)。则
+    \[
+        \langle\alpha,\beta\rangle=0,
+        \qquad
+        \norm{\alpha}=\norm{\beta}.
+    \]
+\end{Lemma}
+
+\begin{proof}
+    设 \(O\) 的特征多项式为 \(f(\lambda)\)。由代数基本定理及实系数多项式性质，由于 \(\lambda\) 为虚数，故 \(\lambda\) 与 \(\bar\lambda\) 均为 \(f(\lambda)=0\) 的根，且
+    \[
+        \lambda\neq\bar\lambda.
+    \]
+    显然 \(O\) 为酉矩阵之特例，故 \(\C^n\) 中属于不同特征值的特征向量在 Hermitian 内积下正交。于是
+    \[
+        \eta^*\bar\eta=0.
+    \]
+    代入 \(\eta=\alpha+i\beta\)，得
+    \[
+        (\alpha-i\beta)^T(\alpha-i\beta)=0.
+    \]
+    展开：
+    \[
+        \alpha^T\alpha-\beta^T\beta-2i\alpha^T\beta=0.
+    \]
+    由复数等于零的条件，实部与虚部均为 \(0\)，即得
+    \[
+        \begin{cases}
+            \langle\alpha,\alpha\rangle=\langle\beta,\beta\rangle,\\[1mm]
+            \langle\alpha,\beta\rangle=0.
+        \end{cases}
+    \]
+    因此 \(\norm{\alpha}=\norm{\beta}\)，且 \(\alpha\perp\beta\)。
+\end{proof}
+
+\begin{Corollary}
+    记上式中 \(O\in M_n(\R)\)，\(P=(\alpha,\beta)\in M_{n\times 2}(\R)\)，且
+    \[
+        \lambda_0=\cos\theta+i\sin\theta.
+    \]
+    则有
+    \[
+        OP=P
+        \begin{pmatrix}
+            \cos\theta & \sin\theta\\
+            -\sin\theta & \cos\theta
+        \end{pmatrix}.
+    \]
+\end{Corollary}
+
+\begin{proof}
+    由
+    \[
+        O\eta=\lambda_0\eta,
+    \]
+    得
+    \[
+        O(\alpha+i\beta)
+        =(\cos\theta+i\sin\theta)(\alpha+i\beta).
+    \]
+    展开得
+    \[
+        O\alpha+iO\beta
+        =(\cos\theta\cdot\alpha-\sin\theta\cdot\beta)
+        +i(\sin\theta\cdot\alpha+\cos\theta\cdot\beta).
+    \]
+    对应实部与虚部分别相等，即得
+    \[
+        O\alpha=\cos\theta\cdot\alpha-\sin\theta\cdot\beta,
+        \qquad
+        O\beta=\sin\theta\cdot\alpha+\cos\theta\cdot\beta.
+    \]
+    写成矩阵形式：
+    \[
+        O(\alpha,\beta)
+        =(\alpha,\beta)
+        \begin{pmatrix}
+            \cos\theta & \sin\theta\\
+            -\sin\theta & \cos\theta
+        \end{pmatrix}.
+    \]
+    证毕。
+\end{proof}
+
+\begin{Proposition}[实正交矩阵的块对角化]
+    设 \(A\in M_n(\R)\) 且 \(A^TA=I_n\)，则存在正交矩阵 \(T\in M_n(\R)\)，即 \(T^TT=I_n\)，使得
+    \[
+        T^TAT=\diag\{R_1,\dots,R_r\}.
+    \]
+    其中每个 \(R_i\) 仅可能有两种情况：
+    \begin{enumerate}
+        \item 一阶：\(R_i=\pm 1\)，对应恒等或反射；
+        \item 二阶：
+        \[
+            R_i=
+            \begin{pmatrix}
+                \cos\theta & \sin\theta\\
+                -\sin\theta & \cos\theta
+            \end{pmatrix},
+        \]
+        对应一对共轭复特征值诱导的旋转块。
+    \end{enumerate}
+\end{Proposition}
+
+\begin{proof}
+    对 \(A_n\) 的阶数 \(n\) 作数学归纳。
+
+    \(n=1\) 时命题显然成立：取 \(T=I_1\)，由 \(A^TA=I_1\) 得 \(A^2=1\)，故 \(A=\pm1\)，于是 \(T^TAT=R\)。
+
+    假设命题对 \(n-1\) 阶实正交矩阵均成立。现考察 \(n\) 阶实正交矩阵 \(A\)。它在 \(\C\) 内有特征值 \(\lambda=a+bi\)。
+
+    \textbf{情形一：\(\lambda\in\R\)。}
+    
+    此时存在实特征向量 \(\alpha\)，使得
+    \[
+        A\alpha=\lambda\alpha.
+    \]
+    不妨设 \(\norm{\alpha}=1\)，并将其扩充为 \(\R^n\) 的一组规范正交基
+    \[
+        \widehat T=(\alpha,\widehat\epsilon_2,\dots,\widehat\epsilon_n).
+    \]
+    记
+    \[
+        B=\widehat T^T A\widehat T.
+    \]
+    由于 \(A\alpha=\lambda\alpha\)，矩阵 \(B\) 的第一列为 \((\lambda,0,\dots,0)^T\)，故
+    \[
+        B=
+        \begin{pmatrix}
+            \lambda & c^T\\
+            0 & A_{n-1}
+        \end{pmatrix}.
+    \]
+    由 \(A\) 正交且 \(\widehat T\) 正交，得
+    \[
+        B^TB
+        =\widehat T^T A^T\widehat T\,\widehat T^T A\widehat T
+        =\widehat T^T A^TA\widehat T
+        =I_n.
+    \]
+    展开左上角与交叉项，得
+    \[
+        \lambda^2=1,\qquad c=0,\qquad A_{n-1}^TA_{n-1}=I_{n-1}.
+    \]
+    因此 \(\lambda=\pm1\)，且
+    \[
+        B=\diag(\lambda,A_{n-1}).
+    \]
+    由归纳假设，存在 \(T_{n-1}\in M_{n-1}(\R)\) 正交，使得
+    \[
+        T_{n-1}^TA_{n-1}T_{n-1}=R_{n-1}
+    \]
+    为所需的分块对角形。令
+    \[
+        \widetilde T=\diag(1,T_{n-1}),
+    \]
+    则
+    \[
+        \widetilde T^T B\widetilde T
+        =\diag(\lambda,R_{n-1}),
+    \]
+    符合命题要求。
+
+    \textbf{情形二：\(\lambda=a+bi\) 为非实数，即 \(b\neq0\)。}
+    
+    取 \(\lambda\) 对应的特征向量 \(\eta\in\C^n\)，写成
+    \[
+        \eta=\alpha+i\beta,
+        \qquad \alpha,\beta\in\R^n.
+    \]
+    由引理，\(\alpha\perp\beta\)，且 \(\norm{\alpha}=\norm{\beta}\)。由于 \(b\neq0\)，可知 \(\beta\neq0\)，从而 \(\alpha\neq0\)。令
+    \[
+        \widehat\alpha=\frac{\alpha}{\norm{\alpha}},
+        \qquad
+        \widehat\beta=\frac{\beta}{\norm{\beta}}.
+    \]
+    将 \((\widehat\alpha,\widehat\beta)\) 扩充为 \(\R^n\) 的规范正交基
+    \[
+        \widehat T=(\widehat\alpha,\widehat\beta,\widehat\epsilon_3,\dots,\widehat\epsilon_n).
+    \]
+    记
+    \[
+        P=(\widehat\alpha,\widehat\beta).
+    \]
+    由推论，
+    \[
+        AP=P R_1,
+    \]
+    其中
+    \[
+        R_1=
+        \begin{pmatrix}
+            \cos\theta & \sin\theta\\
+            -\sin\theta & \cos\theta
+        \end{pmatrix}
+    \]
+    为正交矩阵。于是
+    \[
+        B=\widehat T^T A\widehat T
+        =
+        \begin{pmatrix}
+            R_1 & A_0\\
+            0 & A_{n-2}
+        \end{pmatrix}.
+    \]
+    由 \(A\) 与 \(\widehat T\) 的正交性，
+    \[
+        B^TB=I_n.
+    \]
+    展开得
+    \[
+        B^TB=
+        \begin{pmatrix}
+            R_1^TR_1 & R_1^TA_0\\
+            A_0^TR_1 & A_0^TA_0+A_{n-2}^TA_{n-2}
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            I_2 & 0\\
+            0 & I_{n-2}
+        \end{pmatrix}.
+    \]
+    因 \(R_1^TR_1=I_2\)，由右上块为零得
+    \[
+        R_1^TA_0=0,
+    \]
+    从而 \(A_0=0\)。于是
+    \[
+        B=\diag(R_1,A_{n-2}),
+        \qquad
+        A_{n-2}^TA_{n-2}=I_{n-2}.
+    \]
+    由归纳假设，存在 \(T_{n-2}\in M_{n-2}(\R)\) 正交，使得
+    \[
+        T_{n-2}^TA_{n-2}T_{n-2}=R_{n-2}
+    \]
+    为所需形式。令
+    \[
+        \widehat T_2=\diag(I_2,T_{n-2}),
+    \]
+    则
+    \[
+        \widehat T_2^T B\widehat T_2
+        =\diag(R_1,R_{n-2}).
+    \]
+    因此
+    \[
+        (\widehat T\widehat T_2)^T A(\widehat T\widehat T_2)
+        =\diag(R_1,R_{n-2}),
+    \]
+    其中 \(\widehat T\widehat T_2\) 仍为正交矩阵。证毕。
+\end{proof}
+
+由此可见，实正交矩阵正交相似于分块对角矩阵，其块 \(R_i\) 仅可能有两种情况：
+\begin{enumerate}
+    \item 一阶块 \(R_i=\pm1\)；
+    \item 二阶块
+    \[
+        R_i=
+        \begin{pmatrix}
+            \cos\theta & \sin\theta\\
+            -\sin\theta & \cos\theta
+        \end{pmatrix}.
+    \]
+\end{enumerate}
+从几何上看，这意味着实正交矩阵可以分解为恒等、旋转与反射三种基本作用。这启发我们进一步思考：实正交矩阵是否能直接写成若干简单矩阵的乘积？
+
+\subsubsection{绝对视角：乘积分解（打洞法）}
+
+相似变换相当于“换了个视角”。如果不换视角，就在标准基下，\(A\) 能否直接写成基本积木的连乘？
+
+\begin{Proposition}[正交矩阵的乘积分解]\label{正交矩阵的乘积分解}
+    若 \(A_n\in M_n(\R)\) 且 \(A_n^TA_n=I_n\)，则 \(A_n\) 可分解为有限个旋转矩阵 \(R_{ij}^\theta\) 与反射矩阵 \(F_m\) 的乘积。
+\end{Proposition}
+
+\begin{proof}
+    对 \(A_n\) 的阶数 \(n\) 作数学归纳法。
+
+    \(n=1\) 时命题显然成立：\(A_1=1\) 时 \(A_1=I_1\)；\(A_1=-1\) 时 \(A_1=F_1\)。
+
+    假设对 \(n-1\) 阶命题成立，现考察 \(n>1\) 的情形。记 \(A_n\) 的最后一列向量为
+    \[
+        v=(x_1,\dots,x_n)^T.
+    \]
+    由正交性，
+    \[
+        v^Tv=\sum_{k=1}^n x_k^2=1.
+    \]
+
+    \textbf{情形一：前 \(n-1\) 个分量全为零。}
+    
+    此时
+    \[
+        \sum_{k=1}^{n-1}x_k^2=0,
+    \]
+    故 \(x_n=\pm1\)，于是
+    \[
+        A_n=\diag(A_{n-1},\pm1).
+    \]
+    由 \(A_n^TA_n=I_n\) 易得
+    \[
+        A_{n-1}^TA_{n-1}=I_{n-1}.
+    \]
+    由归纳假设，\(A_{n-1}\) 为若干 \(R_{ij}^\theta\) 与 \(F_m\) 的乘积，记为 \(G\)。则
+    \[
+        A_n=\diag(G,1)
+    \]
+    或
+    \[
+        A_n=\diag(G,1)F_n.
+    \]
+    而 \(\diag(G,1)\) 显然可写成嵌入到 \(n\) 维空间中的旋转矩阵与反射矩阵的乘积，故结论成立。
+
+    \textbf{情形二：前 \(n-1\) 个分量不全为零。}
+    
+    取 \(x_1,\dots,x_{n-1}\) 中第一个非零分量 \(x_p\)。选择角 \(\theta\)，使得
+    \[
+        \cos\theta\cdot x_p+\sin\theta\cdot x_n=0.
+    \]
+    例如，当 \(x_n\neq0\) 时可取
+    \[
+        \theta=\arctan\left(-\frac{x_p}{x_n}\right),
+    \]
+    当 \(x_n=0\) 时取 \(\theta=\pi/2\)。
+    
+    构造旋转矩阵 \(R_{pn}^\theta\)。根据旋转矩阵的定义，左乘 \(R_{pn}^\theta\) 后，最后一列的第 \(p\) 个分量变为
+    \[
+        \cos\theta\cdot x_p+\sin\theta\cdot x_n=0.
+    \]
+    而其他前 \(n-1\) 个分量中，除第 \(p\) 个外均不变。因此，每次这样的操作都使最后一列中前 \(n-1\) 个非零分量的个数至少减少一个。
+    
+    经过至多 \(n-1\) 次旋转，记这些旋转的连乘积为 \(R\)，则 \(RA_n\) 的最后一列变为
+    \[
+        \pm e_n=(0,\dots,0,\pm1)^T.
+    \]
+    若最后一列为 \(-e_n\)，再左乘反射矩阵 \(F_n\)，可将其变为 \(e_n\)。为书写简便，仍记此时的左乘总乘积为 \(\widetilde R\)，其中 \(\widetilde R\) 是若干旋转矩阵与反射矩阵的乘积，并且
+    \[
+        \widetilde R A_n
+    \]
+    的最后一列为 \(e_n\)。
+    
+    因为 \(\widetilde R\) 与 \(A_n\) 均为正交矩阵，所以 \(\widetilde R A_n\) 也为正交矩阵。一个正交矩阵若最后一列为 \(e_n\)，则其最后一行必为 \(e_n^T\)。于是
+    \[
+        \widetilde R A_n=
+        \begin{pmatrix}
+            A_{n-1} & 0\\
+            0 & 1
+        \end{pmatrix}.
+    \]
+    由正交性，\(A_{n-1}\) 也是 \(n-1\) 阶正交矩阵。由归纳假设，
+    \[
+        A_{n-1}=G_1G_2\cdots G_k,
+    \]
+    其中每个 \(G_i\) 为旋转矩阵或反射矩阵。令
+    \[
+        \widetilde G_i=\diag(G_i,1).
+    \]
+    则
+    \[
+        \widetilde R A_n
+        =\widetilde G_1\widetilde G_2\cdots\widetilde G_k.
+    \]
+    因此
+    \[
+        A_n
+        =\widetilde R^{-1}\widetilde G_1\widetilde G_2\cdots\widetilde G_k
+        =\widetilde R^T\widetilde G_1\widetilde G_2\cdots\widetilde G_k.
+    \]
+    由于 \(\widetilde R^T\) 仍是若干旋转矩阵与反射矩阵的乘积，且每个 \(\widetilde G_i\) 也是基本积木，故 \(A_n\) 可分解为有限个旋转矩阵与反射矩阵的乘积。证毕。
+\end{proof}
+
+\subsubsection{几何升华：任意超平面的反射（Householder）}
+
+在点集 \(E\) 中，关于过原点、法向量为 \(\bm n\) 的超平面作对称，几何上就是“原向量减去两倍垂直于平面的分量”。
+
+通过伴随映射翻译到 \(\R^n\)，投影分量为
+\[
+    \operatorname{proj}_{\bm n}(x)
+    =\frac{\bm n\bm n^T}{\bm n^T\bm n}x.
+\]
+由此直接得出 Householder 矩阵：
+\[
+    H_{\bm n}
+    =I-2\frac{\bm n\bm n^T}{\bm n^T\bm n}.
+\]
+前文定义的简化反射 \(F_i\) 只是取法向量为坐标轴 \(e_i\) 的特例，即
+\[
+    F_i=H_{e_i}.
+\]
+
+\begin{Theorem}[Cartan--Dieudonné 定理]
+    任意正交变换都可以表示为有限次 Householder 反射的乘积。偶数次反射复合，即生成一次旋转。
+\end{Theorem}
+
+这意味着，“照镜子”不仅是几何直观，更是生成整个正交群 \(O(n)\) 的核心操作。旋转矩阵与反射矩阵的乘积分解，正是这一定理的矩阵化表达。
+
+\subsection{终极应用：二次曲面的正交对角化}
+
+回到最初的几何问题：二次曲面方程
+\[
+    x^TAx=1,
+\]
+其中 \(A\) 为实对称矩阵。此时方程可能带有交叉项，形状未知。
+
+寻找正交矩阵 \(U\) 进行坐标变换，使得
+\[
+    U^TAU=\diag(\lambda_1,\lambda_2,\lambda_3)=\Lambda.
+\]
+令
+\[
+    x=Uy,
+\]
+则
+\[
+    x^TAx=y^TU^TAUy=y^T\Lambda y.
+\]
+于是方程化为
+\[
+    y^T\Lambda y=1,
+\]
+即无交叉项的标准形式。
+
+\textbf{为什么能成功？}
+
+因为 \(A\) 是实对称矩阵，其特征值全为实数。在实舒尔分解中，它不会产生 \(2\times2\) 的旋转块，因此必定能被正交对角化。换言之，实对称矩阵是实正交矩阵块对角化定理的一个“无旋转块”特例。
+
+\textbf{几何闭环：}
+
+寻找 \(U\) 的过程，本质上是在正交群中寻找一个特定的纯旋转或反射复合，即一次刚体运动。你转动了视角，换了新的直角坐标系，但没有改变曲面的物理形状，因为内积不变。当你把新坐标轴转到与曲面的主轴重合时，交叉项自然消失，曲面露出了最完美的标准形态。
+
+\subsection{现实空间}
+
+现实空间的半公理化模型。
+
+\begin{Convention}
+    集合 \(\mathbb{E}_3\) 代表现实空间，\(\mathbb{E}_3\) 中元素称为点。\(\mathbb{E}_3\times \mathbb{E}_3\) 中元素 \((A,B)\) 称为以 \(A\) 为起点、\(B\) 为终点的有向线段 \(AB\)。
+\end{Convention}
+
+\(\mathbb{E}_3\) 有如下公理：
+\begin{enumerate}
+    \item \(\mathbb{E}_3\) 中的有向线段 \(AB\) 有长度 \(|\overrightarrow{AB}|\)。
+    \item \(\mathbb{E}_3\) 中具有相同起点的两条有向线段 \(AB\)、\(AC\) 之间的夹角由余弦公式确定：
+    \[
+        |\overrightarrow{BC}|^2
+        =|\overrightarrow{AB}|^2+|\overrightarrow{AC}|^2
+        -2|\overrightarrow{AB}||\overrightarrow{AC}|\cos\angle BAC.
+    \]
+    \item 存在映射 \(\phi:\mathbb{E}_3\times \mathbb{E}_3\to{}^3\R\)，满足：对 \(\mathbb{E}_3\) 中任意点 \(A\) 与任意向量 \(\alpha\)，存在唯一的 \(B\in \mathbb{E}_3\) 使
+    \[
+        \phi(A,B)=\alpha.
+    \]
+    约定 \(\phi(A,B)\) 记为 \(\overrightarrow{AB}\)。对不同的 \(A\)，映射到同一 \(\alpha\) 的有向线段称为平行的。
+    % TODO: 在公理 3 旁补一张小图：画点 A、点 B=A+\alpha，以及从 A 指向 B 的有向线段，旁标 \alpha；表示 \phi(A,B)=\alpha。
+    \item 若 \(\overrightarrow{AB}=(x,y,z)^T\)，则
+    \[
+        |\overrightarrow{AB}|=(x^2+y^2+z^2)^{1/2}.
+    \]
+    \item 对 \(\mathbb{E}_3\) 中任意三点 \(A,B,C\)，
+    \[
+        \overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CA}=0
+    \]
+    （即平行四边形法则）。
+\end{enumerate}
+
+\begin{Example}[]\label{有向线段的基本关系}
+    由公理 5：
+    \begin{itemize}
+        \item 取 \(B=C=A\)，得 \(\overrightarrow{AA}=0\)；
+        \item 取 \(C=A\)，得 \(\overrightarrow{BA}=-\overrightarrow{AB}\)；
+        \item \(\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}\)。
+    \end{itemize}
+\end{Example}
+
+\begin{Example}[]\label{点的平移}
+    设 \(\overrightarrow{AB}=\alpha\)，\(A\) 为 \(\mathbb{E}_3\) 中任意一点，则存在唯一的 \(B_1\in \mathbb{E}_3\) 使
+    \[
+        \overrightarrow{AB_1}=\alpha.
+    \]
+\end{Example}
+
+\begin{Convention}
+    将 \(B\) 形式上记为 \(A+\alpha\)。
+\end{Convention}
+
+\begin{Example}[]\label{几何向量的坐标}
+    设
+    \[
+        \overrightarrow{AB}=(x_1,y_1,z_1)^T,\qquad
+        \overrightarrow{AC}=(x_2,y_2,z_2)^T,
+    \]
+    则
+    \[
+        \overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}
+        =(x_2-x_1,y_2-y_1,z_2-z_1)^T.
+    \]
+    若 \(\overrightarrow{AB},\overrightarrow{AC}\) 均不为 \(\bm0\)，则
+    \[
+        \cos\theta
+        =\frac{x_1x_2+y_1y_2+z_1z_2}
+        {(x_1^2+y_1^2+z_1^2)^{1/2}(x_2^2+y_2^2+z_2^2)^{1/2}},
+    \]
+    （可以由此定义向量之间的点积。）
+\end{Example}
+
+\subsection{代数观点下的 \(\mathbb{E}_3\)}
+
+\begin{Definition}[标准内积]\label{标准内积E3}
+    对 \(\mathbb{E}_3\) 中任意两向量 \(\alpha,\beta\)，定义
+    \[
+        \alpha\cdot\beta=\sum_{i=1}^{3}\alpha(i)\beta(i),
+    \]
+    称为 \(\alpha\) 与 \(\beta\) 的标准内积。
+\end{Definition}
+
+\begin{Definition}[模长]\label{模长}
+    对 \(\mathbb{E}_3\) 中任意向量 \(\alpha\)，定义
+    \[
+        |\alpha|=(\alpha\cdot\alpha)^{1/2},
+    \]
+    称为 \(\alpha\) 的模长。
+\end{Definition}
+
+\begin{Definition}[单位向量]\label{单位向量}
+    对 \(\bm0\neq\alpha\in\mathbb{E}_3\)，记
+    \[
+        \widehat{\alpha}=\frac{\alpha}{|\alpha|},
+    \]
+    称为与 \(\alpha\) 同向的单位向量，其模长为 \(1\)。
+\end{Definition}
+
+赋予标准内积的 \(\mathbb{E}_3\) 称为 \(\mathbb{E}_3\) 的伴随线性空间（或距离空间）。
+
+\begin{Remark}
+    最好把向量看作抽象的（形而上），有向线段只是它的一种具体代表（形而下）。不应理所当然地认为向量天然带有长度；长度是赋予标准内积之后才得到的度量。
+\end{Remark}
+% TODO: 原稿边注“不讲这套，E_3 就……”（大意是若不建立内积，E_3 只剩线性结构、没有度量），待补。
+
+\begin{Example}[]\label{线段长度与向量模长}
+    \(\forall A,B\in\mathbb{E}_3\)，
+    \[
+        |AB|=|\overrightarrow{AB}|.
+    \]
+\end{Example}
+
+\begin{Example}[]\label{内积与夹角}
+    设 \(\overrightarrow{AB},\overrightarrow{AC}\neq\bm0\)，则 \(AB\) 与 \(AC\) 的夹角 \(\theta\) 满足
+    \[
+        \cos\theta
+        =\frac{\overrightarrow{AB}\cdot\overrightarrow{AC}}
+        {|\overrightarrow{AB}||\overrightarrow{AC}|}.
+    \]
+    （实际上公理体系就是这样建立的。）
+\end{Example}
+
+\begin{Definition}[正交]\label{正交}
+    设 \(\alpha,\beta\in\mathbb{E}_3\)。若
+    \[
+        \alpha\cdot\beta=0,
+    \]
+    则称 \(\alpha\) 与 \(\beta\) 正交，记为 \(\alpha\perp\beta\)。
+
+    同样，设 \(AB,CD\in\mathbb{E}_3\times\mathbb{E}_3\)。若
+    \[
+        \overrightarrow{AB}\cdot\overrightarrow{CD}=0,
+    \]
+    则称 \(AB\) 与 \(CD\) 垂直，记为 \(AB\perp CD\)。
+\end{Definition}
+
+\begin{Convention}[笛卡尔积]\label{笛卡尔积}
+    设 \(V_1,\dots,V_n\) 为集合，定义
+    \[
+        V_1\times V_2\times\cdots\times V_n
+        =\{(v_1,v_2,\dots,v_n)\mid v_i\in V_i,\ i=1,\dots,n\},
+    \]
+    称为 \(V_1,\dots,V_n\) 的笛卡尔积。在其上定义相等：
+    \[
+        (v_1,\dots,v_n)=(v_1',\dots,v_n')
+        \iff v_i=v_i'\quad(i=1,\dots,n).
+    \]
+    取集合 \(J\)，记 \(J^n=J\times\cdots\times J\)（\(n\) 个），\(J^n\) 中元素称为 \(J\) 上的有序 \(n\) 元组。
+
+    当 \(J=\K\) 时，\(\K^n\) 中元素 \((x_1,\dots,x_n)\) 既可看作 \(n\) 元组，也可看作矩阵 \(B\in M_{1\times n}(\K)\)，由上下文决定。
+\end{Convention}
+
+\begin{Definition}[直角坐标系]\label{直角坐标系}
+    设 \(O,A,B,C\in\mathbb{E}_3\)。若
+    \[
+        \overrightarrow{OA},\ \overrightarrow{OB},\ \overrightarrow{OC}
+    \]
+    两两垂直且长度均为 \(1\)，则称有序三元组
+    \[
+        (\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC})
+    \]
+    为 \(\mathbb{E}_3\) 中以 \(O\) 为原点的直角坐标系。
+\end{Definition}
+
+\begin{Definition}[有序单位正交基]\label{有序单位正交基}
+    设 \(\alpha,\beta,\gamma\in\mathbb{E}_3\)。若 \(\alpha,\beta,\gamma\) 两两正交（因而线性无关），且均为单位向量，则称 \((\alpha,\beta,\gamma)\) 为 \(\mathbb{E}_3\) 的一个有序单位正交基。
+\end{Definition}
+
+\begin{Example}[]\label{正交基与直角坐标系}
+    设 \(\mathcal E=(\alpha,\beta,\gamma)\) 为 \(\mathbb{E}_3\) 的有序单位正交基。则对 \(\mathbb{E}_3\) 中任意点 \(O\)，存在唯一的以 \(O\) 为原点的直角坐标系
+    \[
+        (\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC}),
+    \]
+    使
+    \[
+        \overrightarrow{OA}=\alpha,\qquad
+        \overrightarrow{OB}=\beta,\qquad
+        \overrightarrow{OC}=\gamma.
+    \]
+\end{Example}
+
+\begin{Convention}
+    此时将
+    \[
+        (O;\overrightarrow{OA},\overrightarrow{OB},\overrightarrow{OC})
+    \]
+    记为 \((O;\alpha,\beta,\gamma)\)，或进一步记为 \((O;\mathcal E)\)。
+\end{Convention}
+
+\begin{Example}[]\label{单位正交基的矩阵刻画}
+    设有序三元组 \(\Phi=(\alpha_1,\alpha_2,\alpha_3)\)。则 \(\Phi\) 为有序单位正交基 \(\iff\)
+    \[
+        \alpha_i\cdot\alpha_j=\delta_{ij}\qquad(i,j=1,2,3),
+    \]
+    等价地，
+    \[
+        (\alpha_i\cdot\alpha_j)_{3\times3}=I_3,\qquad
+        \Phi^T\Phi=I_3,\qquad
+        \Phi^T=\Phi^{-1}.
+    \]
+    此命题由模长、内积与正交的定义直接看出。注意
+    \[
+        \alpha\cdot\beta=\alpha^T\beta\qquad(\alpha,\beta\in\R^3).
+    \]
+\end{Example}
+
+\begin{Definition}[直角坐标]\label{直角坐标}
+    设 \((O,\alpha,\beta,\gamma)\) 为 \(\mathbb{E}_3\) 中的直角坐标系。取 \(P\in\mathbb{E}_3\)，若
+    \[
+        \overrightarrow{OP}=x\alpha+y\beta+z\gamma,
+    \]
+    则称 \((x,y,z)^T\) 为 \(P\) 在此直角坐标系中的直角坐标（列向量）。
+\end{Definition}
+
+\begin{Convention}
+    在上下文给定的直角坐标系中，若 \(P\) 的坐标为 \((x,y,z)^T\)，简记为 \(P(x,y,z)\)。
+\end{Convention}
+
+\begin{Definition}[过渡矩阵]\label{几何过渡矩阵}
+    设
+    \[
+        \Phi=(\alpha_1,\alpha_2,\alpha_3),\qquad
+        \Psi=(\beta_1,\beta_2,\beta_3)
+    \]
+    为 \(\mathbb{E}_3\) 的两个有序单位正交基。满足
+    \[
+        \Phi=\Psi O
+    \]
+    的唯一实矩阵 \(O\in M_3(\R)\) 称为从 \(\Phi\) 到 \(\Psi\) 的过渡矩阵。事实上
+    \[
+        O=\Psi^T\Phi.
+    \]
+\end{Definition}
+
+\begin{Example}[]\label{过渡矩阵的正交性}
+    设 \(O\) 为过渡矩阵，则
+    \[
+        O^TO=I_3.
+    \]
+\end{Example}
+\begin{proof}
+    由
+    \[
+        O=\Psi^T\Phi,
+    \]
+    得
+    \[
+        O^TO
+        =\Phi^T\Psi\Psi^T\Phi
+        =I_3.
+    \]
+    反之，若 \(O^TO=I_3\)，且 \(\Phi\) 为有序单位正交基，则由 \(\Psi O\) 所得的 \(\Psi\) 也为有序单位正交基。
+\end{proof}
+
+\begin{Remark}
+    由此可证明，所有实正交矩阵在乘法下构成一个群。
+\end{Remark}
+
+\begin{Definition}[实正交矩阵]\label{实正交矩阵}
+    设 \(O\in M_3(\R)\)。若
+    \[
+        O^TO=I_3,
+    \]
+    则称 \(O\) 为一个实正交矩阵。（复数情形为酉矩阵 \(U\)，满足 \(U^\dagger U=I\)。）
+\end{Definition}
+
+\begin{Remark}
+    正交变换的基本形式是旋转、反射及其复合（见\hyperref[正交矩阵的乘积分解]{Proposition~\ref{正交矩阵的乘积分解}}）。
+\end{Remark}
+
+\begin{Example}[]\label{正交矩阵的乘积}
+    若 \(A,B\) 为实正交矩阵，则 \(A^T,B^T,AB\) 均为实正交矩阵。
+\end{Example}
+\begin{proof}
+    代入定义验证：
+    \[
+        (A^T)^TA^T=AA^T=I_3,\qquad
+        (AB)^T(AB)=B^TA^TAB=B^TB=I_3.
+    \]
+\end{proof}
+
+\begin{Example}[]\label{坐标变换}
+    设点 \(P\) 在 \((O,\Phi)\) 与 \((O,\Psi)\) 中的坐标分别为
+    \[
+        X=(x,y,z)^T,\qquad X'=(x',y',z')^T,
+    \]
+    其中 \(\Phi=(\alpha,\beta,\gamma)\)，\(\Psi=(\alpha',\beta',\gamma')\)。则
+    \[
+        \Phi X=\overrightarrow{OP}=\Psi X'.
+    \]
+    若
+    \[
+        \Psi=\Phi O,
+    \]
+    则
+    \[
+        X=OX',\qquad X'=O^TX.
+    \]
+\end{Example}
+
+\subsection{直线、平面与二次曲面}
+
+\begin{Definition}[直线与平面]\label{直线与平面}
+    设 \(P\in\mathbb{E}_3\)，\(\vec{c}\in\R^3\)。点集
+    \[
+        \{X\in\mathbb{E}_3\mid \overrightarrow{PX}=k\vec{c},\ k\in\R\}
+    \]
+    为过点 \(P\)、以 \(\vec{c}\) 为方向向量的直线；点集
+    \[
+        \{X\in\mathbb{E}_3\mid \overrightarrow{PX}\cdot\vec{c}=0\}
+    \]
+    为过点 \(P\)、以 \(\vec{c}\) 为法向量的平面。
+\end{Definition}
+
+\begin{Example}[]\label{正交投影}
+    设 \(\ell\) 是过 \(M\)、以单位向量 \(\vec{c}\) 为方向向量的直线，\(P\) 为 \(\ell\) 外一点。求 \(\ell\) 上一点 \(N\)，使
+    \[
+        MN\perp NP.
+    \]
+    % TODO: 在投影 Example 旁补一张小图：画直线 \ell，取 M、N 在 \ell 上，P 在 \ell 外，连 MN、NP，标出直角。
+
+    几何直观（猜）：
+    \[
+        \overrightarrow{MN}
+        =\cos\theta\,|\overrightarrow{MP}|\,\vec{c}
+        =\frac{\overrightarrow{MP}\cdot\vec{c}}
+        {|\overrightarrow{MP}||\vec{c}|}|\overrightarrow{MP}|\,\vec{c}
+        =(\overrightarrow{MP}\cdot\vec{c})\,\vec{c}.
+    \]
+    验证此时
+    \[
+        \overrightarrow{NP}\cdot\vec{c}
+        =(\overrightarrow{MP}-\overrightarrow{MN})\cdot\vec{c}
+        =\overrightarrow{MP}\cdot\vec{c}
+        -(\overrightarrow{MP}\cdot\vec{c})(\vec{c}\cdot\vec{c})=0.
+    \]
+    另外 \(N\) 也是唯一的：若 \(N'\) 也满足条件，则 \(\overrightarrow{NN'}\parallel\vec{c}\) 且 \(\overrightarrow{NN'}\perp\vec{c}\)，故 \(\overrightarrow{NN'}=\bm0\)。
+\end{Example}
+
+\begin{Convention}
+    上例中 \(\overrightarrow{MN}\) 称为 \(\overrightarrow{MP}\) 在 \(\ell\) 上的垂直投影，\(N\) 称为 \(P\) 在 \(\ell\)（一维子空间）上的正交投影。
+\end{Convention}
+
+\begin{Example}[]\label{Gram-Schmidt}
+    设 \(\alpha_1,\alpha_2\) 为 \(\R^3\) 中的线性无关组。令
+    \[
+        \beta_1=\alpha_1,\qquad
+        \beta_2=\alpha_2-\frac{\alpha_2\cdot\beta_1}{\beta_1\cdot\beta_1}\beta_1,
+    \]
+    则
+    \[
+        \beta_2\perp\beta_1,\qquad
+        \{\alpha_1,\alpha_2\}\cong\{\beta_1,\beta_2\}.
+    \]
+\end{Example}
+
+\begin{Definition}[三元二次函数]\label{三元二次函数}
+    \(\R\) 上有函数
+    \[
+        f(x,y,z)
+        =a_{11}x^2+a_{22}y^2+a_{33}z^2
+        +2a_{12}xy+2a_{13}xz+2a_{23}yz
+        +b_1x+b_2y+b_3z+c,
+    \]
+    称为三元二次函数。其二次项对应一个对称矩阵
+    \[
+        A=(a_{ij})_{3\times3}.
+    \]
+    \(f\) 可改写为
+    \[
+        f(x,y,z)
+        =(x,y,z)A\begin{pmatrix}x\\y\\z\end{pmatrix}
+        +(b_1,b_2,b_3)\begin{pmatrix}x\\y\\z\end{pmatrix}
+        +c.
+    \]
+    当 \(c=0\) 时，\(f\) 是齐次的。
+
+    注：二次项对应的矩阵不唯一（若不作对称要求）。
+\end{Definition}
+
+\begin{Definition}[二次曲面]\label{二次曲面}
+    任意取定 \(\mathbb{E}_3\) 的一个直角坐标系。设 \(f(x,y,z)\) 为三元二次函数，\(\Sigma\subset\mathbb{E}_3\)。若
+    \[
+        P(x,y,z)\in\Sigma\iff f(x,y,z)=0,
+    \]
+    则称 \(\Sigma\) 为 \(f(x,y,z)\) 所确定的二次曲面，并称 \(f(x,y,z)=0\) 为其在给定坐标系中的曲面方程。
+\end{Definition}
+
+\begin{Remark}
+    上述定义不依赖特定坐标系的选取，即 \(\Sigma\) 在 \((O,\mathcal E)\) 下为二次曲面 \(\iff\) \(\Sigma\) 在 \((O',\mathcal E')\) 下为二次曲面。
+\end{Remark}
+
+\begin{Question}
+    在 \((O,\mathcal E)\) 中，设 \(\Sigma\) 由
+    \[
+        g(x,y,z)=(x,y,z)A\begin{pmatrix}x\\y\\z\end{pmatrix}=1
+    \]
+    决定，\(A^T=A\)。依定义
+    \[
+        P(x,y,z)\in\Sigma\iff (x,y,z)A(x,y,z)^T=1.
+    \]
+    是否存在新的标架 \((O',\mathcal E')\)，使 \(\Sigma\) 在该标架中的方程形如
+    \[
+        \tilde a_{11}x^2+\tilde a_{22}y^2+\tilde a_{33}z^2=1?
+    \]
+    其中 \((x,y,z)^T\) 代表 \(P\) 在新标架中的坐标，两者通过正交矩阵相联系。换言之，是否存在正交矩阵 \(U\)，使
+    \[
+        U^TAU=\diag\{\tilde a_{11},\tilde a_{22},\tilde a_{33}\},
+        \qquad \tilde a_{ii}\in\R?
+    \]
+    这样 \(\Sigma\) 就没有交叉项了。
+\end{Question}
+
+\subsection{标准欧几里德线性空间}
+
+\begin{Definition}[标准内积]\label{标准内积}
+    对 \(\alpha,\beta\in\R^n\)，称
+    \[
+        \alpha^T\beta=\alpha\cdot\beta
+    \]
+    为标准内积。赋予标准内积的 \(\R^n\) 称为标准欧几里德线性空间（它不是普通的线性空间）。
+\end{Definition}
+
+\begin{Convention}
+    \(\langle\alpha\mid\beta\rangle\) 表示 \(\alpha\cdot\beta=\alpha^T\beta\)；\(|\alpha|\) 表示 \(\langle\alpha\mid\alpha\rangle^{1/2}\)，称为 \(\alpha\) 的模长；\(\hat\alpha\) 表示 \(\alpha/|\alpha|\)（\(\alpha\neq\bm0\)），其模长为 \(1\)，即单位向量。
+\end{Convention}
+
+标准内积满足：
+\begin{enumerate}
+    \item 对称性：\(\forall\alpha,\beta\in\R^n\)，
+    \[
+        \langle\alpha\mid\beta\rangle=\langle\beta\mid\alpha\rangle.
+    \]
+    \item 线性性：\(\forall\alpha,\beta,\gamma\in\R^n\)，\(k,l\in\R\)，
+    \[
+        \langle k\alpha+l\beta\mid\gamma\rangle
+        =k\langle\alpha\mid\gamma\rangle+l\langle\beta\mid\gamma\rangle.
+    \]
+    \item 正定性：\(\forall\alpha\in\R^n\setminus\{\bm0\}\)，
+    \[
+        \langle\alpha\mid\alpha\rangle>0.
+    \]
+\end{enumerate}
+（不是 \(\R^n\) 中元素、但满足以上性质的函数，也可冠以“内积”之名。）
+
+\begin{Proposition}\label{Cauchy-Schwarz}
+    \(\forall\alpha,\beta\in\R^n\)，有
+    \[
+        |\langle\alpha\mid\beta\rangle|\le|\alpha||\beta|.
+    \]
+    （Cauchy--Schwarz 不等式。）其中等号成立当且仅当 \(\alpha,\beta\) 线性相关。
+\end{Proposition}
+\begin{proof}
+    若 \(\alpha,\beta\) 线性无关，则对任意 \(\lambda\in\R\)，\(\alpha-\lambda\beta\neq\bm0\)，故
+    \[
+        q(\lambda)=\langle\alpha-\lambda\beta\mid\alpha-\lambda\beta\rangle>0.
+    \]
+    展开得
+    \[
+        q(\lambda)=|\alpha|^2-2\lambda\langle\alpha\mid\beta\rangle+\lambda^2|\beta|^2.
+    \]
+    其判别式小于 \(0\)，即
+    \[
+        4\langle\alpha\mid\beta\rangle^2-4|\alpha|^2|\beta|^2<0,
+    \]
+    故
+    \[
+        |\langle\alpha\mid\beta\rangle|<|\alpha||\beta|.
+    \]
+    若 \(\alpha,\beta\) 线性相关，则等号显然成立。综上，
+    \[
+        |\langle\alpha\mid\beta\rangle|\le|\alpha||\beta|.
+    \]
+\end{proof}
+
+由此可得
+\[
+    \frac{|\langle\alpha\mid\beta\rangle|}{|\alpha||\beta|}\le1,
+\]
+于是可设
+\[
+    \cos\theta=\frac{\langle\alpha\mid\beta\rangle}{|\alpha||\beta|}.
+\]
+
+\subsection{正交基与正交投影}
+
+\begin{Definition}[正交]\label{正交Rn}
+    \(\forall\alpha,\beta\in\R^n\)，若
+    \[
+        \langle\alpha\mid\beta\rangle=0,
+    \]
+    则称 \(\alpha\) 与 \(\beta\) 正交，记为 \(\alpha\perp\beta\)。
+
+    对任意 \(\{\alpha_1,\dots,\alpha_n\}\subset\R^n\setminus\{\bm0\}\)，若其中向量两两正交，则称其为正交向量组；进一步地，若 \(\alpha_1,\dots,\alpha_n\) 均为单位向量，则称其为单位正交向量组。
+\end{Definition}
+
+\begin{Example}[]\label{正交向量组线性无关}
+    \(\R^n\) 中的正交向量组是线性无关组。
+\end{Example}
+\begin{proof}
+    设 \(\{\alpha_1,\dots,\alpha_n\}\) 为正交向量组，则 \(\forall i\neq j\)，\(\alpha_i\cdot\alpha_j=0\)。若
+    \[
+        \sum_{i=1}^{n}k_i\alpha_i=\bm0,
+    \]
+    则对每个 \(j\)，
+    \[
+        0=\alpha_j\cdot\left(\sum_{i=1}^{n}k_i\alpha_i\right)
+        =\sum_{i=1}^{n}k_i\,\alpha_j\cdot\alpha_i
+        =k_j|\alpha_j|^2.
+    \]
+    因 \(\alpha_j\neq\bm0\)，\(|\alpha_j|^2\neq0\)，故 \(k_j=0\)。于是向量组线性无关。
+\end{proof}
+
+\begin{Question}
+    设 \(V\) 是 \(\R^n\) 的子空间。若 \(V\) 有一组基，是否一定有一组正交基（单位正交基）？
+\end{Question}
+
+\begin{Definition}[正交基]\label{正交基}
+    设 \(V\) 为 \(\R^n\) 的子空间。若 \(V\) 的基为正交（单位正交）向量组，则称其为 \(V\) 的正交（单位正交）基。
+\end{Definition}
+
+\begin{Example}[]\label{标准单位正交基}
+    向量组 \(e_1,\dots,e_n\) 为 \(\R^n\) 的单位正交基。
+\end{Example}
+
+\begin{Convention}[正交补]\label{正交补}
+    设 \(V\) 为 \(\R^n\) 的子空间，则 \(V^\perp\) 表示所有与 \(V\) 的所有向量正交的向量组成的集合。（实际上 \(V^\perp\) 也是子空间，称为正交补空间。）
+\end{Convention}
+
+\begin{Definition}[有序正交向量组]\label{有序正交向量组}
+    设 \(\alpha_1,\dots,\alpha_m\) 是 \(\R^n\) 中的正交向量组，则称 \((\alpha_1,\dots,\alpha_m)\) 为有序正交向量组。
+\end{Definition}
+
+\begin{Example}[]\label{单位正交基下的坐标}
+    设 \(\Phi=(\alpha_1,\dots,\alpha_m)\) 是 \(\R^n\) 子空间 \(V\) 的有序单位正交基。则 \(\forall\alpha\in V\)，\(\alpha\) 可由 \(\alpha_1,\dots,\alpha_m\) 表出，且
+    \[
+        \alpha=\sum_{j=1}^{m}\langle\alpha\mid\alpha_j\rangle\alpha_j.
+    \]
+\end{Example}
+\begin{proof}
+    设
+    \[
+        \alpha=\sum_{j=1}^{m}k_j\alpha_j.
+    \]
+    与 \(\alpha_j\) 作内积：
+    \[
+        \langle\alpha_j\mid\alpha\rangle
+        =\sum_{i=1}^{m}k_i\langle\alpha_j\mid\alpha_i\rangle
+        =\sum_{i=1}^{m}k_i\delta_{ji}=k_j.
+    \]
+    即
+    \[
+        k_j=\langle\alpha_j\mid\alpha\rangle=\langle\alpha\mid\alpha_j\rangle.
+    \]
+\end{proof}
+
+\begin{Question}
+    设 \(V\) 为 \(\R^n\) 的子空间，\(\alpha\in\R^n\setminus V\)，假定 \(\Phi=(\alpha_1,\dots,\alpha_m)\) 为 \(V\) 的有序单位正交基。是否可以定义
+    \[
+        \alpha_\parallel=\sum_{j=1}^{m}\langle\alpha\mid\alpha_j\rangle\alpha_j
+    \]
+    为 \(\alpha\) 在 \(V\) 上的正交投影，且
+    \[
+        \alpha_\perp=\alpha-\sum_{j=1}^{m}\langle\alpha\mid\alpha_j\rangle\alpha_j\in V^\perp?
+    \]
+    这里需要 \(\alpha_\parallel\) 与基的选取无关（否则这样定义是不良的）。
+\end{Question}
+
+\begin{Proposition}\label{正交基过渡矩阵}
+    设 \(V\) 为 \(\R^n\) 的 \(m\) 维子空间，
+    \[
+        \Phi=(\alpha_1,\dots,\alpha_m),\qquad
+        \Psi=(\beta_1,\dots,\beta_m)
+    \]
+    为 \(V\) 的两个有序单位正交基。则存在唯一的正交矩阵 \(O\in M_{m\times m}(\R)\)，使
+    \[
+        \Psi=\Phi O.
+    \]
+\end{Proposition}
+\begin{proof}
+    设 \(\Psi=\Phi O\)（\(O\) 为过渡矩阵，存在性显然）。左乘
+    \[
+        \begin{pmatrix}\beta_1^T\\ \vdots\\ \beta_m^T\end{pmatrix},
+    \]
+    并注意
+    \[
+        \begin{pmatrix}\beta_1^T\\ \vdots\\ \beta_m^T\end{pmatrix}
+        =O^T\begin{pmatrix}\alpha_1^T\\ \vdots\\ \alpha_m^T\end{pmatrix},
+    \]
+    得
+    \[
+        \begin{aligned}
+            \mathrm{LHS}
+            &=\begin{pmatrix}\beta_1^T\\ \vdots\\ \beta_m^T\end{pmatrix}
+            (\beta_1\cdots\beta_m)=I_m\\
+            &=O^TO=O^TI_mO\\
+            &=O^T\begin{pmatrix}\alpha_1^T\\ \vdots\\ \alpha_m^T\end{pmatrix}
+            (\alpha_1\cdots\alpha_m)O
+            =\mathrm{RHS}.
+        \end{aligned}
+    \]
+    故 \(O^TO=I_m\)，即 \(O\) 为正交矩阵。唯一性由过渡矩阵的唯一性给出。
+\end{proof}
+
+\begin{Proposition}\label{正交投影与基无关}
+    设 \(V\) 为 \(\R^n\) 的子空间。则对 \(V\) 的任意有序单位正交基
+    \[
+        (\alpha_1,\dots,\alpha_m),\qquad(\beta_1,\dots,\beta_m),
+    \]
+    与任意向量 \(\gamma\in\R^n\)，有
+    \[
+        \sum_{i=1}^{m}\langle\gamma\mid\alpha_i\rangle\alpha_i
+        =\sum_{i=1}^{m}\langle\gamma\mid\beta_i\rangle\beta_i.
+    \]
+\end{Proposition}
+\begin{proof}
+    设 \((\beta_1\cdots\beta_m)=(\alpha_1\cdots\alpha_m)O\)，\(O\) 为 \(m\) 阶正交矩阵。对 \(V\) 的任意有序单位正交基 \((\varepsilon_1,\dots,\varepsilon_m)\)，有
+    \[
+        \begin{aligned}
+            \sum_{i=1}^{m}\langle\gamma\mid\varepsilon_i\rangle\varepsilon_i
+            &=\sum_{i=1}^{m}\varepsilon_i\langle\varepsilon_i\mid\gamma\rangle
+            =\left(\sum_{i=1}^{m}\varepsilon_i\langle\varepsilon_i|\right)\gamma\\
+            &=\left(\sum_{i=1}^{m}\varepsilon_i\varepsilon_i^T\right)\gamma.
+        \end{aligned}
+    \]
+    而
+    \[
+        \begin{aligned}
+            \sum_{i=1}^{m}\varepsilon_i\varepsilon_i^T
+            &=\sum_{i=1}^{m}\left(\sum_{j=1}^{m}\alpha_jO_{ji}\right)
+            \left(\sum_{k=1}^{m}\alpha_kO_{ki}\right)^T\\
+            &=\sum_{j,k=1}^{m}\alpha_j\alpha_k^T
+            \sum_{i=1}^{m}O_{ji}O_{ki}
+            =\sum_{j=1}^{m}\alpha_j\alpha_j^T.
+        \end{aligned}
+    \]
+    从而得证。
+\end{proof}
+
+\begin{Definition}[正交投影]\label{正交投影定义}
+    设 \(V\) 为 \(\R^n\) 的子空间，\(\mathcal E=(\varepsilon_1,\dots,\varepsilon_m)\) 为 \(V\) 的有序单位正交基。对 \(\gamma\in\R^n\)，定义
+    \[
+        P_V(\gamma)=\sum_{i=1}^{m}\langle\gamma\mid\varepsilon_i\rangle\varepsilon_i
+    \]
+    为 \(\gamma\) 到 \(V\) 的正交投影。由\hyperref[正交投影与基无关]{Proposition~\ref{正交投影与基无关}}，该定义不依赖基的选取。
+\end{Definition}
+
+\begin{Example}[]\label{正交投影余项}
+    设 \(V\) 为 \(\R^n\) 的子空间，\(V\) 有有序单位正交基 \((\alpha_1,\dots,\alpha_m)\)。则 \(\forall\gamma\in\R^n\)，
+    \[
+        \gamma-P_V(\gamma)\in V^\perp.
+    \]
+    此时 \(P_V(\gamma)=\sum_{i=1}^{m}\langle\gamma\mid\alpha_i\rangle\alpha_i\)，故可通过与 \(\alpha_i\) 作内积证明：
+    \[
+        \langle\alpha_j\mid\gamma-P_V(\gamma)\rangle
+        =\langle\alpha_j\mid\gamma\rangle
+        -\sum_{i=1}^{m}\langle\gamma\mid\alpha_i\rangle
+        \langle\alpha_j\mid\alpha_i\rangle
+        =\langle\alpha_j\mid\gamma\rangle-\langle\gamma\mid\alpha_j\rangle=0.
+    \]
+\end{Example}
+
+\begin{Convention}[狄拉克符号]\label{狄拉克符号}
+    对 \(\alpha\in\R^n\)：
+    \begin{itemize}
+        \item 右矢 \(|\alpha\rangle\) 代表向量 \(\alpha\)；
+        \item 左矢 \(\langle\alpha|\) 代表映射 \(\R^n\to\R\)，\(|\beta\rangle\mapsto\langle\alpha\mid\beta\rangle\)；
+        \item 并矢 \(|\alpha\rangle\langle\alpha|\) 代表映射 \(\R^n\to\R^n\)，\(|\beta\rangle\mapsto|\alpha\rangle\langle\alpha\mid\beta\rangle\)。
+    \end{itemize}
+    且对 \(\alpha_1,\dots,\alpha_m\in\R^n\)，定义
+    \[
+        \sum_{i=1}^{m}|\alpha_i\rangle\langle\alpha_i|:
+        \R^n\to\R^n,\quad
+        |\beta\rangle\mapsto\sum_{i=1}^{m}|\alpha_i\rangle\langle\alpha_i\mid\beta\rangle.
+    \]
+\end{Convention}
+
+\begin{Example}[]\label{狄拉克恒等变换}
+    若 \(\{\varepsilon_1,\dots,\varepsilon_n\}\) 为 \(\R^n\) 中的单位正交基，则
+    \[
+        \sum_{i=1}^{n}|\varepsilon_i\rangle\langle\varepsilon_i|
+    \]
+    为 \(\R^n\) 上的恒等变换：
+    \[
+        \left(\sum_{i=1}^{n}|\varepsilon_i\rangle\langle\varepsilon_i|\right)(|\beta\rangle)
+        =\sum_{i=1}^{n}|\varepsilon_i\rangle\langle\varepsilon_i\mid\beta\rangle
+        =|\beta\rangle.
+    \]
+    （最后一步用了\hyperref[单位正交基下的坐标]{Example~\ref{单位正交基下的坐标}}。）
+\end{Example}
+
+\begin{Example}[]\label{正交投影的狄拉克形式}
+    若 \(\{\varepsilon_1,\dots,\varepsilon_m\}\) 为 \(V\) 的单位正交基，则 \(\forall\gamma\in\R^n\)，
+    \[
+        P_V(\gamma)=\sum_{i=1}^{m}|\varepsilon_i\rangle\langle\varepsilon_i|(|\gamma\rangle).
+    \]
+    （即\hyperref[正交投影定义]{Definition~\ref{正交投影定义}} 的狄拉克记号写法。）
+\end{Example}
+
+\begin{Proposition}[Gram--Schmidt 正交化]\label{Gram-Schmidt正交化}
+    设 \(\{\alpha_1,\dots,\alpha_m\}\) 为 \(\R^n\) 中的线性无关组，且令
+    \[
+        V_i=\langle\alpha_1,\dots,\alpha_i\rangle,\qquad i=1,\dots,m,
+    \]
+    它们均为子空间。则可依次定义 \(\beta_1,\dots,\beta_m\)，使 \(\{\hat\beta_1,\dots,\hat\beta_i\}\) 为 \(V_i\) 的单位正交基，且（\(\beta_1=\alpha_1\)）
+    \[
+        \begin{aligned}
+            |\beta_{i+1}\rangle
+            &=|\alpha_{i+1}\rangle
+            -\left(\sum_{k=1}^{i}|\alpha_k\rangle\langle\alpha_k|\right)(\alpha_{i+1})\\
+            &=\alpha_{i+1}-P_{V_i}(\alpha_{i+1}),
+        \end{aligned}
+    \]
+    其中 \(\sum_{k=1}^{i}|\alpha_k\rangle\langle\alpha_k|\) 是一个映射，\(P_{V_i}\) 见\hyperref[正交投影定义]{Definition~\ref{正交投影定义}}。由此可得
+    \[
+        (\beta_1\cdots\beta_m)=(\alpha_1\cdots\alpha_m)O,
+    \]
+    其中 \(O\) 为对角元为 \(1\) 的上三角矩阵，因而是可逆矩阵。并且
+    \[
+        \begin{aligned}
+            (\alpha_1\cdots\alpha_m)
+            &=(\beta_1\cdots\beta_m)
+            \begin{pmatrix}1&&\ast\\&\ddots&\\&&1\end{pmatrix}\\
+            &=(\hat\beta_1\cdots\hat\beta_m)
+            \begin{pmatrix}|\beta_1|&&\ast\\&\ddots&\\&&|\beta_m|\end{pmatrix}\\
+            &=(\hat\beta_1\cdots\hat\beta_m)
+            \diag(|\beta_1|,\dots,|\beta_m|)
+            \begin{pmatrix}1&&\ast\\&\ddots&\\&&1\end{pmatrix}.
+        \end{aligned}
+    \]
+\end{Proposition}
+
+\begin{Definition}[伴随欧几里德空间]\label{伴随欧几里德空间}
+    设 \(\mathbb{E}\) 为集合。若定义了映射
+    \[
+        \phi:\mathbb{E}\times\mathbb{E}\to{}^n\R,
+    \]
+    且具有下列性质：
+    \begin{enumerate}
+        \item \(\forall A\in\mathbb{E},\ \forall\alpha\in{}^n\R\)，存在 \(\mathbb{E}\) 中唯一一点 \(B\)，使 \(\phi(A,B)=\alpha\)；
+        \item \(\forall A,B,C\in\mathbb{E}\)，有
+        \[
+            \phi(A,B)+\phi(B,C)+\phi(C,A)=\bm0;
+        \]
+    \end{enumerate}
+    则称 \(\mathbb{E}\) 为 \({}^n\R\) 的伴随欧几里德空间，\(\phi\) 称为其伴随映射。
+\end{Definition}
+
+\begin{Convention}\label{伴随向量}
+    \(\mathbb{E}\times\mathbb{E}\) 中的元素 \((A,B)\) 记为 \(AB\)，称为（有向）线段；\(\phi(A,B)\) 记为 \(\overrightarrow{AB}\)，称为 \(AB\) 的伴随向量。借助 \({}^n\R\) 上的内积，可以通过 \(\phi\) 赋予 \(\mathbb{E}\) 以几何结构：
+    \[
+        AB\text{ 的长度为 }|\overrightarrow{AB}|
+        =\langle\overrightarrow{AB}\mid\overrightarrow{AB}\rangle^{1/2};
+    \]
+    \(AB\) 与 \(AC\) 的夹角余弦为
+    \[
+        \frac{\overrightarrow{AB}\cdot\overrightarrow{AC}}
+        {|\overrightarrow{AB}|\,|\overrightarrow{AC}|}
+        \qquad(\text{夹角}\le\pi).
+    \]
+\end{Convention}
+
+\begin{Example}[]\label{自伴随空间}
+    \({}^n\R\) 本身为欧几里德线性空间，是 \({}^n\R\) 的伴随空间，即 \({}^n\R\) 自伴随。伴随映射 \(\phi\) 取为
+    \[
+        \forall\alpha,\beta\in{}^n\R,\qquad \phi(\alpha,\beta)=\beta-\alpha.
+    \]
+\end{Example}
+
+\subsection{酉矩阵与厄密（米）矩阵}
+
+\begin{Definition}[标准内积]\label{复标准内积}
+    对 \(\alpha,\beta\in{}^n\C\)，定义
+    \[
+        \alpha\cdot\beta=\overline{\alpha}^T\beta,
+    \]
+    并记
+    \[
+        \langle\alpha|\beta\rangle=\alpha\cdot\beta,
+    \]
+    称为 \({}^n\C\) 的标准内积。
+\end{Definition}
+
+\begin{Remark}\label{内积的两种约定}
+    上式采用的是物理上的约定：对 \(\alpha\) 做共轭。数学系的约定则在 \(\beta\) 上共轭，即 \(\alpha^T\bar\beta\)；两者相差一个共轭：
+    \[
+        \bar\alpha^T\beta=\overline{\alpha^T\bar\beta}.
+    \]
+\end{Remark}
+
+\begin{Property}
+    \(\forall\alpha,\beta\in{}^n\C\)，\(\langle\beta|\alpha\rangle=\overline{\langle\alpha|\beta\rangle}\)；
+\end{Property}
+\begin{Property}[线性运算]
+    \(\forall\alpha,\beta,\gamma\in{}^n\C\)，\(k\in\C\)，有
+    \[
+        \begin{aligned}
+            \langle\gamma|\alpha+\beta\rangle&=\langle\gamma|\alpha\rangle+\langle\gamma|\beta\rangle,\\
+            \langle\alpha|k\beta\rangle&=k\langle\alpha|\beta\rangle,\\
+            \langle k\alpha|\beta\rangle&=\bar k\langle\alpha|\beta\rangle.
+        \end{aligned}
+    \]
+\end{Property}
+\begin{Property}
+    \(\forall\alpha\in{}^n\C\setminus\{\bm0\}\)，\(\langle\alpha|\alpha\rangle\neq0\)（正定性）。否则无法保证归一化 \(\alpha/\norm{\alpha}\) 的分母非零。
+\end{Property}
+
+\begin{Example}[]\label{复内积非退化}
+    设 \(\alpha\in{}^n\C\)。若 \(\forall\beta\in{}^n\C\)，\(\langle\alpha|\beta\rangle=0\)，则 \(\alpha=\bm0\)。
+\end{Example}
+\begin{proof}
+    取 \(\beta=\alpha\)，得 \(\langle\alpha|\alpha\rangle=0\)；由正定性，\(\alpha\) 不是非零向量，故 \(\alpha=\bm0\)。
+\end{proof}
+
+\begin{Example}[]\label{复内积与零矩阵}
+    设 \(A\in M_n(\C)\)，且对 \(\forall\alpha,\beta\in{}^n\C\)，\(\langle\alpha|A\beta\rangle=0\)，则 \(A=\bm0\)。
+\end{Example}
+\begin{proof}
+    依题设（取 \(\alpha=A\beta\)），\(\forall\beta\in{}^n\C\)，\(A\beta=\bm0\)，即方程 \(AX=\bm0\) 的解空间
+    \[
+        S_A={}^n\C,\qquad \dim S_A=n.
+    \]
+    而
+    \[
+        \dim S_A=n-\rank A,
+    \]
+    故 \(\rank A=0\)，即 \(A=\bm0\)。
+\end{proof}
+
+\begin{Example}[]\label{左矢线性}
+    由\hyperref[狄拉克符号]{Convention~\ref{狄拉克符号}}，\(\forall\alpha\in{}^n\C\)，映射
+    \[
+        \langle\alpha|:{}^n\C\to\C,\qquad |\beta\rangle\mapsto\langle\alpha|\beta\rangle
+    \]
+    是线性映射：
+    \[
+        \begin{aligned}
+            \langle\alpha|(k\beta+l\gamma)
+            &=\langle\alpha|k\beta+l\gamma\rangle\\
+            &=k\langle\alpha|\beta\rangle+l\langle\alpha|\gamma\rangle\\
+            &=k\langle\alpha|(\beta)+l\langle\alpha|(\gamma).
+        \end{aligned}
+    \]
+    最后一式中，左端是两个内积的组合，右端是两个左矢函数值的组合；值虽相等，含义不同（考察线性映射时这种区别会经常出现）。
+\end{Example}
+
+\begin{Example}[]\label{复单位正交基的坐标}
+    设 \((\varepsilon_1,\dots,\varepsilon_m)\) 为 \({}^n\C\) 的子空间 \(V\) 的有序单位正交基，则 \(\forall\alpha\in V\)，
+    \[
+        |\alpha\rangle=\sum_{i=1}^{m}|\varepsilon_i\rangle\langle\varepsilon_i|\alpha\rangle.
+    \]
+\end{Example}
+\begin{proof}
+    由子空间的定义，\(|\alpha\rangle=\sum_{i=1}^{m}k_i|\varepsilon_i\rangle\)。对 \(j\in\{1,\dots,m\}\)，
+    \[
+        \langle\varepsilon_j|\alpha\rangle
+        =\left\langle\varepsilon_j\middle|\sum_{i=1}^{m}k_i\varepsilon_i\right\rangle
+        =\sum_{i=1}^{m}k_i\langle\varepsilon_j|\varepsilon_i\rangle
+        =k_j.
+    \]
+    从而
+    \[
+        |\alpha\rangle=\sum_{j=1}^{m}\langle\varepsilon_j|\alpha\rangle|\varepsilon_j\rangle
+        =\sum_{j=1}^{m}|\varepsilon_j\rangle\langle\varepsilon_j|\alpha\rangle
+        =\left(\sum_{j=1}^{m}|\varepsilon_j\rangle\langle\varepsilon_j|\right)|\alpha\rangle.
+    \]
+\end{proof}
+
+\begin{Remark}\label{恒同变换}
+    故 \(\sum_{i=1}^{m}|\varepsilon_i\rangle\langle\varepsilon_i|=\bm{1}_V\)，称为 \(V\) 上的恒同变换。
+\end{Remark}
+
+\begin{Definition}[酉矩阵]\label{酉矩阵}
+    复方阵 \(U\) 若满足
+    \[
+        U^\dagger U=I,
+    \]
+    则 \(U\) 为酉矩阵（或幺正矩阵）（unitary）。
+\end{Definition}
+
+\begin{Example}[]\label{正交基的酉过渡}
+    设 \((\alpha_1,\dots,\alpha_m)\) 与 \((\beta_1,\dots,\beta_m)\) 为 \({}^n\C\) 中等价的有序单位正交向量组，且
+    \[
+        (\beta_1\cdots\beta_m)=(\alpha_1\cdots\alpha_m)U,
+    \]
+    则 \(U\) 为酉矩阵。
+\end{Example}
+\begin{proof}
+    令 \(V=\langle\alpha_1,\dots,\alpha_m\rangle\)，则 \((\alpha_1,\dots,\alpha_m)\) 与 \((\beta_1,\dots,\beta_m)\) 均为 \(V\) 的有序单位正交基。由\hyperref[复单位正交基的坐标]{Example~\ref{复单位正交基的坐标}}，
+    \[
+        |\beta_j\rangle=\sum_{k=1}^{m}|\alpha_k\rangle\langle\alpha_k|\beta_j\rangle.
+    \]
+    由 \((\beta_1\cdots\beta_m)=(\alpha_1\cdots\alpha_m)U\) 可得
+    \[
+        U(k,j)=\langle\alpha_k|\beta_j\rangle.
+    \]
+    于是
+    \[
+        \begin{aligned}
+            (U^\dagger U)(i,j)
+            &=\sum_{k=1}^{m}U^\dagger(i,k)U(k,j)
+            =\sum_{k=1}^{m}\overline{U(k,i)}U(k,j)\\
+            &=\sum_{k=1}^{m}\langle\beta_i|\alpha_k\rangle\langle\alpha_k|\beta_j\rangle
+            =\langle\beta_i|\beta_j\rangle=\delta_{ij},
+        \end{aligned}
+    \]
+    其中 \(\sum_{k=1}^{m}|\alpha_k\rangle\langle\alpha_k|=\bm{1}_V\) 为恒同变换（见\hyperref[恒同变换]{Remark~\ref{恒同变换}}）。从而 \(U^\dagger U=I\)，即 \(U\) 为酉矩阵。
+\end{proof}
+
+\begin{Proposition}\label{复Gram-Schmidt正交化}
+    设 \(\{\alpha_1,\dots,\alpha_m\}\) 是 \({}^n\C\) 中的线性无关组，令
+    \[
+        \begin{cases}
+            |\beta_1\rangle=|\alpha_1\rangle,\\[2pt]
+            |\beta_k\rangle=|\alpha_k\rangle-\sum_{i=1}^{k-1}|\hat\beta_i\rangle\langle\hat\beta_i|\alpha_k\rangle,
+            & k=2,\dots,m.
+        \end{cases}
+    \]
+    则 \(\{\hat\beta_1,\dots,\hat\beta_m\}\) 是与 \(\{\alpha_1,\dots,\alpha_m\}\) 等价的单位正交向量组（即复空间内的 Gram--Schmidt 正交化）。
+\end{Proposition}
+
+\begin{Corollary}\label{单位正交组扩充}
+    \({}^n\C\) 中任一单位正交向量组可扩充为单位正交基。
+\end{Corollary}
+
+\begin{Corollary}\label{复QR分解}
+    任一 \(A\in M_n(\C)\) 可分解为酉矩阵与上三角矩阵之积，即存在酉矩阵 \(U\)、上三角矩阵 \(T\)，使
+    \[
+        A=UT.
+    \]
+    证法即上述 Gram--Schmidt 正交化过程。
+\end{Corollary}
+
+\begin{Question}
+    \(T\) 能否携带 \(A\) 的特征值信息？
+\end{Question}
+
+\begin{Definition}[酉相似]\label{酉相似}
+    若存在酉矩阵 \(U\in M_n(\C)\)，使
+    \[
+        U^\dagger AU=B,
+    \]
+    则称 \(A\) 与 \(B\) 酉相似。
+\end{Definition}
+
+\begin{Proposition}\label{酉相似上三角}
+    任一复矩阵酉相似于一上三角矩阵。
+\end{Proposition}
+\begin{proof}
+    对矩阵阶数使用数学归纳法。设命题对小于 \(n\) 阶的矩阵成立，考虑 \(A\in M_n(\C)\)。
+
+    任取 \(A\) 的一个特征值 \(\lambda\)，及属于 \(\lambda\) 的单位特征向量 \(\varepsilon_1\)。由\hyperref[单位正交组扩充]{Corollary~\ref{单位正交组扩充}}，可将 \(\varepsilon_1\) 扩充为 \({}^n\C\) 的一组单位正交基 \(\varepsilon_1,\dots,\varepsilon_n\)。令
+    \[
+        U_1=(\varepsilon_1,\dots,\varepsilon_n),
+    \]
+    则 \(U_1\) 为酉矩阵，且有
+    \[
+        AU_1=(A\varepsilon_1,\dots,A\varepsilon_n)
+        =U_1\begin{pmatrix}\lambda&\alpha\\\bm0&A_1\end{pmatrix}.
+    \]
+    而根据归纳假设，有 \(n-1\) 阶酉矩阵 \(U_2\)，使 \(U_2^\dagger A_1U_2\) 为上三角矩阵。令
+    \[
+        U=U_1\diag(1,U_2),
+    \]
+    则 \(U\) 为酉矩阵，且有
+    \[
+        U^\dagger AU
+        =\begin{pmatrix}1&\\&U_2^\dagger\end{pmatrix}
+        \begin{pmatrix}\lambda&\alpha\\&A_1\end{pmatrix}
+        \begin{pmatrix}1&\\&U_2\end{pmatrix}
+        =\begin{pmatrix}\lambda&\alpha U_2\\&U_2^\dagger A_1U_2\end{pmatrix}.
+    \]
+    而 \(U_2^\dagger A_1U_2\) 为上三角矩阵，因而 \(U^\dagger AU\) 为上三角矩阵，得证。
+\end{proof}
+
+\begin{Remark}\label{证明思路复用}
+    这个证明思路在后文类似的命题里也会反复出现，请多注意。
+\end{Remark}
+
+\begin{Question}
+    什么时候正交相似于对角阵？
+\end{Question}
+
+\begin{Proposition}\label{酉相似的特征值}
+    若矩阵 \(A\) 酉相似于上三角阵 \(T\)，则两者的特征值（各特征根及其重数）相同。
+\end{Proposition}
+
+\begin{Example}[]\label{酉对角化的判据}
+    \(A\) 酉相似于对角矩阵 \(\iff\) \({}^n\C\) 中存在由 \(A\) 的特征向量组成的单位正交基。
+\end{Example}
+
+\begin{Example}[]\label{酉对角化与正规}
+    若 \(A\) 酉相似于对角矩阵，则
+    \[
+        AA^\dagger=A^\dagger A.
+    \]
+    （实则此条件是充要的。）
+\end{Example}
+\begin{proof}
+    依题设，存在酉矩阵 \(U\) 使
+    \[
+        U^\dagger AU=\diag(\lambda_1,\dots,\lambda_n).
+    \]
+    则
+    \[
+        A=U\diag(\lambda_1,\dots,\lambda_n)U^\dagger,
+    \]
+    且
+    \[
+        AA^\dagger
+        =U\diag(|\lambda_1|^2,\dots,|\lambda_n|^2)U^\dagger
+        =A^\dagger A.
+    \]
+\end{proof}
+
+\begin{Definition}[正规矩阵与自伴矩阵]\label{正规与自伴}
+    若
+    \[
+        AA^\dagger=A^\dagger A,
+    \]
+    则称 \(A\) 为正规（normal）矩阵；特别地，若 \(A=A^\dagger\)，则称 \(A\) 为自伴（厄米）矩阵，或厄密矩阵。
+\end{Definition}
+
+\begin{Example}[]\label{伴随的内积关系}
+    设 \(A\in M_n(\C)\)，则对 \(\alpha,\beta\in{}^n\C\)，
+    \[
+        \langle\alpha|A\beta\rangle=\langle A^\dagger\alpha|\beta\rangle,\qquad
+        \langle A\alpha|\beta\rangle=\langle\alpha|A^\dagger\beta\rangle.
+    \]
+\end{Example}
+\begin{proof}
+    \[
+        \langle\alpha|A\beta\rangle
+        =\bar\alpha^T(A\beta)
+        =(\bar\alpha^TA)\beta
+        =(A^T\bar\alpha)^T\beta
+        =\overline{(A^\dagger\alpha)}^T\beta
+        =\langle A^\dagger\alpha|\beta\rangle.
+    \]
+    另侧同理。
+\end{proof}
+
+下例是仿照\hyperref[酉相似上三角]{Proposition~\ref{酉相似上三角}} 的证明所用的对矩阵阶数的数学归纳法；它是使递归成立的核心命题。
+
+\begin{Example}[]\label{正规矩阵的分块}
+    设 \(A\) 酉相似于分块矩阵
+    \[
+        \begin{pmatrix}\lambda&\alpha\\\bm0&A_1\end{pmatrix},
+        \qquad
+        \lambda\in\C,\ \alpha\in\C^{n-1},\ A_1\in M_{n-1}(\C)
+    \]
+    （见前面的式子）。则：
+    \begin{itemize}
+        \item 若 \(A\) 为酉矩阵，则 \(\alpha=\bm0\) 且 \(A_1\) 为酉矩阵；
+        \item 若 \(A\) 为自伴矩阵，则 \(\alpha=\bm0\) 且 \(A_1\) 为自伴矩阵，且 \(\lambda\in\R\)。
+    \end{itemize}
+\end{Example}
+\begin{proof}
+    设酉矩阵 \(U\) 满足
+    \[
+        U^\dagger AU=\begin{pmatrix}\lambda&\alpha\\\bm0&A_1\end{pmatrix}.
+    \]
+    则
+    \[
+        A=U\begin{pmatrix}\lambda&\alpha\\\bm0&A_1\end{pmatrix}U^\dagger,
+        \qquad
+        A^\dagger=U\begin{pmatrix}\bar\lambda&\bm0\\\bar\alpha^T&A_1^\dagger\end{pmatrix}U^\dagger,
+    \]
+    从而
+    \[
+        A^\dagger A
+        =U\begin{pmatrix}|\lambda|^2&\bar\lambda\alpha\\
+        \bar\alpha^T\lambda&\bar\alpha^T\alpha+A_1^\dagger A_1\end{pmatrix}U^\dagger.
+    \]
+    若 \(A\) 为酉矩阵，则 \(A^\dagger A=I_n\)，故
+    \[
+        |\lambda|^2=1,\qquad \alpha=\bm0,\qquad A_1^\dagger A_1=I_{n-1},
+    \]
+    即 \(A_1\) 为酉矩阵。若 \(A\) 为自伴矩阵，则 \(A^\dagger=A\)，比较对应分块得
+    \[
+        \bar\lambda=\lambda,\qquad \alpha=\bm0,\qquad A_1^\dagger=A_1,
+    \]
+    即 \(\lambda\in\R\)，\(A_1\) 为自伴矩阵。
+    % TODO: 此处只证明了前文\hyperref[酉对角化与正规]{Example~\ref{酉对角化与正规}} 的两个特例；实则正规矩阵的一般情况亦同理。
+\end{proof}
+
+\begin{Proposition}\label{正规酉矩阵可对角化}
+    正规矩阵、酉矩阵均酉相似于对角矩阵（可用数学归纳法证明，思路见\hyperref[证明思路复用]{Remark~\ref{证明思路复用}}）。
+\end{Proposition}
+
+\begin{Proposition}\label{酉与厄密的特征值}
+    酉矩阵的特征值模为 \(1\)；厄密矩阵的特征值为实数。
+\end{Proposition}
+\begin{proof}
+    设
+    \[
+        A|\alpha\rangle=\lambda|\alpha\rangle.
+    \]
+    若 \(A^\dagger=A\)（厄密），则
+    \[
+        \bar\lambda\langle\alpha|\alpha\rangle
+        =\langle A\alpha|\alpha\rangle
+        =\langle\alpha|A^\dagger\alpha\rangle
+        =\langle\alpha|A\alpha\rangle
+        =\lambda\langle\alpha|\alpha\rangle,
+    \]
+    故 \(\bar\lambda=\lambda\)，即 \(\lambda\in\R\)。
+
+    若 \(A^\dagger A=I_n\)（酉），则
+    \[
+        \langle A\alpha|A\alpha\rangle
+        =\bar\lambda\lambda\langle\alpha|\alpha\rangle
+        =\langle\alpha|A^\dagger A\alpha\rangle
+        =\langle\alpha|\alpha\rangle,
+    \]
+    故 \(\bar\lambda\lambda=|\lambda|^2=1\)。从而可记 \(\lambda=e^{i\theta}\)，且 \(\bar\lambda=e^{-i\theta}=\lambda^{-1}\)。
+\end{proof}
+
+\begin{Proposition}\label{不同特征值特征向量正交}
+    厄密矩阵或酉矩阵的属于不同特征值的特征向量正交。
+\end{Proposition}
+\begin{proof}
+    设
+    \[
+        A\alpha_1=\lambda_1\alpha_1,\qquad
+        A\alpha_2=\lambda_2\alpha_2,\qquad
+        \lambda_1\neq\lambda_2.
+    \]
+    若 \(A^\dagger=A\)，则
+    \[
+        \bar\lambda_1\langle\alpha_1|\alpha_2\rangle
+        =\langle A\alpha_1|\alpha_2\rangle
+        =\langle\alpha_1|A^\dagger\alpha_2\rangle
+        =\langle\alpha_1|A\alpha_2\rangle
+        =\lambda_2\langle\alpha_1|\alpha_2\rangle.
+    \]
+    由 \(\bar\lambda_1=\lambda_1\) 及 \(\lambda_1\neq\lambda_2\)，得 \(\langle\alpha_1|\alpha_2\rangle=0\)。
+
+    若 \(A^\dagger A=I_n\)，则
+    \[
+        \bar\lambda_1\lambda_2\langle\alpha_1|\alpha_2\rangle
+        =\langle A\alpha_1|A\alpha_2\rangle
+        =\langle\alpha_1|A^\dagger A\alpha_2\rangle
+        =\langle\alpha_1|\alpha_2\rangle.
+    \]
+    由 \(|\lambda_1|=|\lambda_2|=1\) 及 \(\lambda_1\neq\lambda_2\)，得 \(\bar\lambda_1\lambda_2\neq1\)，故 \(\langle\alpha_1|\alpha_2\rangle=0\)。
+\end{proof}
+
+\begin{Proposition}\label{实对称正交对角化}
+    设 \(A\in M_n(\R)\) 且 \(A^T=A\)。则存在 \(O\in M_n(\R)\) 满足 \(O^TO=I_n\)，使
+    \[
+        O^TAO=D,
+    \]
+    其中 \(D\in M_n(\R)\) 为对角矩阵。
+\end{Proposition}
+\begin{proof}
+    \(A\) 即实对称矩阵，为厄密矩阵之特例，从而其特征值均为实数；仿上文（\hyperref[酉相似上三角]{Proposition~\ref{酉相似上三角}}）的数学归纳法即可证。
+\end{proof}
+
+% TODO: 二次型是线性空间上的函数，故讲二次型之前应先讲线性空间与线性映射。

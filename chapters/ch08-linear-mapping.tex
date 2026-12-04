@@ -1,0 +1,1587 @@
+
+\section{线性映射}
+
+前文线性空间实际上是基于向量、向量组的类比，那么本小节讨论的线性映射则是对于矩阵出发的类比。
+
+\begin{Example}
+    对 \(V\) 任一有序基 \(\Phi\)，定义
+    \[
+        f_\Phi: V \to {}^n\K, \quad X \mapsto X_\Phi.
+    \]
+    可见 \(f_\Phi\) 有如下性质：
+    \[
+        \begin{cases}
+            f_\Phi(X) + f_\Phi(Y) = f_\Phi(X+Y), \\
+            k f_\Phi(X) = f_\Phi(kX).
+        \end{cases}
+    \]
+\end{Example}
+
+\begin{Definition}[恒同变换]
+    设 \(S\) 为一集合，将 \(S\) 中每个元素映到自身的变换称为恒同变换，记为 \(\bm{1}_S\)。
+\end{Definition}
+
+\begin{Definition}[复合映射]
+    设 \(f: S_1 \to S_2, \ g: S_2 \to S_3\)。定义 \(g \circ f: S_1 \to S_3\) 为：
+    \[
+        (g \circ f)(x) = g(f(x)),
+    \]
+    称为 \(g\) 与 \(f\) 之复合映射，\(g \circ f\) 也定义了 \(g, f\) 之乘积的定义。
+\end{Definition}
+
+\begin{Example}
+    设 \(f: S \to M, \ g: M \to S\)。若 \(gf = \bm{1}_S\)，则 \(f\) 为单射，\(g\) 为满射。
+\end{Example}
+\begin{Remark}
+    也就是说，单射必然可以作为左逆，满射必然可以作为右逆。
+\end{Remark}
+
+\begin{Proposition}
+    设 \(f:S\to M\) 为映射，且 \(A\neq\varnothing\)。则
+    \[
+        f\text{ 为单射}
+        \iff
+        \exists g:M\to A,\quad g\circ f=\bm{1}_S.
+    \]
+    此时称 \(g\) 为 \(f\) 的左逆。
+\end{Proposition}
+
+\begin{proof}
+    \textbf{必要性：单射 \(\Rightarrow\) 左逆。}
+    设 \(f\) 为单射。因 \(S\neq\varnothing\)，可取定 \(a_0\in S\)。定义 \(g:M\to S\) 如下：
+    \[
+        g(b)=
+        \begin{cases}
+            a, & b\in f(S)\text{ 且 }f(a)=b\text{ 的唯一 }a\in S,\\[1mm]
+            a_0, & b\notin f(S).
+        \end{cases}
+    \]
+    当 \(b\in f(S)\) 时，由 \(f\) 为单射，满足 \(f(a)=b\) 的 \(a\) 唯一，故 \(g\) 定义合理。对任意 \(a\in A\)，有 \(f(a)\in f(S)\)，按定义 \(g(f(a))=a\)，故
+    \[
+        g\circ f=\bm{1}_S.
+    \]
+
+    \textbf{充分性：左逆 \(\Rightarrow\) 单射。}
+    设存在 \(g:M\to S\) 使 \(g\circ f=\bm{1}_S\)。若 \(f(a_1)=f(a_2)\)，则
+    \[
+        a_1=g(f(a_1))=g(f(a_2))=a_2,
+    \]
+    故 \(f\) 为单射。
+\end{proof}
+
+\begin{Proposition}
+    设 \(f:S\to M\) 为映射。则
+    \[
+        f\text{ 为满射}
+        \iff
+        \exists g:M\to S,\quad f\circ g=\bm{1}_S.
+    \]
+    此时称 \(g\) 为 \(f\) 的右逆。
+\end{Proposition}
+
+\begin{proof}
+    \textbf{必要性：满射 \(\Rightarrow\) 右逆。}
+    设 \(f\) 为满射。对每个 \(b\in M\)，由满射性，集合
+    \[
+        f^{-1}(b)=\{a\in S\mid f(a)=b\}
+    \]
+    非空。从每个 \(f^{-1}(b)\) 中选取一个元素 \(a_b\)，定义
+    \[
+        g(b)=a_b.
+    \]
+    （一般集合上这一步用到了选择公理；当 \(M\) 为有限集时可直接逐个选取。）则
+    \[
+        f(g(b))=f(a_b)=b,
+    \]
+    故
+    \[
+        f\circ g=\bm{1}_M.
+    \]
+  
+
+    \textbf{充分性：右逆 \(\Rightarrow\) 满射。}
+    设存在 \(g:M\to S\) 使 \(f\circ g=\bm{1}_M\)。对任意 \(b\in M\)，取
+    \[
+        a=g(b)\in S,
+    \]
+    则
+    \[
+        f(a)=f(g(b))=b.
+    \]
+    故 \(f\) 为满射。
+\end{proof}
+
+\begin{Definition}[可逆映射]
+    设 \(f: S \to M\)，若存在 \(g: M \to S\)，使 \(gf = \bm{1}_S, \ fg = \bm{1}_M\)，
+    则称 \(f\) 为可逆映射，并称 \(g\) 为 \(f\) 的逆映射，记为 \(f^{-1}\)。
+\end{Definition}
+
+
+\begin{Proposition}
+    设 \(f:S\to M\) 为映射。则 \(f\) 为双射当且仅当存在唯一的映射 \(g:M\to S\) 满足
+    \[
+        g\circ f=\bm{1}_S,
+        \qquad
+        f\circ g=\bm{1}_M.
+    \]
+    此时 \(g\) 称为 \(f\) 的逆映射，记为 \(f^{-1}\)。
+\end{Proposition}
+
+\begin{proof}
+    \textbf{必要性：双射 \(\Rightarrow\) 存在双边逆。}
+    设 \(f\) 为双射，则 \(f\) 既单又满。由前两命题，分别存在左逆 \(g_1:M\to S\) 与右逆 \(g_2:M\to S\)，满足
+    \[
+        g_1\circ f=\bm{1}_S,
+        \qquad
+        f\circ g_2=\bm{1}_M.
+    \]
+    对任意 \(b\in M\)，由 \(f\circ g_2=\bm{1}_M\)，有
+    \[
+        f(g_2(b))=b.
+    \]
+    于是
+    \[
+        g_1(b)
+        =g_1(f(g_2(b)))
+        =(g_1\circ f)(g_2(b))
+        =g_2(b).
+    \]
+    故 \(g_1=g_2=:g\)。此时
+    \[
+        g\circ f=\bm{1}_S,
+        \qquad
+        f\circ g=\bm{1}_M.
+    \]
+
+    \textbf{唯一性。}
+    若 \(g,h:M\to S\) 均满足双边逆关系，则
+    \[
+        g
+        =g\circ\bm{1}_M
+        =g\circ f\circ h
+        =\bm{1}_S\circ h
+        =h.
+    \]
+    故逆映射唯一。
+
+    \textbf{充分性：双边逆 \(\Rightarrow\) 双射。}
+    若存在 \(g:M\to S\) 满足
+    \[
+        g\circ f=\bm{1}_S,
+        \qquad
+        f\circ g=\bm{1}_M,
+    \]
+    则由 \(g\circ f=\bm{1}_S\) 得 \(f\) 为单射；由 \(f\circ g=\bm{1}_M\) 得 \(f\) 为满射。故 \(f\) 为双射。
+\end{proof}
+
+\begin{Example}
+    一个映射可逆 \(\iff\) 双射，可逆映射唯一。
+\end{Example}
+
+\begin{Definition}[完全原像]
+    设 \(f: S \to M\)，对 \(M\) 中任一元素 \(b\)，定义
+    \[
+        f^{-1}(\{b\}) = \{a \mid a \in S, f(a) = b\},
+    \]
+    称之为 \(b\) 关于 \(f\) 之完全原像。
+\end{Definition}
+
+\begin{Remark}
+    不同于“完全原像”的名称，大多数资料称之为原像。
+\end{Remark}
+
+\begin{Example}
+    设 \(f: S \to M\)，则 \(S = \bigcup\limits_{b \in M} f^{-1}(\{b\})\)，其中诸 \(f^{-1}(\{b\})\) 两两不交。（由函数单值可知）
+\end{Example}
+
+\begin{Example}
+    \(f: S \to M\) 为单射 \(\iff \forall b \in f(S), |f^{-1}(\{b\})| = 1\)。
+\end{Example}
+
+\begin{Example}
+    设 \(f: S \to M\) 为满射。令 \(S/f = \{f^{-1}(\{b\}) \mid b \in M\}\)。
+    定义 
+    \[
+        \bar{f}: S/f \to M, \quad f^{-1}(\{b\}) \mapsto b.
+    \]
+    \(\bar{f}\) 为单满映射。
+\end{Example}
+
+\begin{Definition}[矩阵对应的映射]\label{矩阵对应的映射}
+    设 \(A \in M_{s \times n}(\K)\)，则 \(\mathbb{A}\) 代表 \({}^n\K\) 到 \({}^s\K\) 之映射：
+    \[
+        \mathbb{A}: {}^n\K \to {}^s\K, \quad \alpha \mapsto A\alpha.
+    \]
+\end{Definition}
+
+\begin{Example}
+    设 \(A \in M_{s \times n}(\K)\)，对任一 \(\beta \in {}^s\K\)，完全原像 \(A^{-1}(\{\beta\}) = \{\alpha \in {}^n\K \mid A\alpha = \beta\}\) 即为线性方程组 \(AX = \beta\) 之解集。
+\end{Example}
+
+\begin{Definition}[线性映射]
+    设 \(V, W\) 为 \(\K\) 上线性空间，\(f: V \to W\)。若 \(\forall v, v' \in V, \forall k \in \K\) 有
+    \begin{align*}
+        f(v + v') &= f(v) + f(v'), &\text{加性}\\
+        f(kv) &= kf(v),&\text{齐性}
+    \end{align*}
+    则称 \(f\) 为线性映射。
+\end{Definition}
+
+\begin{Convention}[线性映射空间的记号]
+    从 \(V\) 到 \(W\) 所有线性映射构成的集合记为
+    \begin{itemize}
+        \item \(\mathcal{L}(V; W)\)（泛函分析中常用）
+        \item \(\operatorname{Hom}(V, W)\)（抽象代数中常用，\(\operatorname{Hom}\) 为 Homomorphism 同态之简称）。
+    \end{itemize} 
+    特别地，\(V\) 到自身的线性映射空间 \(\mathcal{L}(V; V)\) 简记为 \(\mathcal{L}(V)\)，\(\operatorname{Hom}(V; V)\) 简记为 \(\operatorname{Hom}(V)\)。
+\end{Convention}
+
+\begin{Example}
+    \(f \in \mathcal{L}(V; W) \iff f(k_1 v_1 + k_2 v_2) = k_1 f(v_1) + k_2 f(v_2)\)，对 \(\forall v_1, v_2 \in V, k_1, k_2 \in \K\)。
+\end{Example}
+
+\begin{proof}
+    \(\Rightarrow\)方向显然：
+    \[
+        f(k_1 v_1 + k_2 v_2) 
+        = f(k_1 v_1) + f(k_2 v_2)
+        = k_1 f(v_1) + k_2 f(v_2)
+    \]
+
+    \(\Leftarrow\)方向可带入特殊值：
+
+    取\(k_2=0\)，则\(f(k_1 v_1 + k_2 v_2) = k_1 f(v_1) + k_2 f(v_2)\)退化为\(f(k_1 v_1) = k_1 f(v_1)\)，故满足齐性；
+
+    取\(k_2=k_1=1\)，则\(f(k_1 v_1 + k_2 v_2) = k_1 f(v_1) + k_2 f(v_2)\)退化为\(f(v_1 + v_2) = f(v_1) + f(v_2)\)，故满足加性。
+\end{proof}
+
+\begin{Example}\label{零元素的完全原像为子空间}
+    设 \(f \in \mathcal{L}(V; W)\)，则零向量的原像 \(f^{-1}(\{\bm{0}_W\})\)（通常称为核空间，记为 \(\ker f\)）为 \(V\) 之子空间；像空间 \(f(V)\)（通常记为 \(\operatorname{Im} f\)）为 \(W\) 之子空间。
+\end{Example}
+
+上例可拓展为以下命题：
+
+\begin{Proposition}[线性映射保子空间]
+    设 \(f \in \mathcal{L}(V; W)\)：
+    \begin{enumerate}
+        \item 若 \(U \subseteq V\) 为 \(V\) 之子空间，则其像 \(f(U)\) 为 \(W\) 之子空间；
+        \item 若 \(U' \subseteq W\) 为 \(W\) 之子空间，则其原像 \(f^{-1}(U')\) 为 \(V\) 之子空间。
+    \end{enumerate}
+\end{Proposition}
+
+\begin{proof}
+    \textbf{(1) 像 \(f(U)\) 是子空间。}
+    设 \(U\subseteq V\) 是子空间。
+    \begin{itemize}
+        \item 含零元：\(f(\bm0_V)=\bm0_W\)，而 \(\bm0_V\in U\)，故 \(\bm0_W\in f(U)\)。
+        \item 加法封闭：任取 \(w_1,w_2\in f(U)\)，则存在 \(u_1,u_2\in U\) 使 \(f(u_1)=w_1,\ f(u_2)=w_2\)。因 \(U\) 是子空间，\(u_1+u_2\in U\)，于是
+        \[
+            w_1+w_2 = f(u_1)+f(u_2) = f(u_1+u_2) \in f(U).
+        \]
+        \item 数乘封闭：任取 \(\lambda\in\K,\ w\in f(U)\)，设 \(w=f(u),\ u\in U\)。则
+        \[
+            \lambda w = \lambda f(u) = f(\lambda u) \in f(U),
+        \]
+        因为 \(\lambda u\in U\)。
+    \end{itemize}
+    故 \(f(U)\)为\(W\)之子空间。
+
+    \textbf{(2) 原像 \(f^{-1}(U')\) 是子空间。}
+    设 \(U'\subseteq W\) 是子空间。记
+    \[
+        f^{-1}(U') = \{v\in V\mid f(v)\in U'\}.
+    \]
+    \begin{itemize}
+        \item 含零元：\(f(\bm0_V)=\bm0_W\in U'\)，故 \(\bm0_V\in f^{-1}(U')\)。
+        \item 加法封闭：取 \(v_1,v_2\in f^{-1}(U')\)，则 \(f(v_1),f(v_2)\in U'\)。于是
+        \[
+            f(v_1+v_2) = f(v_1)+f(v_2) \in U',
+        \]
+        因此 \(v_1+v_2\in f^{-1}(U')\)。
+        \item 数乘封闭：取 \(\lambda\in\K,\ v\in f^{-1}(U')\)，则 \(f(v)\in U'\)。于是
+        \[
+            f(\lambda v) = \lambda f(v) \in U',
+        \]
+        故 \(\lambda v\in f^{-1}(U')\)。
+    \end{itemize}
+    因此 \(f^{-1}(U')\)为\(V\)之子空间。
+\end{proof}
+
+\subsection{线性映射与同构定理}
+
+由前知，\[
+f \in \mathcal{L}(V; W) \iff 
+\begin{cases} 
+f(v+v') = f(v) + f(v') \\ 
+f(kv) = kf(v) 
+\end{cases} \iff f(k_1 v + k_2 v') = k_1 f(v) + k_2 f(v')\]
+
+\begin{Example}
+    \(\forall f \in \mathcal{L}(V; W), \ f(\bm{0}_V) = \bm{0}_W\)。
+\end{Example}
+\begin{proof}
+    \(f(\bm{0}_V) = f(0 \cdot v) = 0 \cdot f(v) = \bm{0}_W, \ \forall v \in V\)。
+\end{proof}
+
+前章观察了一般的线性映射，或者说同态；本章将研究进一步地研究有更好性质的线性映射的情况，即单射、满射甚至单满映射，也即同构映射。
+
+\begin{Example}
+    \(\forall f \in \mathcal{L}(V; W)\)，若 \(f^{-1}(\{\bm{0}_W\}) = \{\bm{0}_V\}\)，则 \(f\) 为单射。
+\end{Example}
+\begin{proof}
+    \[
+    f(v_1) = f(v_2) \Rightarrow f(v_1) - f(v_2) = \bm{0}_W \Rightarrow f(v_1 - v_2) = \bm{0}_W
+    \]
+    而由 \(f^{-1}(\{\bm{0}_W\}) = \{\bm{0}_V\}\)，可知 \(v_1 - v_2 = \bm{0}_V\)，即 \(v_1 = v_2\)。单射性得证。
+\end{proof}
+
+\begin{Corollary}\label{线性单射的核空间}
+    设 \(f \in \mathcal{L}(V; W)\)，\(f\) 单射 \(\iff f^{-1}(\{\bm{0}_W\}) = \{\bm{0}_V\}\)。
+
+    证明是显然的：上例已经证明了其中一个方向。而上文中\hyperref[零元素的完全原像为子空间]{Example~\ref{零元素的完全原像为子空间}}表明，零元素本身作为子空间，其完全原像必然也为子空间，即含有零元素。再由单射性之可立刻得到其反向结论。
+\end{Corollary}
+
+\begin{Example}
+    设 \(f \in \mathcal{L}(V; W)\) 为单射。\\
+    则 \(\forall \{v_1, \dots, v_r\} \subset V\)，\(\{v_1, \dots, v_r\}\) 与 \(\{f(v_1), \dots, f(v_r)\} \subset W\) 或同为相关/无关组。
+\end{Example}
+\begin{proof}
+    \(\sum\limits_{i=1}^r k_i f(v_i) = \bm{0}_W \iff f\left(\sum\limits_{i=1}^r k_i v_i\right) = \bm{0}_W\)。
+    
+    由 \hyperref[线性单射的核空间]{Corollary~\ref{线性单射的核空间}} 知 \(f(v) = \bm{0}_W \iff v = \bm{0}_V\)，故上式等价于 \(\sum\limits_{i=1}^r k_i v_i = \bm{0}_V\)。
+\end{proof}
+
+\begin{Corollary}
+    \(f \in \mathcal{L}(V; W)\) 为单射，而 \(\{v_1, \dots, v_r\} \subset V\) 为 \(V\) 之极大线性无关组。
+    则 \(\{f(v_1), \dots, f(v_r)\}\) 为 \(f(V)\) 之极大线性无关组（当 \(f\) 为满射时 \(f(V) = W\)）。
+\end{Corollary}
+
+\begin{Corollary}
+    若 \(f \in \mathcal{L}(V; W)\) 为单射，则 \(\dim V = \dim f(V)\)。（\(f\) 不为单射时，\(\dim V > \dim f(V)\)）。
+\end{Corollary}
+
+也就是说，单射的判定只需要看零元素的完全原像即可。这给了我们一个很好的判据。但在这之上，满射呢？一般满射难证，故我们换一种方式：
+
+\begin{Example}
+    设 \(f \in \mathcal{L}(V; W)\)，\(g \in \mathcal{L}(W; V)\)，若 \(f, g\) 均为单射，则两者均为满射。
+\end{Example}
+\begin{proof}
+    由上 Corollary 知，\(f, g\) 均单射时，有：
+    \[
+        \begin{cases} 
+            \dim V = \dim f(V) \le \dim W & (f(V) \text{ 为 } W \text{ 之子空间}) \\ 
+            \dim W = \dim g(W) \le \dim V & (g(W) \text{ 为 } V \text{ 之子空间}) 
+        \end{cases}
+    \]
+    故由此，\(\Rightarrow \dim f(V) = \dim W = \dim V=\dim g(W)\)。
+
+    而天然地，有\(f(V) \subset W; f(W) \subset V\)，故而\( f(V) = W\)，且 \( g(W) = V\)，满射性得证。
+\end{proof}
+
+\begin{Definition}[同构映射]
+    单满线性映射称为（线性）同构映射。
+    线性空间之间存在同构映射，则称两线性空间同构。
+\end{Definition}
+\begin{Convention}
+    本课程中记 \(V \overset{t}{\sim} W\)。
+\end{Convention}
+
+\begin{Proposition}\label{同构的逆}
+    设 \(f \in \mathcal{L}(V; W)\) 为同构映射，则 \(f^{-1}\) 同样为线性映射，即 \(f^{-1} \in \mathcal{L}(W; V)\)，且亦为同构映射。
+\end{Proposition}
+\begin{proof}
+    显然 \(f^{-1}\) 同样为双射，故只需证明线性性：
+    \(\forall w_1, w_2 \in W, k_1, k_2 \in \K\)，考虑
+    \[
+        v = f^{-1}(k_1 w_1 + k_2 w_2) - (k_1 f^{-1}(w_1) + k_2 f^{-1}(w_2))
+    \]
+    证 \(v = \bm{0}_V\) 即可。
+
+    两侧同时放入\(f\)，可得：
+    \begin{align*}
+        LHS &= f(v);\\
+        RHS &= f(f^{-1}(k_1 w_1 + k_2 w_2) - (k_1 f^{-1}(w_1) + k_2 f^{-1}(w_2)))\\
+        &= f(f^{-1}(k_1 w_1 + k_2 w_2))-k_1 f(f^{-1}(w_1) ) - k_2 f(f^{-1}(w_2))\\
+        &= (k_1 w_1 + k_2 w_2) - (k_1 w_1 + k_2 w_2)\\
+        &= \bm{0}_W
+    \end{align*}
+    由于 \(f(v) = \bm{0}_W \iff v \in f^{-1}(\{\bm{0}_W\})\)，而 \(f\) 为单射，故 \(v = \bm{0}_V\)，故而 \(f^{-1}\) 线性。
+\end{proof}
+
+\begin{Proposition}
+    设 \(V, W\) 为线性空间，则对 \(V\) 之任意有序基 \((v_1, \dots, v_n)\) 与 \(W\) 中任一向量组 \((w_1, \dots, w_n)\)，存在唯一 \(f \in \mathcal{L}(V; W)\)，s.t. \(f(v_i) = w_i \ (i=1, \dots, n)\)。
+\end{Proposition}
+\begin{proof}
+    构造映射 \(f: V \to W, \ f\left(\sum\limits_{i=1}^n k_i v_i\right) \mapsto \sum\limits_{i=1}^n k_i w_i\)（其中 \(k_i \in \K, i=1, \dots, n\)）。
+    \((v_1, \dots, v_n)\) 为基，故 \(V\) 中元素可唯一表为 \(\sum\limits_{i=1}^n k_i v_i\)，故 \(f\) 是良定义的。
+    
+    显然 \(f\) 满足题设中 \(f(v_i) = w_i\) 之条件。
+    下证 \(f\) 是线性映射，且 \(f\) 为唯一的：
+    
+    (1) 证明线性性：
+    \(\forall x = \sum\limits_{i=1}^n k_i v_i, y = \sum\limits_{i=1}^n l_i v_i \in V, c \in \K\)。
+    \begin{align*}
+        f(x+y) &= f\left(\sum\limits_{i=1}^n (k_i+l_i)v_i\right) = \sum\limits_{i=1}^n (k_i+l_i)w_i \\
+               &= \sum\limits_{i=1}^n k_i w_i + \sum\limits_{i=1}^n l_i w_i = f(x) + f(y), \\
+        f(cx) &= f\left(\sum\limits_{i=1}^n (ck_i)v_i\right) = \sum\limits_{i=1}^n (ck_i)w_i \\
+              &= c \sum\limits_{i=1}^n k_i w_i = c f(x).
+    \end{align*}
+    故 \(f\) 为线性映射。
+    
+    (2) 证明唯一性：
+    假设存在另一个线性映射 \(g \in \mathcal{L}(V; W)\) 也满足 \(g(v_i) = w_i\)。
+    则对任意 \(x = \sum\limits_{i=1}^n k_i v_i \in V\)，由 \(g\) 的线性性有：
+    \[
+        g(x) = g\left(\sum\limits_{i=1}^n k_i v_i\right) = \sum\limits_{i=1}^n k_i g(v_i) = \sum\limits_{i=1}^n k_i w_i = f(x).
+    \]
+    故 \(f = g\)，唯一性得证。
+\end{proof}
+
+\begin{Remark}
+    根据此命题，可直接通过 \(f(v_i) = w_i\) 之性质定义对应的映射 \(f\)。
+\end{Remark}
+
+\begin{Corollary}
+    若 \(\dim V = \dim W\)，则 \(V \overset{t}{\sim} W\)。结合前证知 \(V \overset{t}{\sim} W \iff \dim V = \dim W\)。
+\end{Corollary}
+
+\begin{Corollary}\label{坐标同构}
+    设 \(V\) 为 \(n\) 维线性空间，\(\Phi\) 为 \(V\) 之一有序基。定义
+    \[
+        f_\Phi:V\to{}^n\K,\qquad X\mapsto X_\Phi.
+    \]
+    则 \(f_\Phi\) 为线性同构；特别地，\(V\overset{t}{\sim}{}^n\K\)。
+\end{Corollary}
+\begin{proof}
+    （线性性）由 \(f_\Phi\) 的定义（见前文 Example），
+    \[
+        f_\Phi(X+Y)=f_\Phi(X)+f_\Phi(Y),\qquad
+        f_\Phi(kX)=kf_\Phi(X),
+    \]
+    故 \(f_\Phi\) 为线性映射。
+
+    （满射）任取 \(x\in{}^n\K\)，令 \(X=\Phi x\)。由坐标的定义，\(X_\Phi=x\)，故 \(f_\Phi(X)=x\)。
+
+    （单射）若 \(X_\Phi=Y_\Phi\)，则
+    \[
+        X=\Phi X_\Phi=\Phi Y_\Phi=Y.
+    \]
+    故 \(f_\Phi\) 为单射。
+
+    于是 \(f_\Phi\) 为双射且线性，即线性同构；特别地 \(V\overset{t}{\sim}{}^n\K\)。
+\end{proof}
+
+\begin{Definition}[核与像]
+    对 \(f \in \mathcal{L}(V; W)\)，令 \(\ker f = f^{-1}(\{\bm{0}_W\})\)，\(\operatorname{Im} f = f(V)\)，分别称为核（kernel）和像（image）。
+\end{Definition}
+
+\begin{Example}
+    设 \(f \in \mathcal{L}(V; W), b \in f(V)\)，令 \(U = \ker f\)，则 \(f^{-1}(\{b\}) = a + U\)，其中 \(a \in f^{-1}(\{b\})\)。
+    而 \(U\) 为 \(V\) 的子空间，则 \(f^{-1}(\{b\})\) 是 \(V\) 中关于 \(U\) 的陪集，有 \(V/U = V/\sim_f\)。
+\end{Example}
+\begin{Remark}
+    （前 P66 商空间）
+\end{Remark}
+
+\begin{Proposition}
+    映射 \(\bar{f}: V/U \to f(V), \ a + U \mapsto f(a)\) 是一个同构映射。
+\end{Proposition}
+\begin{proof}
+    首先证明 \(\bar{f}\) 是良定义的：若 \(a+U = a'+U\)，则 \(a-a' \in U = \ker f\)，故 \(f(a-a') = \bm{0}_W\)，即 \(f(a) = f(a')\)。
+    前已证 \(\bar{f}\) 的单满性，下面证线性性：
+    \(\forall a+U, b+U \in V/U, k \in \K\)。
+    \begin{align*}
+        \bar{f}((a+U) + (b+U)) &= \bar{f}((a+b) + U) = f(a+b) \\
+        &= f(a) + f(b) = \bar{f}(a+U) + \bar{f}(b+U), \\
+        \bar{f}(k(a+U)) &= \bar{f}(ka + U) = f(ka) \\
+        &= k f(a) = k \bar{f}(a+U).
+    \end{align*}
+    故 \(\bar{f}\) 为同构映射。
+\end{proof}
+
+\begin{Example}
+    设 \(A \in M_{s \times n}(\K)\)，并记其对应的线性映射为 \(\mathbb{A} \in \mathcal{L}({}^n\K, {}^s\K)\)。
+    由定义有：\(\ker \mathbb{A} = S_A\)（齐次方程组解集）。
+    设 \(A = (\beta_1, \dots, \beta_n)\)，则 \(\operatorname{Im} \mathbb{A} = \langle \beta_1, \dots, \beta_n \rangle\)。
+    显然，\(\dim \operatorname{Im} \mathbb{A} = \rank\{\beta_1, \dots, \beta_n\} = \rank A\)。由解空间维数定理有 \(\dim {}^n\K - \dim \operatorname{Im} \mathbb{A} = \dim \ker \mathbb{A}\)。
+\end{Example}
+
+将此推广至一般线性空间呢？
+
+\begin{Definition}[限定映射]
+    设 \(f \in \mathcal{L}(V; W)\)，\(V_1\) 为 \(V\) 之子空间。定义 \(f|_{V_1}: V_1 \to f(V_1), \ v \mapsto f(v)\)，称为 \(f\) 在 \(V_1\) 的限定映射（限定定义域）。
+\end{Definition}
+
+\begin{Example}
+    设 \(f \in \mathcal{L}(V; W)\)，\(V_1\) 为 \(V\) 之子空间，则 \(f|_{V_1} \in \mathcal{L}(V_1; f(V_1))\)。
+    \[
+        \ker(f|_{V_1}) = V_1 \cap \ker f; \quad \operatorname{Im}(f|_{V_1}) = f(V_1).
+    \]
+\end{Example}
+
+\begin{Definition}[补空间]
+    设 \(W\) 为 \(V\) 之子空间，取 \(W\) 之一基 \(\{\gamma_1, \dots, \gamma_p\}\)，将其扩充为 \(V\) 之基 \(\{\gamma_1, \dots, \gamma_p, \delta_1, \dots, \delta_q\}\)。
+    令 \(\tilde{W} = \langle \delta_1, \dots, \delta_q \rangle\) 为 \(W\) 在 \(V\) 中的补空间。
+\end{Definition}
+
+\begin{Proposition}
+    \(f \in \mathcal{L}(V; W)\)，对 \(\ker f\) 中任一补空间 \(V_1\)，\(f|_{V_1}\) 为同构映射。
+\end{Proposition}
+\begin{proof}
+    \(f|_{V_1}\) 为线性映射显然。下证单/满性：
+    \begin{enumerate}
+        \item 单射性：\(\ker(f|_{V_1}) = \ker f \cap V_1\)。由于 \(V_1\) 是 \(\ker f\) 的补空间，由补空间定义知 \(V = \ker f \oplus V_1\)，故 \(\ker f \cap V_1 = \{\bm{0}\}\)。从而 \(\ker(f|_{V_1}) = \{\bm{0}\}\)，可得 \(f|_{V_1}\) 为单射。
+        \item 满射性：任取 \(y \in \operatorname{Im} f\)，存在 \(v \in V\) 使得 \(f(v) = y\)。因为 \(V = \ker f \oplus V_1\)，可设 \(v = u + v_1\)，其中 \(u \in \ker f, v_1 \in V_1\)。
+        则 \(f(v) = f(u) + f(v_1) = \bm{0}_W + f(v_1) = f(v_1)\)。故 \(y = f(v_1)\)，即 \(y \in f(V_1)\)。从而 \(\operatorname{Im} f \subseteq f(V_1)\)。又显然 \(f(V_1) \subseteq \operatorname{Im} f\)，故 \(f(V_1) = \operatorname{Im} f\)，\(f|_{V_1}\) 为满射。
+    \end{enumerate}
+    综上所述，\(f|_{V_1}\) 为双射，且为线性映射，故为同构映射。
+\end{proof}
+\begin{Remark}
+    \(\dim V_1 = \dim f(V_1) = \dim \operatorname{Im} f\)。\(\operatorname{Im} f\) 可拆为 \(\ker f\) 与 \(V_1\) 表出部分之和，前者被映为 \(\bm{0}\)。
+\end{Remark}
+
+\begin{Proposition}\label{商空间与像同构}
+    设 \(f \in \mathcal{L}(V; W)\)，则 \(\bar{f} \in \mathcal{L}(V/\ker f; \operatorname{Im} f)\) 为同构映射。
+\end{Proposition}
+
+\begin{Corollary}[秩–零度公式]\label{秩零度公式}
+    设 \(f\in\mathcal L(V;W)\)，则
+    \[
+        \dim V=\dim\ker f+\dim\operatorname{Im}f.
+    \]
+\end{Corollary}
+\begin{proof}
+    由\hyperref[商空间维数公式]{Proposition~\ref{商空间维数公式}}，
+    \[
+        \dim(V/\ker f)=\dim V-\dim\ker f.
+    \]
+    又由\hyperref[商空间与像同构]{Proposition~\ref{商空间与像同构}}，\(V/\ker f\overset{t}{\sim}\operatorname{Im}f\)，故 \(\dim(V/\ker f)=\dim\operatorname{Im}f\)。于是
+    \[
+        \dim V=\dim\ker f+\dim\operatorname{Im}f.
+    \]
+\end{proof}
+
+\subsection{线性子空间维数公式（直和）}
+
+\begin{Remark}
+    类比特征子空间。
+\end{Remark}
+
+\begin{Definition}[子空间线性无关]
+    设 \(V_1, V_2, \dots, V_m\) 是 \(V\) 之子空间。若取 \(v_i \in V_i \ (i=1, \dots, m)\)，可由 \(\sum\limits_{i=1}^m v_i = \bm{0}\) 推出 \(v_i = \bm{0}\)，则称子空间 \(V_1, \dots, V_m\) 线性无关。
+\end{Definition}
+
+\begin{Definition}[分解式]
+    设 \(V_1, \dots, V_m\) 为 \(V\) 之子空间，\(v \in \sum\limits_{i=1}^m V_i\)（子空间之和）。\(v\) 的表达式
+    \[
+        v = \sum\limits_{i=1}^m v_i, \quad v_i \in V_i,
+    \]
+    称为 \(v\) 从属 \(V_1, \dots, V_m\) 的分解式。
+\end{Definition}
+
+\begin{Proposition}
+    设 \(V_1, \dots, V_m\) 为 \(V\) 之子空间，则下列命题等价：
+    \begin{enumerate}
+        \item \(V_1, \dots, V_m\) 线性无关。
+        \item \(\sum\limits_{i=1}^m V_i\) 中向量分解式唯一。
+        \item \(V_j \cap \sum\limits_{i \neq j} V_i = \{\bm{0}\}, \ j=1, \dots, m\)。
+    \end{enumerate}
+\end{Proposition}
+\begin{Remark}
+    \(\bm{0}\) 的分解式唯一。
+\end{Remark}
+
+\begin{proof}[三个等价命题的证明（反证法）]
+    \textbf{\(1) \Rightarrow 2)\)}：若 \(\sum\limits_{i=1}^m V_i\) 中向量 \(v\) 有不同分解式：
+    \(v = \sum\limits_{i=1}^m v_i = \sum\limits_{i=1}^m v_i'\)，其中 \(v_i, v_i' \in V_i \ (i=1, \dots, m)\)，则两式相减得 \(\bm{0} = \sum\limits_{i=1}^m (v_i - v_i')\)。
+    而右侧不全为 \(\bm{0}\)（因为如果分解式不同，至少存在一个 \(i\) 使得 \(v_i - v_i' \neq \bm{0}\)），这与 \(V_1, \dots, V_m\) 线性无关（即 \(\sum\limits (v_i - v_i') = \bm{0}\) 必须推出每项均为 \(\bm{0}\)）矛盾。
+    
+    \textbf{\(2) \Rightarrow 3)\)}：若 \(\exists j \in \{1, \dots, m\}\) 使 \(V_j \cap \sum\limits_{i \neq j} V_i\) 有非零元素 \(v\)，则 \(\exists v_i \in V_i \ (i \neq j)\)，使得 \(v = \sum\limits_{i \neq j} v_i\)。
+    同时 \(v\) 也在 \(V_j\) 中，设其为 \(v_j\)。于是 \(\bm{0}\) 可以表示为 \(\bm{0} = v - v = v_j - \sum\limits_{i \neq j} v_i\)，即存在全为 \(\bm{0}\) 的分解式与含非零项的分解式，可见 \(\bm{0}\) 的分解不唯一，与 \(2)\) 矛盾。
+    
+    \textbf{\(3) \Rightarrow 1)\)}：若 \(\bm{0} = \sum\limits_{i=1}^m v_i\) 之中存在某个 \(v_j \neq \bm{0}\)，则有 \(v_j = -\sum\limits_{i \neq j} v_i\)，即 \(v_j \in \sum\limits_{i \neq j} V_i\)。
+    又 \(v_j \in V_j\)，故 \(v_j \in V_j \cap \sum\limits_{i \neq j} V_i\)，这与 \(3)\) 中交集为 \(\{\bm{0}\}\) 矛盾。
+    
+    综上，三命题等价。
+\end{proof}
+
+\begin{Example}
+    \(V\) 子空间 \(V_1, V_2\) 线性无关 \(\iff V_1 \cap V_2 = \{\bm{0}\}\)。
+\end{Example}
+
+\begin{Proposition}
+    \(V\) 子空间 \(V_1, \dots, V_m\) 线性无关 \(\iff \dim\left(\sum\limits_{i=1}^m V_i\right) = \sum\limits_{i=1}^m \dim V_i\)。
+\end{Proposition}
+
+\begin{proof}[Proof 1（数学归纳法）]
+    对子空间个数 \(m\) 进行归纳。
+    \begin{itemize}
+        \item 当 \(m=1\) 时，命题显然成立。
+        \item 当 \(m=2\) 时，由维数公式 \(\dim(V_1 + V_2) = \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2)\)。由于 \(V_1, V_2\) 线性无关，故 \(V_1 \cap V_2 = \{\bm{0}\}\)，\(\dim(V_1 \cap V_2) = 0\)，等式成立。
+        \item 假设对于 \(m-1\) 个子空间，命题成立。即对于 \(W = V_1 + \dots + V_{m-1}\)，有 \(\dim W = \sum\limits_{i=1}^{m-1} \dim V_i\)。
+        考虑 \(m\) 个子空间，\(\sum\limits_{i=1}^m V_i = W + V_m\)。
+        由维数公式：\(\dim(W + V_m) = \dim W + \dim V_m - \dim(W \cap V_m)\)。
+        由于 \(V_1, \dots, V_m\) 线性无关，故 \(V_m \cap W = V_m \cap \sum\limits_{i=1}^{m-1} V_i = \{\bm{0}\}\)，即 \(\dim(W \cap V_m) = 0\)。
+        从而 \(\dim(W + V_m) = \dim W + \dim V_m = \sum\limits_{i=1}^{m-1} \dim V_i + \dim V_m = \sum\limits_{i=1}^m \dim V_i\)。
+        命题得证。
+    \end{itemize}
+\end{proof}
+
+\begin{proof}[Proof 2（同构映射法）]
+    令 \(U = V_1 \times V_2 \times \dots \times V_m\)，\(W = V_1 + V_2 + \dots + V_m\)。
+    定义 \(\phi: U \to W, \ (v_1, \dots, v_m) \mapsto \sum\limits_{i=1}^m v_i\)。易见 \(\phi \in \mathcal{L}(U; W)\)，\(\operatorname{Im} \phi = W\)。
+    故 \(\phi\) 为同构映射 \(\iff \ker \phi = \{(\bm{0}_{V_1}, \bm{0}_{V_2}, \dots, \bm{0}_{V_m})\}\)。
+    由定义，\(\ker \phi = \{(v_1, v_2, \dots, v_m) \mid \phi(v_1, \dots, v_m) = \sum\limits_{i=1}^m v_i = \bm{0}\} = \{\bm{0}\} \iff V_1, \dots, V_m\) 线性无关。
+    而 \(\phi\) 同构时，有 \(\dim U = \dim W\)。由前知，\(\dim U = \sum\limits_{i=1}^m \dim V_i\)。
+    从而得证。
+\end{proof}
+
+\begin{proof}[Proof 3]
+    若 \(V_1, \dots, V_m\) 线性无关，则对任意线性无关组 \(\Phi_i \subset V_i \ (i=1, \dots, m)\)，\(\bigcup\limits_{i=1}^m \Phi_i\) 亦线性无关。
+    
+    且 \(\forall i \neq j \in \{1, \dots, m\}\)，此时 \(\Phi_i \cap \Phi_j = \varnothing\)，故 
+    \[
+        \left|\bigcup\limits_{i=1}^m \Phi_i\right| = \sum\limits_{i=1}^m |\Phi_i|.
+    \]
+    
+    特别地，当 \(\Phi_i\) 为 \(V_i\) 之极大线性无关组（基）时，有 
+    \[
+        \dim\left(\sum\limits_{i=1}^m V_i\right) = \left|\bigcup\limits_{i=1}^m \Phi_i\right| = \sum\limits_{i=1}^m |\Phi_i| = \sum\limits_{i=1}^m \dim V_i.
+    \]
+
+	设 \(V_1 \dots V_m\) 线性相关，则存在不全为 \(\bm{0}\) 的 \(v_i \in V_i\)，使 \(\sum\limits_{i=1}^m v_i = \bm{0}\)。
+
+	于是存在不全为 \(\bm{0}\) 之 \(v_i \in V_i\)，使 \(v_1 \dots v_m\) 线性相关。将诸 \(v_i\) 扩充为诸 \(V_i\) 之基 \(\Phi_i\)，则 \(\sum\limits_{i=1}^m V_i = \left\langle \bigcup\limits_{i=1}^m \Phi_i \right\rangle\)。
+
+而 \(\bigcup\limits_{i=1}^m \Phi_i\) 为线性相关组，故此时 \(\dim\left(\sum\limits_{i=1}^m V_i\right) < \sum\limits_{i=1}^m \dim V_i\)。
+\end{proof}
+
+\begin{Corollary}
+    子空间 \(V_1 \dots V_m\) 线性无关 \(\iff\) 对任意线性无关组 \(\Phi_i \subset V_i\)，\(\bigcup\limits_{i=1}^m \Phi_i\) 为线性无关组。
+\end{Corollary}
+
+\begin{Definition}[直和]
+    线性无关子空间之和称为直和。子空间 \(V_1 \dots V_m\) 直和记为 \(V_1 \oplus V_2 \oplus \dots \oplus V_m\) 或 \(\bigoplus\limits_{i=1}^m V_i\)。
+\end{Definition}
+
+\begin{Example}
+    \(V\) 之子空间 \(V_1, V_2\) 互为对方之补空间 \(\iff V = V_1 \oplus V_2\)。
+\end{Example}
+% TODO: 原稿此处有一张Venn图，展示V_1、V_2的交集，以及V_1中剔除交集后的补空间W。
+% 旁注文字：W为V_1下V_1\cap V_2的补空间，故V_1+V_2 = W \oplus V_2。
+
+\begin{Proposition}[子空间维数公式]
+    设 \(V_1, V_2\) 为 \(V\) 之子空间，则 \(\dim(V_1+V_2) = \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2)\)。
+\end{Proposition}
+
+\begin{proof}[Proof 1]
+    若 \(V_1 \cap V_2\) 为 \(V_1, V_2\) 之平凡子空间，命题显然得证。
+    
+    其他情况：任取 \(V_1 \cap V_2\) 在 \(V_1\) 中补空间 \(W_1\)，则有
+    \[
+        \begin{cases} 
+            V_1+V_2 = W_1+V_2 \\ 
+            V_1 = (V_1 \cap V_2) \oplus W_1 
+        \end{cases}
+    \]
+    而若 \(\exists \alpha \in W_1 \cap V_2\) 且 \(\alpha \neq \bm{0}\)，因为 \(W_1 \subset V_1\)，有 \(\alpha \in V_1\)，故 \(\alpha \in V_1 \cap V_2\)。而 \((V_1 \cap V_2) \cap W_1 = \{\bm{0}\}\)，故矛盾。
+
+    从而 \(W_1 \cap V_2 = \{\bm{0}\}\)，即 \(W_1, V_2\) 线性无关，故 \(W_1 + V_2 = W_1 \oplus V_2\)。
+    \begin{align*}
+        \dim(V_1+V_2) &= \dim(W_1+V_2) = \dim W_1 + \dim V_2 \\
+        &= (\dim V_1 - \dim(V_1 \cap V_2)) + \dim V_2 \\
+        &= \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2).
+    \end{align*}
+\end{proof}
+
+\begin{proof}[Proof 2]
+    定义映射 \(\phi: V_1 \times V_2 \to V_1+V_2, \ (v_1, v_2) \mapsto v_1+v_2\)。
+
+    易见 \(\phi\) 为线性映射，\(\operatorname{Im} \phi = V_1 + V_2\)。
+    \[
+        \ker \phi = \{(v_1, v_2) \mid v_1+v_2 = \bm{0}, v_1 \in V_1, v_2 \in V_2\} = \{(v, -v) \mid v \in V_1 \cap V_2\}.
+    \]
+    从而 \(\ker \phi \cong V_1 \cap V_2\)。
+
+    故 \(\dim(V_1+V_2) = \dim \operatorname{Im} \phi = \dim(V_1 \times V_2) - \dim \ker \phi = \dim V_1 + \dim V_2 - \dim(V_1 \cap V_2)\)。
+\end{proof}
+
+下给出一方法计算 \(V_1 \cap V_2\)。
+
+\begin{Example}
+    设 \(V_1 = \langle \alpha_1, \dots, \alpha_p \rangle\)，\(V_2 = \langle \beta_1, \dots, \beta_q \rangle\) 是 \({}^n\K = V\) 的子空间（一般对子空间取其基）。
+    求 \(V_1 \cap V_2\)。
+\end{Example}
+
+\begin{Solution}
+    \(V_1\) 中向量 \(\sum\limits_{i=1}^p k_i \alpha_i \in V_1 \cap V_2\)，当且仅当 \(\exists l_1, \dots, l_q \in \K\) 使
+    \[
+        \sum\limits_{i=1}^p k_i \alpha_i + \sum\limits_{j=1}^q l_j \beta_j = \bm{0}
+    \]
+    考虑以 \((\alpha_1, \dots, \alpha_p, \beta_1, \dots, \beta_q)\) 为系数矩阵的齐次线性方程组，设 \((\gamma_1, \dots, \gamma_m)\) 为其一基础解系。
+
+    记
+    \[
+        A = \left\langle \sum\limits_{i=1}^p \gamma_1(i)\alpha_i, \dots, \sum\limits_{i=1}^p \gamma_m(i)\alpha_i \right\rangle
+    \]
+    \[
+        B = \left\langle \sum\limits_{j=1}^q \gamma_1(p+j)\beta_j, \dots, \sum\limits_{j=1}^q \gamma_m(p+j)\beta_j \right\rangle
+    \]
+    实质上即需要证明\(A = V_1 \cap V_2 = B\)。
+    
+    有 \(A \subseteq V_1 \cap V_2\) 且 \(B \subseteq V_1 \cap V_2\) 显然成立。
+
+    另一方面，对任意 \(v = \sum\limits_{i=1}^p k_i \alpha_i \in V_1 \cap V_2\)，\(\exists l_1, \dots, l_q\) 使得 \(\sum\limits_{i=1}^p k_i \alpha_i + \sum\limits_{j=1}^q l_j \beta_j = \bm{0}\)。
+    即 \((k_1, \dots, k_p, l_1, \dots, l_q)^T \in S_E\)。故存在 \(\mu_1, \dots, \mu_m\) 使得其解向量可表示为 \(\gamma = \sum\limits_{j=1}^m \mu_j \gamma_j\)。
+    从而有 \(k_i = \sum\limits_{j=1}^m \mu_j \gamma_j(i)\)，\(l_r = \sum\limits_{j=1}^m \mu_j \gamma_j(p+r)\)。
+    进而
+    \[
+        \sum\limits_{i=1}^p k_i \alpha_i = \sum\limits_{i=1}^p \left( \sum\limits_{j=1}^m \mu_j \gamma_j(i) \right) \alpha_i = \sum\limits_{j=1}^m \mu_j \left( \sum\limits_{i=1}^p \gamma_j(i) \alpha_i \right) \in A
+    \]
+    故 \(V_1 \cap V_2 \subseteq A\)。同理可证 \(V_1 \cap V_2 \subseteq B\)。
+    因此 \(V_1 \cap V_2 = A = B\)。
+\end{Solution}
+
+从而可给出如下算法：
+
+\begin{enumerate}
+    \item 求 \(V_1\) 之基 \(\{\alpha_1, \dots, \alpha_p\}\)，\(V_2\) 之基 \(\{\beta_1, \dots, \beta_q\}\)。
+    \item 求 \(\{\alpha_1, \dots, \alpha_p, \beta_1, \dots, \beta_q\}\) 之极大线性无关组（通过化阶梯型找主列）。
+    \item 计算 \(\dim(V_1 \cap V_2)\)（排除平凡情况）：
+    \[
+        \begin{cases} 
+            \dim(V_1 \cap V_2) = 0 \Rightarrow V_1 \cap V_2 = \{\bm{0}\}, \\ 
+            \dim(V_1 \cap V_2) = \dim V_1 \Rightarrow V_1 \cap V_2 = V_1, \\ 
+            \dim(V_1 \cap V_2) = \dim V_2 \Rightarrow V_1 \cap V_2 = V_2. 
+        \end{cases}
+    \]
+    \item 其余情况：求解以 \((\alpha_1, \dots, \alpha_p, \beta_1, \dots, \beta_q)\) 为系数矩阵的齐次方程组，得其基础解系 \((\gamma_1, \dots, \gamma_m)\)。
+    \item 求 \(\left\{\sum\limits_{i=1}^p \gamma_1(i)\alpha_i, \dots, \sum\limits_{i=1}^p \gamma_m(i)\alpha_i\right\}\) 之极大线性无关组，即得 \(V_1 \cap V_2\) 之一组基。
+\end{enumerate}
+
+\begin{Remark}
+    注：第四步求解方程组的时候不必再求一次，因为前面为了找出极大线性无关组的时候已经化为阶梯型过了，接下来就是单纯的代入反算而已。
+
+    当 \(V\) 为一般线性空间时，可取 \(V\) 之一基 \(\Phi\)，并借助同构映射
+\[
+    f_\Phi(V_1 \cap V_2) = f_\Phi(V_1) \cap f_\Phi(V_2)
+\]
+将问题归结至 \({}^n\K\)。
+\end{Remark}
+
+
+
+% TODO: 前式成立是由于 \(f_\Phi\) 的单射性。可以在此处补充示意图以直观解释：
+% “\(\subseteq\)”方向不需单射。 “\(\supseteq\)”方向：设 \(y \in f_\Phi(V_1) \cap f_\Phi(V_2)\)，则存在 \(v_1 \in V_1, v_2 \in V_2\) 使得 \(f_\Phi(v_1) = f_\Phi(v_2) = y\)。由单射性知 \(v_1 = v_2 \in V_1 \cap V_2\)，从而 \(y \in f_\Phi(V_1 \cap V_2)\)。
+% 通过画集合的 Venn 图，并在两个集合上分别作用 \(f_\Phi\)，可以直观地感受到：如果没有单射，多个点可能映射到同一个像，使得交集变大；而单射保证了像上的交集必定由原像的交集映射而来。
+
+\subsection{线性映射的空间与对偶空间}
+
+\begin{Definition}[映射空间]
+    设 \(V, W\) 为 \(\K\) 上线性空间，\(\forall f, g \in W^V\)，\(\forall k \in \K\)，定义 \(W^V\) 上加法、\(\K\) 乘积如下：
+    \[
+        \forall v \in V, \quad (f+g)(v) = f(v) + g(v), \quad (kf)(v) = k f(v).
+    \]
+\end{Definition}
+
+\begin{Example}
+    在上述加法、\(\K\) 乘积运算下 \(W^V\) 为 \(\K\) 上线性空间，且 \(\mathcal{L}(V; W)\) 为其子空间。
+\end{Example}
+\begin{Remark}
+    这与前文定义的 \(\K^M\)（\hyperref[K值函数]{Convention~\ref{K值函数}}）在构造上完全类似。后文的诸多证明的思路也是从这里发端，借鉴\(\K\)值函数的证明过程的。此处仅仅是将值域从数域 \(\K\) 推广到了一般的线性空间 \(W\)，并将定义域从有限的集合\(M\)扩充为有限维的线性空间\(V\)。证明的过程（验证线性空间的八条公理）与 \(\K^M\) 几无区别。
+\end{Remark}
+
+\begin{Question}
+    上述定义的映射的空间\(W^V\)的维数是多少？是否为有穷维线性空间？
+\end{Question}
+
+\begin{Definition}[对偶基与对偶空间]
+    设 \((v_1, \dots, v_n)\) 为 \(V\) 之一组基，定义 \(v^1, \dots, v^n \in \mathcal{L}(V; \K)\) 使 
+    \[
+        v^i(v_j) = \delta_{ij}, \quad i, j = 1, \dots, n.
+    \]
+    则 \(v^1, \dots, v^n\) 为 \(v_1, \dots, v_n\) 的对偶基。\(\mathcal{L}(V; \K)\) 为 \(V\) 的对偶空间，记为 \(V^*\)。
+\end{Definition}
+
+\begin{Example}\label{线性映射之基的例证}
+    \(v^1, \dots, v^n\) 为 \(\mathcal{L}(V; \K)\) 之一组基。
+\end{Example}
+\begin{proof}
+    \textbf{线性无关性：}设 \(\sum\limits_{i=1}^n c_i v^i = \bm{0}\)。在等式两边同时作用 \(v_j\)，得
+    \[
+        \left(\sum\limits_{i=1}^n c_i v^i\right)(v_j) = \sum\limits_{i=1}^n c_i v^i(v_j) = \sum\limits_{i=1}^n c_i \delta_{ij} = c_j = 0.
+    \]
+    故 \(v^1, \dots, v^n\) 线性无关。
+    
+    \textbf{张成性（生成性）：}任取 \(f \in \mathcal{L}(V; \K)\)，设 \(f(v_i) = a_i \in \K\)。
+
+    验证\(f\)是否可以被\(v^i\)表出可以取任意向量验证：
+    \begin{align*}
+        f(v) &= f\left(\sum\limits_{i=1}^nk_iv_i\right) &&= \sum\limits_{i=1}^nk_if\left(v_i\right) &\text{\(f\)的线性性}\\
+        &= \sum\limits_{i=1}^nk_if\left(v_i\right)\sum\limits_{j=1}^n\delta_{ij} &&= \sum\limits_{i=1}^nk_if\left(v_i\right)\sum\limits_{j=1}^nv^j(v_i) &\text{代入\(v^i\)}\\
+            &= \sum\limits_{i=1}^nk_ia_i\sum\limits_{j=1}^nv^j(v_i)
+            &&= \sum\limits_{j=1}^na_iv^j\left(\sum\limits_{i=1}^nk_iv_i\right) &\text{换回\(v\)}\\
+            &= \sum\limits_{j=1}^na_iv^j(v)\\
+    \end{align*}
+    可见\(f\)确可被表出，故各\(v^i\)确为\(\mathcal{L}(V;\K)\)的一组基。
+\end{proof}
+
+\begin{Remark}\label{线性映射由基上的值唯一确定}
+    从上文例子可以看出，线性映射的线性性使得一个线性映射\(f \in \mathcal{L}(V;W)\)中，虽然由于自变量在线性空间里有无穷多个无法穷举，但总可以化归到向量空间的基\(\Phi=(\alpha_1, \dots, \alpha_n)\)上。只要抓住线性映射在基上的表现，我们也就可以唯一确定这个线性映射了。
+
+    因此，我们可以通过基在映射中的行为直接代表这一映射；而进一步地，根据基的定义，线性映射之后的向量\((f(\alpha_1), \dots, f(\alpha_n)\)总可以被值域中的另一组基\(\Psi = (\beta_1,\dots,\beta_m)\)线性表出，也就是说，我们可以通过一个矩阵来表示基向量被映射后的坐标向量。
+\end{Remark}
+
+\begin{Example}
+    任取 \(V\) 之一有序基 \(\Phi = (\alpha_1, \dots, \alpha_m)\) 与 \(W\) 之一有序基 \(\Psi = (\beta_1, \dots, \beta_n)\)，则 \(\forall \mathbb{A} \in \mathcal{L}(V; W)\)，
+    满足条件
+    \[
+        (\mathbb{A}\alpha_1, \dots, \mathbb{A}\alpha_m) = (\beta_1, \dots, \beta_n)B
+    \]
+    （显然表出系数唯一，因此 \(B\) 唯一）可以作为 \(\mathbb{A}\) 的代表。
+    
+    或满足条件 \((\mathbb{A}\alpha_1, \dots, \mathbb{A}\alpha_m)^T = B'(\beta_1, \dots, \beta_n)^T\) 的矩阵 \(B'\)。（\(B'=B^T\)）。一般选择前者。
+\end{Example}
+
+\begin{Convention}\label{线性映射的基表示}
+    设 \(\mathbb{A} \in \mathcal{L}(V; W)\)，对任意有序基 \(\Phi = (\alpha_1, \dots, \alpha_n) \in V^n\)，符号 \(\mathbb{A}\Phi\) 代表 \((\mathbb{A}\alpha_1, \dots, \mathbb{A}\alpha_n)\)，即\(V\)中的一组有序基\(\Phi\)经过线性映射\(\mathbb{A}\)映射至线性空间\(W\)中得到的对应有序的向量组。
+\end{Convention}
+
+\begin{Definition}[从属矩阵]
+    设 \(\mathbb{A} \in \mathcal{L}(V; W)\)，\(\Phi, \Psi\) 分别为 \(V, W\) 之有序基，满足
+    \[
+        \mathbb{A}\Phi = \Psi B
+    \]
+    的唯一矩阵 \(B\) 称为 \(\mathbb{A}\) 从属于 \(\Phi\) 与 \(\Psi\) 的矩阵（简称从属矩阵），记为 \(A_{\Psi\Phi}\)。
+    特别地，\(V=W\) 时，记为 \(A_{\Phi\Phi}\)（或简写为 \(A_\Phi\)）。
+\end{Definition}
+\begin{Remark}[从属矩阵的本质]
+    从属矩阵实际上就是线性映射在给定基下的“坐标表示”。前文引入过渡矩阵 \(T\) 时（见\hyperref[过渡矩阵]{Definition~\ref{过渡矩阵}}），解决的是同一线性空间下基与基之间的变换；而这里，矩阵 \(B\) 解决的是线性映射 \(\mathbb{A}\) 将 \(V\) 的基映射到 \(W\) 中后，在 \(W\) 的基 \(\Psi\) 下的坐标矩阵。
+    这正呼应了老师在课上提到的类比：就像 \(\K^M\) 是将元素映射到数，而矩阵是将抽象空间中的基映射到另一个空间的具体坐标。
+\end{Remark}
+
+\begin{Convention}
+    \((e_1, \dots, e_n)\) 称为 \({}^n\K\) 或 \(\K^n\) 的标准有序基。
+    
+    若 \(\mathbb{A} \in \mathcal{L}({}^n\K; {}^m\K)\)，则 \(A\) 代表 \(\mathbb{A}\) 从属 \(\K\) 标准有序基的矩阵。
+\end{Convention}
+
+\begin{Example}
+    \(\forall A \in M_{s \times n}(\K)\)，记其对应的线性映射（见\hyperref[矩阵对应的映射]{Definition~\ref{矩阵对应的映射}}）为 \(\mathbb{A} \in \mathcal{L}({}^n\K; {}^s\K)\)，则 \(\mathbb{A}\) 从属标准有序基的矩阵为 \(A\) 本身。
+\end{Example}
+\begin{proof}
+    设 \(A = (\alpha_1, \dots, \alpha_n)\)，而 \(\Phi, \Psi\) 分别为 \({}^n\K, {}^s\K\) 的标准有序基。
+    
+    由\hyperref[线性映射的基表示]{Convention~\ref{线性映射的基表示}}，对\({}^n\K\)中的标准基向量 \(e_i\)，有 \(\mathbb{A}e_i = Ae_i = \alpha_i\)。
+    
+    从而
+    \begin{align*}
+        \mathbb{A}\Phi &= \mathbb{A}(e_1, \dots, e_n) = (\mathbb{A}e_1, \dots, \mathbb{A}e_n) 
+        = (\alpha_1, \dots, \alpha_n)\\
+        = A &= I_s A = (e_1, \dots, e_s) A = \Psi A.
+    \end{align*}
+    故 \(\mathbb{A}\) 从属标准有序基的矩阵就是 \(A\)。
+\end{proof}
+
+\begin{Example}
+    设 \(\Phi = (\alpha_1, \dots, \alpha_m)\) 与 \(\Psi = (\beta_1, \dots, \beta_n)\) 分别是 \(V\) 与 \(W\) 之有序基。
+    定义 \(\mathbb{E}_{ij} \in \mathcal{L}(V; W)\)，使 
+    \[
+        \mathbb{E}_{ij}(\alpha_k) = \delta_{jk}\beta_i.
+    \]
+    （即把第 \(j\) 个基向量映射为第 \(i\) 个基向量，其余基向量映射为零）。\\
+    证明 \(\{\mathbb{E}_{ij} \mid i=1\dots n, j=1\dots m\}\) 构成 \(\mathcal{L}(V; W)\) 的一组基。
+\end{Example}
+\begin{proof}
+    \textbf{线性无关性：}设 \(\sum\limits_{i=1}^n \sum\limits_{j=1}^m c_{ij} \mathbb{E}_{ij} = \bm{0}_\mathcal{L}\)。等式两边同时作用于向量 \(\alpha_k \ (k=1,\dots,m)\)，得
+    \[
+        \sum\limits_{i=1}^n \sum\limits_{j=1}^m c_{ij} \delta_{jk}\beta_i = \sum\limits_{i=1}^n c_{ik}\beta_i = \bm{0}_W.
+    \]
+    由于 \(\Psi = (\beta_1, \dots, \beta_n)\) 是 \(W\) 的基，即各向量\(\beta\)线性无关，故必有 \(c_{ik} = 0 \ (\forall i, k)\)。因此诸 \(\mathbb{E}_{ij}\) 线性无关。
+
+    \textbf{张成性：}对 \(\forall \mathbb{A} \in \mathcal{L}(V; W)\)，记其从属 \(\Phi, \Psi\) 的矩阵为 \(A_{\Psi\Phi} \in M_{n \times m}(\K)\)。
+    受到\hyperref[线性映射之基的例证]{Example~\ref{线性映射之基的例证}}的启发，我们通过塞入哑变量与\(\delta\)（Kronecker函数）逐个验证基向量即可。对任意基向量 \(\alpha_k\)，有
+    \begin{align*}
+        \mathbb{A}(\alpha_k)&=\mathbb{A}\Phi(k) = \Psi A_{\Psi\Phi}(k)\\
+        &=\sum\limits_{i=1}^nA_{\Psi\Phi}(i,k)\beta_i\\
+        &=\sum\limits_{i=1}^n\left(\sum\limits_{j=1}^mA_{\Psi\Phi}(i,j)\delta_{kj}\right)\beta_i\\
+        &=\sum\limits_{i=1}^n\sum\limits_{j=1}^mA_{\Psi\Phi}(i,j)\delta_{kj}\beta_i\\
+        &=\sum\limits_{i=1}^n\sum\limits_{j=1}^mA_{\Psi\Phi}(i,j)\mathbb{E}_{ij}(\alpha_k)\\
+    \end{align*}
+    从而有分解式：
+    \[
+        \mathbb{A} = \sum\limits_{i=1}^n \sum\limits_{j=1}^m A_{\Psi\Phi}(i, j) \mathbb{E}_{ij}.
+    \]
+\end{proof}
+
+\begin{Corollary}
+    \(\dim \mathcal{L}(V; W) = \dim V \cdot \dim W\)。
+\end{Corollary}
+
+\begin{Remark}
+    此处的 \(\mathbb{E}_{ij}\) 本质上就是矩阵一章节中基本矩阵 \(E_{ij}\)（第 \(i\) 行第 \(j\) 列为 \(1\)，其余为 \(0\)）在抽象线性空间上的“提升”，或者说抽象化。
+    映射的等式 \(A = \sum\limits_{i,j} A_{\Psi\Phi}(i,j) \mathbb{E}_{ij}\) 正是矩阵分解式 \(A = \sum\limits_{i,j} A(i,j) E_{ij}\) 的抽象表达。
+\end{Remark}
+
+% TODO: 建议在此处补充一个 TikZ 示意图。
+% 绘图思路：可以画一个从 V 空间到 W 空间的两个“平面”或“空间”的映射箭头图。
+% V 空间中标出基向量 \alpha_1, \alpha_k, \alpha_m；
+% W 空间中标出基向量 \beta_1, \beta_i, \beta_n。
+% 用红色箭头画出 A 的宏观作用（把整个 V 映到 W），用蓝色箭头具体画出 \mathbb{E}_{ij} 的作用：将 \alpha_j 映射到 \beta_i，而将其他 \alpha_k (k \neq j) 映射到原点。
+% 这能帮助直观理解“基本映射”是如何作为“积木”搭建起任意线性映射 A 的。
+
+\begin{Example}[]\label{线性映射与行矩阵相容}
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，\(\Psi\in M_{1\times n}(V)=V^n\)，\(B\in M_{n\times s}(\K)\)。则
+    \[
+        \mathbb{A}(\Psi B)=(\mathbb{A}\Psi)B.
+    \]
+\end{Example}
+\begin{proof}
+    设 \(\Psi=(\psi_1,\dots,\psi_n)\)，\(B=(b_{ij})_{n\times s}\)。则
+    \[
+        \begin{aligned}
+            \mathrm{LHS}
+            &=\mathbb{A}((\psi_1\cdots\psi_n)B)
+            =\mathbb{A}\left(\sum_{i=1}^n\psi_i b_{i1},\dots,\sum_{i=1}^n\psi_i b_{is}\right)\\
+            &=\left(\mathbb{A}\left(\sum_{i=1}^n\psi_i b_{i1}\right),\dots,\mathbb{A}\left(\sum_{i=1}^n\psi_i b_{is}\right)\right)\\
+            &=\left(\sum_{i=1}^n(\mathbb{A}\psi_i)b_{i1},\dots,\sum_{i=1}^n(\mathbb{A}\psi_i)b_{is}\right)
+            =(\mathbb{A}\Psi)B.
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{Corollary}\label{复合映射的从属矩阵}
+    设 \(\mathbb{A}\in\mathcal L(U;V)\)，\(\mathbb{B}\in\mathcal L(V;W)\)，而 \(\Phi,\Psi,\Gamma\) 分别为 \(U,V,W\) 的有序基。则 \(\mathbb{B}\mathbb{A}\in\mathcal L(U;W)\)，且
+    \[
+        (BA)_{\Gamma\Phi}=B_{\Gamma\Psi}A_{\Psi\Phi}.
+    \]
+\end{Corollary}
+\begin{proof}
+    \[
+        \begin{aligned}
+            (\mathbb{B}\mathbb{A})(\Phi)
+            &=\mathbb{B}(\mathbb{A}\Phi)
+            =\mathbb{B}(\Psi A_{\Psi\Phi})
+            =(\mathbb{B}\Psi)A_{\Psi\Phi}\\
+            &=\Gamma B_{\Gamma\Psi}A_{\Psi\Phi}
+            =\Gamma(BA)_{\Gamma\Phi}.
+        \end{aligned}
+    \]
+    故 \((BA)_{\Gamma\Phi}=B_{\Gamma\Psi}A_{\Psi\Phi}\)。
+\end{proof}
+
+\begin{Corollary}\label{自同态复合的矩阵}
+    设 \(\mathbb{A},\mathbb{B}\in\mathcal L(V)\)，而 \(\Phi\) 为 \(V\) 中有序基。则 \(\mathbb{B}\mathbb{A}\) 之矩阵
+    \[
+        (BA)_\Phi=B_\Phi A_\Phi.
+    \]
+    （即\hyperref[复合映射的从属矩阵]{Corollary~\ref{复合映射的从属矩阵}} 在 \(U=V=W\) 时的特例。）
+\end{Corollary}
+
+\begin{Definition}\label{从属矩阵映射}
+    设 \(V,W\) 为 \(\K\) 上线性空间，对 \(V,W\) 的任意有序基 \(\Phi,\Psi\)，定义映射
+    \[
+        m_{\Psi\Phi}:\mathcal L(V;W)\to M_{\dim W\times\dim V}(\K),\qquad
+        \mathbb{A}\mapsto A_{\Psi\Phi}.
+    \]
+    当 \(V=W\) 且 \(\Psi=\Phi\) 时，也将 \(m_{\Psi\Phi}\)（此时即 \(m_{\Phi\Phi}\)）简记为 \(m_\Phi\)。
+\end{Definition}
+
+\begin{Proposition}\label{从属矩阵映射为同构}
+    对 \(V,W\) 的任意有序基，\(m_{\Psi\Phi}\) 为同构映射。
+\end{Proposition}
+\begin{proof}[Proof 1]
+    由前文可得
+    \[
+        \dim(\mathcal L(V;W))=\dim(M_{\dim W\times\dim V}(\K))<\infty,
+    \]
+    故得证。
+\end{proof}
+\begin{proof}[Proof 2]
+    分别证明单射性、满射性。问题即：式子
+    \[
+        \mathbb{A}\Phi=\Psi A_{\Psi\Phi}
+    \]
+    能否通过 \(\mathbb{A}\) 唯一确定 \(A_{\Psi\Phi}\)（单射）；又能否通过一矩阵 \(B\) 给出一个线性映射 \(\mathbb{A}\)（满射）。前者由基表出的唯一性给出；后者由\hyperref[线性映射由基上的值唯一确定]{Remark~\ref{线性映射由基上的值唯一确定}} 保证。
+\end{proof}
+% TODO: \(m_{\Psi\Phi}\) 的线性性未展开。
+
+\begin{Definition}[线性映射的幂]\label{线性映射的幂}
+    设 \(V\) 为 \(\K\) 上线性空间，\(\forall\mathbb{A}\in\mathcal L(V)\)，\(\forall m\in\Z^+\)，定义 \(\mathbb{A}^m\) 如下（类比方阵的幂，见\hyperref[矩阵的幂]{Definition~\ref{矩阵的幂}}）：
+    \[
+        \mathbb{A}^0=\bm{1}_V,\qquad
+        \mathbb{A}^1=\mathbb{A},\qquad
+        \dots,\qquad
+        \mathbb{A}^m=\mathbb{A}\mathbb{A}^{m-1}.
+    \]
+\end{Definition}
+
+\begin{Example}[]\label{线性映射幂的运算}
+    \(\forall m,n\in\N\)，有
+    \[
+        \mathbb{A}^m\mathbb{A}^n=\mathbb{A}^{m+n},\qquad
+        (\mathbb{A}^m)^n=\mathbb{A}^{mn}.
+    \]
+\end{Example}
+
+\begin{Proposition}\label{线性映射的结合代数}
+    设 \(V\) 为 \(\K\) 上线性空间。则 \(\mathcal L(V)\) 为具有单位元的结合代数，其单位元为 \(\bm{1}_V\)。
+\end{Proposition}
+
+\begin{Definition}[代数同态映射]\label{代数同态}
+    设 \(\mathcal A,\mathcal B\) 为 \(\K\) 上结合代数，\(\varphi\in\mathcal L(\mathcal A;\mathcal B)\)。若 \(\varphi\) 保持 \(\mathcal A,\mathcal B\) 中的乘法运算，即
+    \[
+        \forall\mathbb{A},\mathbb{B}\in\mathcal A,\qquad
+        \varphi(\mathbb{A}\circ\mathbb{B})
+        =\varphi(\mathbb{A})\Delta\varphi(\mathbb{B}),
+    \]
+    （分别记 \(\mathcal A,\mathcal B\) 中的乘法为 \(\circ,\Delta\)）
+    则称 \(\varphi\) 为代数同态映射。其中单满的代数同态映射为代数同构映射。
+\end{Definition}
+
+\begin{Convention}[代数同态的记号]\label{代数同态的记号}
+    记从 \(\mathcal A\) 到 \(\mathcal B\) 的所有代数同态映射为 \(\operatorname{Hom}(\mathcal A;\mathcal B)\)（源于 homomorphism）。
+\end{Convention}
+
+\begin{Proposition}\label{从属矩阵映射为代数同构}
+    设 \(\Psi\) 为 \(V\) 之有序基，则
+    \[
+        m_\Psi\in\operatorname{Hom}\bigl(\mathcal L(V);M_{\dim V}(\K)\bigr)
+    \]
+    是代数同构映射。
+\end{Proposition}
+
+\begin{Example}[]\label{代数同态的逆}
+    代数同态映射若可逆，则其逆映射亦为代数同态映射。
+\end{Example}
+\begin{proof}
+    同前线性空间中的证法（见\hyperref[同构的逆]{Proposition~\ref{同构的逆}}）。
+\end{proof}
+
+\begin{Example}[]\label{满代数同态保单位元}
+    有单位元的结合代数间，代数同态映射若为满射，则将单位元映为单位元。
+\end{Example}
+\begin{proof}
+    设 \(\mathcal A,\mathcal B\) 中单位元为 \(\bm{1}_{\mathcal A},\bm{1}_{\mathcal B}\)，\(\varphi\in\operatorname{Hom}(\mathcal A;\mathcal B)\)，\(\varphi\) 为满射。则 \(\forall\mathbb{B}\in\mathcal B\)，\(\exists\mathbb{A}\in\mathcal A\) 使 \(\varphi(\mathbb{A})=\mathbb{B}\)，从而
+    \[
+        \varphi(\bm{1}_{\mathcal A})\mathbb{B}
+        =\varphi(\bm{1}_{\mathcal A})\varphi(\mathbb{A})
+        =\varphi(\bm{1}_{\mathcal A}\mathbb{A})
+        =\varphi(\mathbb{A})
+        =\mathbb{B},
+    \]
+    故 \(\varphi(\bm{1}_{\mathcal A})=\bm{1}_{\mathcal B}\)。
+\end{proof}
+
+\begin{Example}[]\label{同构保可逆性}
+    设 \(\varphi\in\operatorname{Hom}(\mathcal A;\mathcal B)\) 为同构映射，则 \(\mathbb{A}\in\mathcal A\) 可逆 \(\iff\) \(\varphi(\mathbb{A})\) 可逆。
+\end{Example}
+\begin{proof}
+    设 \(\bm{1}_{\mathcal A},\bm{1}_{\mathcal B}\) 分别为 \(\mathcal A,\mathcal B\) 之单位元。
+
+    若 \(\mathbb{A}\) 可逆，则 \(\mathbb{A}\mathbb{A}^{-1}=\mathbb{A}^{-1}\mathbb{A}=\bm{1}_{\mathcal A}\)，从而
+    \[
+        \varphi(\mathbb{A})\varphi(\mathbb{A}^{-1})=\bm{1}_{\mathcal B}
+        =\varphi(\mathbb{A}^{-1})\varphi(\mathbb{A}),
+    \]
+    故 \(\varphi(\mathbb{A})\) 可逆，且 \(\varphi(\mathbb{A})^{-1}=\varphi(\mathbb{A}^{-1})\)。
+
+    若 \(\varphi(\mathbb{A})\) 可逆，则
+    \[
+        \varphi(\mathbb{A})\varphi(\mathbb{A})^{-1}=\bm{1}_{\mathcal B}
+        =\varphi(\mathbb{A})^{-1}\varphi(\mathbb{A}).
+    \]
+    而 \(\varphi\) 同构，故 \(\varphi^{-1}\) 亦为代数同态映射，从而
+    \[
+        \mathbb{A}\varphi^{-1}\bigl(\varphi(\mathbb{A})^{-1}\bigr)=\bm{1}_{\mathcal A}
+        =\varphi^{-1}\bigl(\varphi(\mathbb{A})^{-1}\bigr)\mathbb{A}.
+    \]
+    故 \(\mathbb{A}\) 可逆，且 \(\mathbb{A}^{-1}=\varphi^{-1}\bigl(\varphi(\mathbb{A})^{-1}\bigr)\)；同时 \(\varphi(\mathbb{A}^{-1})=(\varphi(\mathbb{A}))^{-1}\)。
+\end{proof}
+
+\subsection{线性映射的矩阵表示}
+
+\begin{Proposition}\label{矩阵表示的换基}
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，\(\Phi_1,\Phi_2\) 为 \(V\) 中有序基，\(\Psi_1,\Psi_2\) 为 \(W\) 中有序基，则有
+    \[
+        A_{\Psi_2\Phi_2}
+        =T_{\Psi_2\Psi_1}^{-1}A_{\Psi_1\Phi_1}T_{\Phi_2\Phi_1},
+    \]
+    其中 \(T_{\Psi_2\Psi_1},T_{\Phi_2\Phi_1}\) 为过渡矩阵。
+\end{Proposition}
+\begin{proof}
+    由定义
+    \[
+        \Phi_2=\Phi_1 T_{\Phi_2\Phi_1},\qquad
+        \Psi_2=\Psi_1 T_{\Psi_2\Psi_1},\qquad
+        \Psi_1=\Psi_2 T_{\Psi_2\Psi_1}^{-1}.
+    \]
+    而由定义，
+    \[
+        \mathbb{A}\Phi_1=\Psi_1 A_{\Psi_1\Phi_1}.
+    \]
+    从而
+    \[
+        \begin{aligned}
+            \mathbb{A}\Phi_2
+            &=\mathbb{A}(\Phi_1 T_{\Phi_2\Phi_1})
+            =(\mathbb{A}\Phi_1)T_{\Phi_2\Phi_1}\\
+            &=\Psi_1 A_{\Psi_1\Phi_1}T_{\Phi_2\Phi_1}
+            =\Psi_2 T_{\Psi_2\Psi_1}^{-1}A_{\Psi_1\Phi_1}T_{\Phi_2\Phi_1}.
+        \end{aligned}
+    \]
+    而由定义 \(\mathbb{A}\Phi_2=\Psi_2 A_{\Psi_2\Phi_2}\)，比较即得
+    \[
+        A_{\Psi_2\Phi_2}
+        =T_{\Psi_2\Psi_1}^{-1}A_{\Psi_1\Phi_1}T_{\Phi_2\Phi_1}.
+    \]
+\end{proof}
+
+\begin{Remark}
+    此即相抵之推广。
+\end{Remark}
+
+\begin{Corollary}
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，\(\Phi,\Psi\) 分别为 \(V,W\) 之有序基，则 \(\rank A_{\Psi\Phi}\) 不依赖 \(\Psi,\Phi\) 的选取。（从而给出 \(\mathbb{A}\) 之秩的定义。）
+\end{Corollary}
+
+\begin{Corollary}
+    设 \(\mathbb{A}\in\mathcal L(V)\)，\(\Phi_1,\Phi_2\) 为 \(V\) 之两有序基，则
+    \[
+        A_{\Phi_2}=T_{\Phi_2\Phi_1}^{-1}A_{\Phi_1}T_{\Phi_2\Phi_1}.
+    \]
+\end{Corollary}
+\begin{Remark}
+    此即相似之推广。
+\end{Remark}
+
+\begin{Corollary}
+    设 \(\mathbb{A}\in\mathcal L(V)\)，则 \(\det A_\Phi,\tr A_\Phi\) 不依赖 \(\Phi\) 的选取。（从而给出 \(\det\mathbb{A}\) 之定义。）
+\end{Corollary}
+
+\begin{Definition}[线性映射的秩]
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，任取 \(V,W\) 的有序基 \(\Phi,\Psi\)，定义
+    \[
+        \rank\mathbb{A}=\rank A_{\Psi\Phi}.
+    \]
+\end{Definition}
+
+\begin{Definition}[线性映射的行列式与迹]
+    设 \(\mathbb{A}\in\mathcal L(V)\)，任取 \(V\) 的有序基 \(\Phi\)，定义
+    \[
+        \det\mathbb{A}=\det A_\Phi,\qquad
+        \tr\mathbb{A}=\tr A_\Phi.
+    \]
+\end{Definition}
+
+\begin{Proposition}
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，则
+    \[
+        \rank\mathbb{A}=\dim\operatorname{Im}(\mathbb{A})
+    \]
+    （实际上有很多资料采用这种定义方式）。
+\end{Proposition}
+\begin{proof}
+    任取 \(V\) 的有序基 \(\Phi=(\alpha_1,\dots,\alpha_n)\)，\(W\) 的有序基 \(\Psi\)，则有
+    \[
+        (\mathbb{A}\alpha_1,\dots,\mathbb{A}\alpha_n)=\Psi A_{\Psi\Phi},
+    \]
+    因而
+    \[
+        \dim\operatorname{Im}\mathbb{A}
+        =\rank\{\mathbb{A}\alpha_1,\dots,\mathbb{A}\alpha_n\}
+        =\rank A_{\Psi\Phi}
+        =\rank\mathbb{A}.
+    \]
+\end{proof}
+
+\begin{Corollary}
+    线性映射 \(\mathbb{A}\) 为单（满）射 \(\iff\) 任一从属矩阵 \(A_{\Psi\Phi}\) 列（行）满秩。
+\end{Corollary}
+\begin{proof}
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，任取 \(V,W\) 之有序基 \(\Phi,\Psi\)，有 \(A_{\Psi\Phi}\in M_{\dim W\times\dim V}(\K)\)。则
+    \[
+        \begin{aligned}
+            \mathbb{A}\text{ 为单射}
+            &\iff \dim\ker\mathbb{A}=0
+            \iff \dim\operatorname{Im}\mathbb{A}=\dim V\\
+            &\iff \rank A_{\Psi\Phi}=\dim V
+            \iff \text{列满秩},
+        \end{aligned}
+    \]
+    \[
+        \begin{aligned}
+            \mathbb{A}\text{ 为满射}
+            &\iff \dim\operatorname{Im}\mathbb{A}=\dim W
+            \iff \rank A_{\Psi\Phi}=\dim W\\
+            &\iff \text{行满秩}.
+        \end{aligned}
+    \]
+    其中 \(\dim\ker\mathbb{A}=0\iff\dim\operatorname{Im}\mathbb{A}=\dim V\) 由\hyperref[秩零度公式]{Corollary~\ref{秩零度公式}} 得到。
+\end{proof}
+
+下面给出分块矩阵的对应。
+
+\begin{Convention}[向量组的拼接]
+    设 \(V\) 为线性空间，\(\forall\Omega\in V^P\)，令 \(|\Omega|=P\)。
+
+    对任意
+    \[
+        \Phi=(\alpha_1,\dots,\alpha_n)\in V^n,\quad
+        \Psi=(\beta_1,\dots,\beta_m)\in V^m,\quad\dots,\quad
+        \Gamma=(\gamma_1,\dots,\gamma_l)\in V^l,
+    \]
+    令
+    \[
+        (\Phi,\Psi,\dots,\Gamma)
+        =(\alpha_1,\dots,\alpha_n,\beta_1,\dots,\beta_m,\dots,\gamma_1,\dots,\gamma_l).
+    \]
+\end{Convention}
+
+\begin{Example}[]
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，\(\Phi=(\Phi_1,\dots,\Phi_p)\)、\(\Psi=(\Psi_1,\dots,\Psi_q)\) 分别为 \(V,W\) 的有序基。则 \(A_{\Psi\Phi}\) 可视为以 \((\Phi_1\cdots\Phi_p)\) 为列分割、\((\Psi_1,\dots,\Psi_q)\) 为行分割的 \(p\) 块列、\(q\) 块行的分块矩阵：
+    \[
+        \mathbb{A}(\Phi_1\cdots\Phi_p)=(\Psi_1\cdots\Psi_q)A_{\Psi\Phi},
+    \]
+    其中 \(A_{\Psi\Phi}=(A_{ij})_{q\times p}\)；且 \(\forall j\in\{1,\dots,p\}\)，
+    \[
+        \mathbb{A}\Phi_j=\sum_{k=1}^q\Psi_k A_{kj}.
+    \]
+\end{Example}
+
+\begin{Question}
+    那么上三角矩阵呢？
+\end{Question}
+
+\begin{Example}[]
+    记 \(\Phi=(\alpha_1,\dots,\alpha_n)\) 为线性空间 \(V\) 之基，\(\mathbb{A}\in\mathcal L(V)\)。令
+    \[
+        V_i=\langle\alpha_1,\dots,\alpha_i\rangle.
+    \]
+    若 \(\mathbb{A}(V_i)\subseteq V_i\)，则 \(A_\Phi\) 为上三角阵。
+\end{Example}
+
+\begin{Definition}[不变子空间]
+    设 \(\mathbb{A}\in\mathcal L(V)\)，\(W\) 是 \(V\) 的子空间。若 \(\mathbb{A}(W)\subseteq W\)，则称 \(W\) 为 \(\mathbb{A}\)-不变子空间。
+\end{Definition}
+
+\begin{Remark}
+    从而进一步地，分块对角矩阵的对应可以自然地由直觉得到：
+    \[
+        \text{分块对角}\iff \text{将 } V \text{ 划分为若干不变子空间的直和。}
+    \]
+\end{Remark}
+
+\begin{Convention}[限制变换]
+    设 \(\mathbb{A}\in\mathcal L(V)\)，\(W\) 为 \(\mathbb{A}\)-不变子空间。符号 \(\mathbb{A}|_W\) 表示变换
+    \[
+        \mathbb{A}|_W:W\to W,\qquad w\mapsto \mathbb{A}w,
+    \]
+    称为 \(\mathbb{A}\) 在 \(W\) 上的限制变换。
+\end{Convention}
+
+\begin{Remark}
+    前文多处直接定义线性变换，是因为我们只限制了基的映射，其余向量由基表出，故而可直接得到线性性（见\hyperref[线性映射由基上的值唯一确定]{Remark~\ref{线性映射由基上的值唯一确定}}）；此处直接给出了每一元素的像，故而反而需验证线性性（证略）。
+
+    此外，此处限制变换与前文的“限定映射”之不同在于：\(f|_{V_1}\) 的值域定义为了 \(f(V_1)\)，即 \(f|_{V_1}\) 自动为满射；此处则未必。
+\end{Remark}
+
+\begin{Example}[]
+    设 \(\mathbb{A}\in\mathcal L(V)\)，而
+    \[
+        V=\bigoplus_{i=1}^m V_i,
+    \]
+    \(V_i\) 均为 \(\mathbb{A}\)-不变子空间。任取 \(V_i\) 之有序基 \(\Phi_i\)，并令
+    \[
+        \Phi=(\Phi_1,\dots,\Phi_m),
+    \]
+    则 \(\Phi\) 为 \(V\) 之有序基，且有
+    \[
+        \mathbb{A}\Phi
+        =\mathbb{A}(\Phi_1,\dots,\Phi_m)
+        =(\mathbb{A}\Phi_1,\dots,\mathbb{A}\Phi_m)
+        =\Phi A_\Phi,
+    \]
+    即
+    \[
+        A_\Phi
+        =\diag\bigl((A|_{V_1})_{\Phi_1},\dots,(A|_{V_m})_{\Phi_m}\bigr).
+    \]
+\end{Example}
+
+\begin{Example}[]
+    设 \(V=W\oplus W'\)，其中 \(W\) 是 \(\mathbb{A}\)-不变子空间，而 \(W'\) 不是。任取 \(W,W'\) 之基 \(\Phi,\bar\Psi\)，并令 \(\Gamma=(\Phi,\bar\Psi)\)，则 \(\Gamma\) 为 \(V\) 之有序基，且 \(A_\Gamma\) 是两块行两块列的分块矩阵：
+    \[
+        A_\Gamma=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix},
+    \]
+    且由
+    \[
+        \mathbb{A}\Gamma=\mathbb{A}(\Phi,\bar\Psi)=(\Phi,\bar\Psi)A_\Gamma
+    \]
+    知
+    \[
+        A_{11}=(A|_W)_\Phi,\qquad A_{21}=0.
+    \]
+\end{Example}
+
+\begin{Remark}
+    \(A_{22}\) 其实亦可刻画。定义
+    \[
+        \overline{\mathbb{A}}_{V/W}:V/W\to V/W,\qquad
+        W_\alpha\mapsto W_{\mathbb{A}\alpha}.
+    \]
+    这一映射是良定义的：
+    \[
+        W_\alpha=W_\beta\iff \alpha-\beta\in W;
+    \]
+    \[
+        W_{\mathbb{A}\alpha}=W_{\mathbb{A}\beta}
+        \iff \mathbb{A}\alpha-\mathbb{A}\beta=\mathbb{A}(\alpha-\beta)\in W.
+    \]
+    而 \(W\) 为 \(\mathbb{A}\)-不变子空间，故
+    \[
+        \alpha-\beta\in W\Rightarrow \mathbb{A}(\alpha-\beta)\in W.
+    \]
+    进一步地，\(\overline{\mathbb{A}}_{V/W}\in\mathcal L(V/W)\)，且取 \(W'\) 中一有序基 \(\bar\Psi\)，有
+    \[
+        A_{22}=(\overline{A}_{V/W})_{\bar\Psi}
+    \]
+    （即 \(\overline{\mathbb{A}}_{V/W}\) 关于 \(\bar\Psi\) 的从属矩阵）。
+\end{Remark}
+
+\begin{Example}[]
+    设 \(\mathbb{A}\in\mathcal L(V;W)\)，试分析其从属矩阵。
+    \begin{enumerate}
+        \item \(\mathbb{A}\) 既单又满：在 \(V\) 中取一有序基 \(\Phi\)，令 \(\Psi=\mathbb{A}\Phi\)，则
+        \[
+            A_{\Psi\Phi}=I_{\dim V}=I_{\dim W}=I_{\rank\mathbb{A}}.
+        \]
+        \item \(\mathbb{A}\) 单不满：取 \(V\) 中一有序基 \(\Phi\)，并将 \(\mathbb{A}\Phi\) 扩充为 \(W\) 之基 \(\Psi=(\mathbb{A}\Phi,\Gamma)\)，则
+        \[
+            A_{\Psi\Phi}
+            =\begin{pmatrix}I_{\dim V}\\\bm0\end{pmatrix}
+            =\begin{pmatrix}I_{\rank\mathbb{A}}\\\bm0\end{pmatrix}.
+        \]
+        \item \(\mathbb{A}\) 满不单：取 \(\ker\mathbb{A}\) 的补空间之基 \(\Gamma\)，并取 \(\ker\mathbb{A}\) 中有序基 \(\Omega\)，令 \(\Phi=(\Gamma,\Omega)\)，\(\Psi=\mathbb{A}\Gamma\)，则
+        \[
+            A_{\Psi\Phi}
+            =\begin{pmatrix}I_{\dim W}&\bm0\end{pmatrix}
+            =\begin{pmatrix}I_{\rank\mathbb{A}}&\bm0\end{pmatrix}.
+        \]
+        \item \(\mathbb{A}\) 不满不单：记 \(\ker\mathbb{A}\) 的补空间的基为 \(\Phi_1\)、\(\ker\mathbb{A}\) 的基为 \(\Phi_2\)，并记 \(\Phi=(\Phi_1,\Phi_2)\)；记 \(\operatorname{Im}\mathbb{A}\) 的基为 \(\Psi_1\)、其在 \(W\) 中的补空间的基为 \(\Psi_2\)，并记 \(\Psi=(\Psi_1,\Psi_2)\)，则
+        \[
+            A_{\Psi\Phi}
+            =\begin{pmatrix}I_{\dim\operatorname{Im}\mathbb{A}}&\bm0\\\bm0&\bm0\end{pmatrix}
+            =\begin{pmatrix}I_{\rank\mathbb{A}}&\bm0\\\bm0&\bm0\end{pmatrix}.
+        \]
+    \end{enumerate}
+\end{Example}
+
+\subsection{可对角化线性变换}
+
+\begin{Definition}[可对角化]
+    设 \(\mathbb{A}\in\mathcal L(V)\)。若存在 \(V\) 之有序基 \(\Phi\)，使 \(A_\Phi\) 为对角矩阵，则称 \(\mathbb{A}\) 可对角化。
+\end{Definition}
+
+\begin{Convention}
+    对任意 \(\mathbb{A}\in\mathcal L(W)\)，任意 \(\lambda\in\K\)，定义
+    \[
+        V_\lambda(\mathbb{A})=\{\alpha\in W\mid \mathbb{A}\alpha=\lambda\alpha\}.
+    \]
+\end{Convention}
+
+\begin{Definition}[特征值与特征向量]
+    特别地，当 \(V_\lambda(\mathbb{A})\neq\{\bm0_W\}\) 时，称 \(\lambda\) 为 \(\mathbb{A}\) 的特征值，\(V_\lambda(\mathbb{A})\) 为 \(\mathbb{A}\) 的属于特征值 \(\lambda\) 的特征子空间；\(V_\lambda(\mathbb{A})\) 中非零向量称为 \(\mathbb{A}\) 的属于 \(\lambda\) 的特征向量。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(\mathbb{A}\in\mathcal L(W)\)，\(\lambda\in\K\)，则 \(V_\lambda(\mathbb{A})\) 为 \(W\) 之子空间。
+\end{Example}
+
+\begin{Example}[]
+    设 \(\mathbb{A}\in\mathcal L(W)\)，\(\Phi\) 为 \(W\) 之有序基，则 \(\forall X\in W\)，
+    \[
+        (\mathbb{A}X)_\Phi=A_\Phi X_\Phi.
+    \]
+    此处 \(X_\Phi\) 为 \(X\) 在基 \(\Phi\) 下的坐标向量（见\hyperref[坐标向量]{Definition~\ref{坐标向量}}）。
+\end{Example}
+\begin{proof}
+    由 \(X=\Phi X_\Phi\)（见\hyperref[坐标的矩阵形式]{Example~\ref{坐标的矩阵形式}}）及定义，
+    \[
+        \mathbb{A}X
+        =\mathbb{A}(\Phi X_\Phi)
+        =(\mathbb{A}\Phi)X_\Phi
+        =\Phi A_\Phi X_\Phi
+        =\Phi(A_\Phi X_\Phi),
+    \]
+    从而 \((\mathbb{A}X)_\Phi=A_\Phi X_\Phi\)。
+\end{proof}
+
+\begin{Example}[]
+    设 \(\mathbb{A}\in\mathcal L(V)\)，\(\Phi\) 为 \(V\) 之有序基，则
+    \[
+        X\in V_\lambda(\mathbb{A})\iff X_\Phi\in V_\lambda(A_\Phi)
+    \]
+    （右端为矩阵 \(A_\Phi\) 的特征子空间）。
+\end{Example}
+\begin{proof}
+    \[
+        X\in V_\lambda(\mathbb{A})
+        \iff \mathbb{A}X=\lambda X
+        \iff (\mathbb{A}X)_\Phi=(\lambda X)_\Phi
+        \iff A_\Phi X_\Phi=\lambda X_\Phi
+        \iff X_\Phi\in V_\lambda(A_\Phi).
+    \]
+\end{proof}
+\begin{proof}[Proof 2]
+    由\hyperref[坐标同构]{Corollary~\ref{坐标同构}}，\(f_\Phi:V\to{}^{\dim V}\K,\ X\mapsto X_\Phi\) 为线性同构。于是
+    \[
+        X\in V_\lambda(\mathbb{A})
+        \iff \mathbb{A}X=\lambda X
+        \iff f_\Phi(\mathbb{A}X)=\lambda f_\Phi(X)
+        \iff A_\Phi X_\Phi=\lambda X_\Phi
+        \iff X_\Phi\in V_\lambda(A_\Phi),
+    \]
+    其中第三个等价用了 \(f_\Phi(\mathbb{A}X)=A_\Phi X_\Phi\)。
+\end{proof}
+
+\begin{Corollary}\label{特征子空间的坐标同构}
+    \(\mathbb{A}\) 与 \(A_\Phi\) 有相同的特征值集合；且 \(f_\Phi|_{V_\lambda(\mathbb{A})}\) 是 \(V_\lambda(\mathbb{A})\) 到 \(V_\lambda(A_\Phi)\) 的线性同构。
+\end{Corollary}
+\begin{proof}
+    由上一 Example 与\hyperref[坐标同构]{Corollary~\ref{坐标同构}} 立得。
+\end{proof}
+
+\begin{Proposition}
+    设 \(\mathbb{A}\in\mathcal L(W)\)，\(\lambda_1,\dots,\lambda_r\) 互异，则 \(V_{\lambda_1}(\mathbb{A}),\dots,V_{\lambda_r}(\mathbb{A})\) 为线性无关子空间。
+\end{Proposition}
+\begin{proof}
+    设
+    \[
+        \sum_{i=1}^r v_i=\bm0_W,\qquad v_i\in V_{\lambda_i}(\mathbb{A}).
+    \]
+    同\hyperref[互异特征值]{Example~\ref{互异特征值}}，对等式反复作用 \(\mathbb{A}\)（\(0,1,\dots,r-1\) 次），得
+    \[
+        \sum_{i=1}^r\lambda_i^k v_i=\bm0_W,\qquad k=0,1,\dots,r-1.
+    \]
+    其系数矩阵为 Vandermonde 矩阵；因 \(\lambda_i\) 互异，矩阵可逆，故 \(v_1=\dots=v_r=\bm0_W\)。得证。
+\end{proof}
+
+\begin{Proposition}\label{可对角化的直和判据}
+    记 \(\mathbb{A}\in\mathcal L(V)\)，\(\mathbb{A}\) 的所有特征值集合记为 \(\Lambda=\{\lambda_1,\dots,\lambda_r\}\)，则
+    \[
+        \mathbb{A}\text{ 可对角化}\iff V=\bigoplus_{\lambda\in\Lambda}V_\lambda(\mathbb{A}).
+    \]
+\end{Proposition}
+\begin{proof}
+    （\(\Rightarrow\)）设 \(\mathbb{A}\) 可对角化，取 \(V\) 的有序基 \(\Phi\)，使 \(A_\Phi\) 为对角阵。于是
+    \[
+        {}^{\dim V}\K=\bigoplus_{\lambda\in\Lambda}V_\lambda(A_\Phi)
+    \]
+    （见\hyperref[可对角化的维数和]{Proposition~\ref{可对角化的维数和}}）。由\hyperref[坐标同构]{Corollary~\ref{坐标同构}}，\(f_\Phi\) 为线性同构，故
+    \[
+        V=f_\Phi^{-1}\bigl({}^{\dim V}\K\bigr)
+        =\bigoplus_{\lambda\in\Lambda}f_\Phi^{-1}\bigl(V_\lambda(A_\Phi)\bigr)
+        \overset{?}{=}\bigoplus_{\lambda\in\Lambda}V_\lambda(\mathbb{A}).
+    \]
+    关键在最后的等号：由\hyperref[特征子空间的坐标同构]{Corollary~\ref{特征子空间的坐标同构}}，\(f_\Phi\) 限制为 \(V_\lambda(\mathbb{A})\to V_\lambda(A_\Phi)\) 的线性同构，故
+    \[
+        f_\Phi^{-1}(V_\lambda(A_\Phi))=V_\lambda(\mathbb{A}).
+    \]
+    因此 \(\overset{?}{=}\) 成立。
+
+    （\(\Leftarrow\)）设 \(V=\bigoplus_{\lambda\in\Lambda}V_\lambda(\mathbb{A})\)。任取各 \(V_{\lambda_i}(\mathbb{A})\) 的有序基 \(\Phi_i\)，令 \(\Phi=(\Phi_1,\dots,\Phi_r)\)。则 \(\Phi\) 为 \(V\) 的有序基；又每个 \(\Phi_i\) 中的向量都是 \(\mathbb{A}\) 的特征向量，故 \(A_\Phi\) 为对角阵。所以 \(\mathbb{A}\) 可对角化。
+\end{proof}
+
+\begin{Corollary}
+    若取 \(\Gamma\supset\Lambda\)，同样有
+    \[
+        \mathbb{A}\text{ 可对角化}\iff V=\bigoplus_{\lambda\in\Gamma}V_\lambda(\mathbb{A}).
+    \]
+\end{Corollary}
+\begin{proof}
+    对 \(\lambda\notin\Lambda\)，\(V_\lambda(\mathbb{A})=\{\bm0\}\)，故 \(\Gamma\) 中除 \(\Lambda\) 外的项不影响直和；由\hyperref[可对角化的直和判据]{Proposition~\ref{可对角化的直和判据}} 即得。这与\hyperref[可对角化的更大集合]{Corollary~\ref{可对角化的更大集合}} 的矩阵情形一致。
+\end{proof}
+
+\begin{Example}[]\label{不变子空间的直和}
+    设 \(\mathbb{A}\in\mathcal L(V)\)，\(W\) 为 \(\mathbb{A}\)-不变子空间。若 \(\mathbb{A}\) 可对角化，则有
+    \[
+        W=\bigoplus_{\lambda\in\Lambda}\bigl(W\cap V_\lambda(\mathbb{A})\bigr),
+    \]
+    其中 \(\Lambda\) 为 \(\mathbb{A}\) 的所有特征值之集合。
+\end{Example}
+\begin{proof}
+    由\hyperref[可对角化的直和判据]{Proposition~\ref{可对角化的直和判据}}，
+    \[
+        V=\bigoplus_{\lambda\in\Lambda}V_\lambda(\mathbb{A}),
+    \]
+    故
+    \[
+        W=W\cap V
+        =W\cap\Bigl(\bigoplus_{\lambda\in\Lambda}V_\lambda(\mathbb{A})\Bigr)
+        \overset{?}{=}\bigoplus_{\lambda\in\Lambda}\bigl(W\cap V_\lambda(\mathbb{A})\bigr).
+    \]
+    下证 \(\overset{?}{=}\) 成立。
+
+    任取 \(w\in W\)，有 \(w\in V\)，故 \(w\) 可唯一地表示为 \(V_\lambda(\mathbb{A})\) 中向量之和：
+    \[
+        w=\sum_{i=1}^r w_i,\qquad w_i\in V_{\lambda_i}(\mathbb{A}).
+    \]
+    只需证 \((w_1,\dots,w_r)\in W^r\)。
+
+    在 \(w\) 的表达式两侧反复作用 \(\mathbb{A}\)（\(k=0,1,\dots,r-1\) 次），得
+    \[
+        \mathbb{A}^k w=\sum_{i=1}^r\lambda_i^k w_i.
+    \]
+    设
+    \[
+        \Phi=(w,\mathbb{A}w,\dots,\mathbb{A}^{r-1}w),\qquad
+        \Psi=(w_1,\dots,w_r),
+    \]
+    则 \(\Phi=\Psi V_{(r)}\)，其中 \(V_{(r)}\) 为 \(\lambda_1,\dots,\lambda_r\) 的 Vandermonde 矩阵（同\hyperref[互异特征值]{Example~\ref{互异特征值}}）。因 \(\lambda_i\) 互异，\(V_{(r)}\) 可逆，故
+    \[
+        \Psi=\Phi V_{(r)}^{-1}.
+    \]
+    由 \(W\) 为 \(\mathbb{A}\)-不变子空间，\(\Phi\in W^r\)；于是 \(\Psi\) 由 \(W\) 中向量表出，即 \(\Psi\in W^r\)，诸 \(w_i\in W\)。得证。
+\end{proof}
+
+\begin{Corollary}\label{限制变换可对角化}
+    若 \(\mathbb{A}\in\mathcal L(V)\) 可对角化，\(W\) 为 \(\mathbb{A}\)-不变子空间，则限制变换 \(\mathbb{A}|_W\) 亦可对角化。
+\end{Corollary}
+\begin{proof}
+    由\hyperref[不变子空间的直和]{Example~\ref{不变子空间的直和}}，\(W=\bigoplus_{\lambda\in\Lambda}(W\cap V_\lambda(\mathbb{A}))\)。而 \(W\cap V_\lambda(\mathbb{A})\) 正是 \(\mathbb{A}|_W\) 的特征子空间，故由\hyperref[可对角化的直和判据]{Proposition~\ref{可对角化的直和判据}}，\(\mathbb{A}|_W\) 可对角化。
+\end{proof}
+
+\begin{Example}[]\label{对易同时对角化}
+    设 \(\mathbb{A},\mathbb{B}\in\mathcal L(V)\)，\(\mathbb{A},\mathbb{B}\) 可对角化，且 \(\mathbb{A}\mathbb{B}=\mathbb{B}\mathbb{A}\)（即 \(\mathbb{A},\mathbb{B}\) 对易）。则存在 \(V\) 中一组基 \(\Phi\)，使 \(A_\Phi,B_\Phi\) 同为对角矩阵。
+\end{Example}
+\begin{proof}
+    令 \(\{\lambda_1,\dots,\lambda_p\}\)、\(\{\mu_1,\dots,\mu_q\}\) 分别为 \(\mathbb{A},\mathbb{B}\) 的特征值集合。依题设，
+    \[
+        \bigoplus_{i=1}^p V_{\lambda_i}(\mathbb{A})
+        =V
+        =\bigoplus_{j=1}^q V_{\mu_j}(\mathbb{B}).
+    \]
+    而当 \(\mathbb{A}\mathbb{B}=\mathbb{B}\mathbb{A}\) 时，任取 \(V_{\lambda_i}(\mathbb{A})\)，它均为 \(\mathbb{B}\)-不变子空间；反之亦然。下面证明这一点：\(\forall v\in V_{\lambda_i}(\mathbb{A})\)，有 \(\mathbb{A}v=\lambda_i v\)。用 \(\mathbb{B}\) 作用得
+    \[
+        \mathbb{B}(\mathbb{A}v)=\mathbb{B}(\lambda_i v)
+        \Rightarrow
+        \mathbb{A}(\mathbb{B}v)=\lambda_i(\mathbb{B}v),
+    \]
+    从而 \(\mathbb{B}v\in V_{\lambda_i}(\mathbb{A})\)，此即不变子空间的定义。
+
+    由\hyperref[限制变换可对角化]{Corollary~\ref{限制变换可对角化}} 与\hyperref[不变子空间的直和]{Example~\ref{不变子空间的直和}}，
+    \[
+        V_{\lambda_i}(\mathbb{A})
+        =\bigoplus_{j=1}^q\bigl(V_{\lambda_i}(\mathbb{A})\cap V_{\mu_j}(\mathbb{B})\bigr),
+    \]
+    即
+    \[
+        V=\bigoplus_{i,j}\bigl(V_{\lambda_i}(\mathbb{A})\cap V_{\mu_j}(\mathbb{B})\bigr).
+    \]
+    于是，取所有 \(i\in\{1,\dots,p\}\)、\(j\in\{1,\dots,q\}\)，取
+    \[
+        V_{\lambda_i}(\mathbb{A})\cap V_{\mu_j}(\mathbb{B})
+    \]
+    的一组基 \(\Phi_{ij}\)，组成 \(V\) 之基 \(\Phi=(\Phi_{11},\dots)\)。则 \(A_\Phi\) 与 \(B_\Phi\) 均为对角阵。
+\end{proof}

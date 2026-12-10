@@ -902,14 +902,9 @@
         = \begin{pmatrix}\beta_l(1)\\\vdots\\\beta_l(k)\end{pmatrix}.
     \]
     因 $\det B_k\neq0$，该方程组有唯一解 $(x_1,\dots,x_k)^{\mathsf T}$。
-    将此解代回原方程，考察第 $k+1$ 至 $s$ 行：
-    \begin{itemize}
-        \item 对 $i=k+1,\dots,r$，$\beta_{j_i}$ 的第 $i$ 行以下可能非零，
-              但 $\beta_l$ 在第 $j_k+1$ 至 $j_{k+1}-1$ 列之间，
-              由阶梯形结构知 $\beta_l(i)=0$（$i>k$），
-              且 $\beta_{j_i}(i)=0$（$i>k$），故等式成立。
-        \item 对 $i>r$，所有行均为零，等式平凡成立。
-    \end{itemize}
+    由于 $j_k<l<j_{k+1}$，阶梯形结构保证 $\beta_l$ 的第 $k+1$ 至 $s$ 个分量均为 $0$；
+    对 $t=1,\dots,k$，主列 $j_t<j_{k+1}$，故 $\beta_{j_t}$ 在第 $k+1$ 至 $s$ 行的分量也均为 $0$。
+    因而前 $k$ 个分量上得到的解也满足其余分量，等式成立。
     因此该解也满足原方程，即 $\beta_l$ 可由 $\beta_{j_1},\dots,\beta_{j_k}$ 唯一线性表出。
 
     综上，$\{\beta_{j_1},\dots,\beta_{j_r}\}$ 是 $A$ 列向量组的极大线性无关组，
@@ -958,7 +953,7 @@
         \bm{0} & B
     \end{pmatrix},
 \]
-其中 $B$ 为 $(m-1)\times(n-1)$ 子阵。
+其中 $B$ 为 $(n-1)\times(m-1)$ 子阵。
 
 由归纳假设，$B$ 的行秩等于列秩，记为 $r_0$。
 
@@ -1201,9 +1196,9 @@
 
     故 \(\sum\limits_{i=0}^{n-r} k_i \neq 0\)，则有 \(\eta = -\frac{1}{\sum\limits k_i} \sum\limits_{i=1}^{n-r} k_i \gamma_i\)，即 \(\eta\) 可由 \(\gamma_1, \dots, \gamma_{n-r}\) 线性表出，即 \(\eta \in S_{E_0}\)。而 \(E\) 非齐次，故矛盾。故线性无关。
     
-    考虑 \(\tilde{\eta}\) 为 \(E\) 之任意解，则 \(\eta - \tilde{\eta}\) 为 \(E_0\) 之解。
+    考虑 \(\tilde{\eta}\) 为 \(E\) 之任意解，则 \(\tilde{\eta} - \eta\) 为 \(E_0\) 之解。
 
-    即 \(\eta - \tilde{\eta} \in S_{E_0}\)，从而 \(\exists k_i \in \K \ (i=1, \dots, n-r)\)，使 \(\eta - \tilde{\eta} = \sum\limits_{i=1}^{n-r} k_i \gamma_i\)。
+    即 \(\tilde{\eta} - \eta \in S_{E_0}\)，从而 \(\exists k_i \in \K \ (i=1, \dots, n-r)\)，使 \(\tilde{\eta} - \eta = \sum\limits_{i=1}^{n-r} k_i \gamma_i\)。
 
     再令 \(k_0 = 1 - \sum\limits_{i=1}^{n-r} k_i\)，有 \(\tilde{\eta} = \sum\limits_{i=0}^{n-r} k_i (\eta + \gamma_i)\)。
     即 \(\tilde{\eta} = \sum\limits_{i=0}^{n-r} k_i(\eta+\gamma_i)\)，从而 \(\forall \tilde{\eta} \in S_E\)，均可由 \(\{\eta+\gamma_i\}\) 表出。

@@ -236,7 +236,7 @@
     特别地，\(V\) 到自身的线性映射空间 \(\mathcal{L}(V; V)\) 简记为 \(\mathcal{L}(V)\)，\(\operatorname{Hom}(V; V)\) 简记为 \(\operatorname{Hom}(V)\)。
 \end{Convention}
 
-\begin{Example}
+\begin{Example}\label{线性映射的线性组合判据}
     \(f \in \mathcal{L}(V; W) \iff f(k_1 v_1 + k_2 v_2) = k_1 f(v_1) + k_2 f(v_2)\)，对 \(\forall v_1, v_2 \in V, k_1, k_2 \in \K\)。
 \end{Example}
 
@@ -359,6 +359,9 @@ f(kv) = kf(v)
 \begin{Corollary}
     若 \(f \in \mathcal{L}(V; W)\) 为单射，则 \(\dim V = \dim f(V)\)。（\(f\) 不为单射时，\(\dim V > \dim f(V)\)）。
 \end{Corollary}
+\begin{Remark}
+    本推论及下例的维数论证假设 \(V,W\) 为有限维线性空间。
+\end{Remark}
 
 也就是说，单射的判定只需要看零元素的完全原像即可。这给了我们一个很好的判据。但在这之上，满射呢？一般满射难证，故我们换一种方式：
 
@@ -818,13 +821,20 @@ f(kv) = kf(v)
     验证\(f\)是否可以被\(v^i\)表出可以取任意向量验证：
     \begin{align*}
         f(v) &= f\left(\sum\limits_{i=1}^nk_iv_i\right) &&= \sum\limits_{i=1}^nk_if\left(v_i\right) &\text{\(f\)的线性性}\\
-        &= \sum\limits_{i=1}^nk_if\left(v_i\right)\sum\limits_{j=1}^n\delta_{ij} &&= \sum\limits_{i=1}^nk_if\left(v_i\right)\sum\limits_{j=1}^nv^j(v_i) &\text{代入\(v^i\)}\\
-            &= \sum\limits_{i=1}^nk_ia_i\sum\limits_{j=1}^nv^j(v_i)
-            &&= \sum\limits_{j=1}^na_iv^j\left(\sum\limits_{i=1}^nk_iv_i\right) &\text{换回\(v\)}\\
-            &= \sum\limits_{j=1}^na_iv^j(v)\\
+        &= \sum\limits_{i=1}^nk_i\sum\limits_{j=1}^nf\left(v_j\right)\delta_{ij} &&= \sum\limits_{i=1}^nk_i\sum\limits_{j=1}^nf\left(v_j\right)v^j(v_i) &\text{代入\(v^i\)}\\
+            &= \sum\limits_{i=1}^nk_i\sum\limits_{j=1}^na_jv^j(v_i)
+            &&= \sum\limits_{j=1}^na_jv^j\left(\sum\limits_{i=1}^nk_iv_i\right) &\text{换回\(v\)}\\
+            &= \sum\limits_{j=1}^na_jv^j(v)\\
     \end{align*}
     可见\(f\)确可被表出，故各\(v^i\)确为\(\mathcal{L}(V;\K)\)的一组基。
 \end{proof}
+
+\begin{Remark}
+    张成性的证明中关键的一步在于一个技巧：
+    \[
+        a_i = \sum\limits_{j=1}^na_j\delta_{ij}.
+    \]
+\end{Remark}
 
 \begin{Remark}\label{线性映射由基上的值唯一确定}
     从上文例子可以看出，线性映射的线性性使得一个线性映射\(f \in \mathcal{L}(V;W)\)中，虽然由于自变量在线性空间里有无穷多个无法穷举，但总可以化归到向量空间的基\(\Phi=(\alpha_1, \dots, \alpha_n)\)上。只要抓住线性映射在基上的表现，我们也就可以唯一确定这个线性映射了。
@@ -988,7 +998,7 @@ f(kv) = kf(v)
 \end{Definition}
 
 \begin{Proposition}\label{从属矩阵映射为同构}
-    对 \(V,W\) 的任意有序基，\(m_{\Psi\Phi}\) 为同构映射。
+    对 \(V,W\) 的任意有序基，\(m_{\Psi\Phi}\) 为线性空间的同构映射。
 \end{Proposition}
 \begin{proof}[Proof 1]
     由前文可得
@@ -1029,13 +1039,13 @@ f(kv) = kf(v)
 \end{Proposition}
 
 \begin{Definition}[代数同态映射]\label{代数同态}
-    设 \(\mathcal A,\mathcal B\) 为 \(\K\) 上结合代数，\(\varphi\in\mathcal L(\mathcal A;\mathcal B)\)。若 \(\varphi\) 保持 \(\mathcal A,\mathcal B\) 中的乘法运算，即
+    设 \(\mathcal A,\mathcal B\) 为 \(\K\) 上结合代数，\(\varphi\in\mathcal L(\mathcal A;\mathcal B)\)。
+    分别记 \(\mathcal A,\mathcal B\) 中的乘法为 \(\circ,\bullet\)，若 \(\varphi\) 保持 \(\mathcal A,\mathcal B\) 中的乘法运算，即
     \[
         \forall\mathbb{A},\mathbb{B}\in\mathcal A,\qquad
         \varphi(\mathbb{A}\circ\mathbb{B})
-        =\varphi(\mathbb{A})\Delta\varphi(\mathbb{B}),
+        =\varphi(\mathbb{A})\bullet\varphi(\mathbb{B}),
     \]
-    （分别记 \(\mathcal A,\mathcal B\) 中的乘法为 \(\circ,\Delta\)）
     则称 \(\varphi\) 为代数同态映射。其中单满的代数同态映射为代数同构映射。
 \end{Definition}
 

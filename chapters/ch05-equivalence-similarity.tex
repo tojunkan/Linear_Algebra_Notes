@@ -26,9 +26,6 @@
 \]
 的脉络，依次讲述这三个等价关系。
 
-% ================= 5.1 草案 v2（老师版） =================
-% 与旧 5.1 并存；新 label 一律加后缀“新”，便于整段删除。
-
 \subsection{矩阵的相抵}
 
 本节先做三种等价关系里最简单的一种：左右两端各自独立地做初等行、列变换。一个自然的问题是：两端都能换，一个矩阵能被转化为什么矩阵？我们能不能通过某种性质判断两个矩阵能否“相互抵达”？相互抵达的两个矩阵，能不能用一个简单的形式作为代表？
@@ -45,7 +42,7 @@
 \end{Remark}
 
 \textbf{定义}
-\begin{Definition}[矩阵相抵]\label{相抵新}
+\begin{Definition}[矩阵相抵]\label{相抵}
     设 \(A,B\in M_{s\times n}(\K)\)。若存在可逆矩阵 \(P\in M_s(\K)\)、\(Q\in M_n(\K)\)，使
     \[
         A=PBQ,
@@ -54,6 +51,14 @@
 \end{Definition}
 \begin{Remark}
     \(\overset{d}{\sim}\) 是等价关系：自反（\(P=Q=I\)）、对称（取逆）、传递（相乘）。
+
+    验证是简单的：\\
+    假设矩阵\(A,B,C\)同型，即\(A,B,C \in M_{s \times n}(\K)\)
+    \begin{enumerate}
+        \item 自反： \(A=I_sA_n\)，因此\(A\overset{d}\sim A\) 
+        \item 对称： \(A= P^{-1}BP \Rightarrow PAP^{-1} = B\)，因此\(A\overset{d}\sim B \Rightarrow B\overset{d}\sim A\) 
+        \item 传递： \(A= P^{-1}BP\)且\(B= Q^{-1}CQ \Rightarrow A = (PQ)^{-1}C(PQ)\)，因此\(A\overset{d}\sim B, B\overset{d}\sim C \Rightarrow A\overset{d}\sim C\) 
+    \end{enumerate}
 \end{Remark}
 
 回顾第一章至第四章的记号：
@@ -63,11 +68,11 @@
 \end{itemize}
 每个 \(\mathcal H\) 都是左乘一个初等矩阵，每个 \(\mathcal L\) 都是右乘一个初等矩阵（第四章\hyperref[初等变换的矩阵表示]{Proposition~\ref{初等变换的矩阵表示}}）。
 
-\begin{Definition}\label{相抵操作新}
+\begin{Definition}\label{相抵操作}
     若 \(A\) 可经有限次 \(\mathcal H,\mathcal L\) 变换化为 \(B\)，则称 \(A,B\) 相抵。
 \end{Definition}
 
-\begin{Proposition}[两种定义等价]\label{相抵与初等变换新}
+\begin{Proposition}[两种定义等价]\label{相抵与初等变换}
     设 \(A,B\) 同型。则
     \[
         A\overset{d}{\sim}B
@@ -84,8 +89,8 @@
     \(Q=I\) 时，相抵退化为行等价；\(P=I\) 时退化为列等价。
 \end{Remark}
 
-\textbf{不变量。}
-\begin{Proposition}[相抵保秩]\label{相抵保秩新}
+\textbf{不变量}
+\begin{Proposition}[相抵保秩]\label{相抵保秩}
     若 \(A\overset{d}{\sim}B\)，则 \(\rank A=\rank B\)。
 \end{Proposition}
 \begin{proof}
@@ -97,7 +102,7 @@
 \end{Remark}
 
 \textbf{标准形（存在性）}
-\begin{Theorem}[相抵标准形]\label{相抵标准形新}
+\begin{Theorem}[相抵标准形]\label{相抵标准形}
     设 \(A\in M_{s\times n}(\K)\)，\(\rank A=r\)。则存在可逆矩阵 \(P,Q\)，使
     \[
         PAQ=D_r:=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}.
@@ -119,7 +124,7 @@
 \begin{Remark}
     第三章\hyperref[行列秩相等]{Theorem~\ref{行列秩相等}}的 Proof 2 用递归化块，几步就能得到同一个标准形；这里用逐次行列变换，是为了让读者能跟着算出 \(P,Q\)。
 \end{Remark}
-\begin{Example}[化到相抵标准形]\label{相抵标准形例新}
+\begin{Example}\label{相抵标准形例}
     把
     \[
         A=\begin{pmatrix}1&2&3\\2&4&7\\0&0&1\end{pmatrix}
@@ -148,16 +153,16 @@
 \end{Remark}
 
 \textbf{划分（唯一性）}
-\begin{Theorem}[相抵的分类]\label{相抵分类新}
+\begin{Theorem}[相抵的分类]\label{相抵分类}
     设 \(A,B\in M_{s\times n}(\K)\)。则
     \[
         A\overset{d}{\sim}B \iff \rank A=\rank B.
     \]
 \end{Theorem}
 \begin{proof}
-    \(\Rightarrow\)：由\hyperref[相抵保秩新]{Proposition~\ref{相抵保秩新}}。
+    \(\Rightarrow\)：由\hyperref[相抵保秩]{Proposition~\ref{相抵保秩}}。
 
-    \(\Leftarrow\)：设 \(\rank A=\rank B=r\)。由\hyperref[相抵标准形新]{Theorem~\ref{相抵标准形新}}，\(A\overset{d}{\sim}D_r\overset{d}{\sim}B\)；由传递性，\(A\overset{d}{\sim}B\)。
+    \(\Leftarrow\)：设 \(\rank A=\rank B=r\)。由\hyperref[相抵标准形]{Theorem~\ref{相抵标准形}}，\(A\overset{d}{\sim}D_r\overset{d}{\sim}B\)；由传递性，\(A\overset{d}{\sim}B\)。
 \end{proof}
 \begin{Corollary}
     \(M_{s\times n}(\K)\) 在相抵下恰有 \(\min(s,n)+1\) 个等价类，分别由秩 \(0,1,\dots,\min(s,n)\) 代表；每个等价类中恰有一个标准形 \(D_r\)。
@@ -167,10 +172,10 @@
 \end{Remark}
 
 \textbf{应用}
-\begin{Definition}[行满秩、列满秩]\label{行满秩列满秩新}
+\begin{Definition}[行满秩、列满秩]\label{行满秩列满秩}
     行（列）向量组线性无关的矩阵称为行（列）满秩矩阵。
 \end{Definition}
-\begin{Example}[满秩时的标准形]\label{满秩标准形新}
+\begin{Example}\label{满秩标准形}
     设 \(\rank A=r\)。则
     \[
         A \text{ 行满秩}\ (r=s) \implies A\overset{d}{\sim}\begin{pmatrix}I_s&0\end{pmatrix},\qquad
@@ -178,7 +183,7 @@
     \]
 \end{Example}
 
-\begin{Example}[满秩分解]\label{满秩分解新}
+\begin{Example}[满秩分解]\label{满秩分解}
     任一非零矩阵 \(A\in M_{s\times n}(\K)\) 可分解为
     \[
         A=BC,
@@ -186,7 +191,7 @@
     其中 \(B\in M_{s\times r}(\K)\) 列满秩，\(C\in M_{r\times n}(\K)\) 行满秩。
 \end{Example}
 \begin{proof}
-    由\hyperref[相抵标准形新]{Theorem~\ref{相抵标准形新}}，\(A=P D_r Q\)。把它拆成
+    由\hyperref[相抵标准形]{Theorem~\ref{相抵标准形}}，\(A=P D_r Q\)。把它拆成
     \[
         A=\underbrace{P\begin{pmatrix}I_r\\0\end{pmatrix}}_{B}
         \underbrace{\begin{pmatrix}I_r&0\end{pmatrix}Q}_{C}.
@@ -194,7 +199,7 @@
     \(B\) 的列是 \(Pe_1,\dots,Pe_r\)，\(P\) 可逆故线性无关；同理 \(C\) 的行线性无关。
 \end{proof}
 
-\begin{Example}[解空间包含]\label{解空间包含新}
+\begin{Example}\label{解空间包含}
     设 \(A,B\) 可连乘，且 \(B\) 有 \(n\) 列。则
     \[
         S_{E_B}\subseteq S_{E_{AB}}.
@@ -204,7 +209,7 @@
     若 \(\eta\in S_{E_B}\)，即 \(B\eta=0\)，则 \(AB\eta=A0=0\)，故 \(\eta\in S_{E_{AB}}\)。
 \end{proof}
 
-\begin{Example}\label{乘积秩新}
+\begin{Example}\label{乘积秩}
     设 \(A,B\) 可连乘。则
     \[
         \rank(AB)\le\min(\rank A,\rank B).
@@ -214,7 +219,7 @@
     \(AB\) 的列是 \(A\) 的列的线性组合，故 \(\rank(AB)\le\rank A\)；\(AB\) 的行是 \(B\) 的行的线性组合，故 \(\rank(AB)\le\rank B\)。
 \end{proof}
 
-\begin{Example}\label{秩次可加新}
+\begin{Example}\label{秩次可加}
     设 \(A,B\) 同型。则
     \[
         \rank(A+B)\le\rank A+\rank B.
@@ -224,7 +229,7 @@
     \(A+B\) 的每一列都是 \(A\) 的对应列与 \(B\) 的对应列之和；故 \(A+B\) 的列空间包含在“\(A\) 的列空间 + \(B\) 的列空间”中。后者的维数不超过 \(\rank A+\rank B\)，故 \(\rank(A+B)\le\rank A+\rank B\)。
 \end{proof}
 
-\begin{Example}\label{分块秩竖排新}
+\begin{Example}\label{分块秩竖排}
     设 \(H_1\in M_{r\times t}(\K)\), \(H_2\in M_{q\times t}(\K)\)。则
     \[
         \rank\begin{pmatrix}H_1\\H_2\end{pmatrix}\le\rank H_1+\rank H_2.
@@ -234,7 +239,7 @@
     竖排矩阵的每一行都是 \(H_1\) 或 \(H_2\) 的某一行，故其行向量组可由 \(H_1,H_2\) 的行向量组并起来表出；后者的秩不超过 \(\rank H_1+\rank H_2\)。
 \end{proof}
 
-\begin{Example}\label{分块秩块三角新}
+\begin{Example}\label{分块秩块三角}
     设 \(A\in M_{s\times n}(\K)\), \(B\in M_{n\times t}(\K)\)。则
     \[
         \rank\begin{pmatrix}0&A\\-B&I_n\end{pmatrix}\ge\rank A+\rank B.
@@ -250,7 +255,7 @@
     若它们的线性组合为零，则上半部分给出 \(\sum_k \alpha_k a_{j_k}=0\)，故所有 \(\alpha_k=0\)；下半部分再给出 \(\sum_l \beta_l b_{i_l}=0\)，故所有 \(\beta_l=0\)。所以这 \(r+s\) 列线性无关，\(\rank G\ge r+s=\rank A+\rank B\)。
 \end{proof}
 
-\begin{Example}[Sylvester 不等式]\label{Sylvester不等式新}
+\begin{Example}[Sylvester 不等式]\label{Sylvester不等式}
     设 \(A\in M_{s\times n}(\K)\), \(B\in M_{n\times t}(\K)\)。则
     \[
         \rank(AB)\ge\rank A+\rank B-n.
@@ -276,7 +281,62 @@
     两式合并即得 \(\rank(AB)+n\ge\rank A+\rank B\)。
 \end{proof}
 
-\begin{Example}[\(\rank(A^TA)=\rank A\)]\label{转置乘积的秩新}
+
+\begin{Convention}[齐次方程组的记号]\label{齐次方程组记号}
+    \(E_A\) 表示齐次线性方程组 \(AX=0\)。
+\end{Convention}
+
+\begin{Example}[]\label{秩相等与解空间相等}
+    \[
+        \rank(AB)=\rank B \iff S_{E_{AB}}=S_{E_B}.
+    \]
+    （由 \(S_{E_B}\subseteq S_{E_{AB}}\)，两者维数相等即空间相等。）
+\end{Example}
+
+\begin{Example}[]\label{对合与幂等}
+    设 \(A\) 为 \(n\) 阶方阵，则
+    \[
+        \rank(A+I_n)+\rank(A-I_n)=n,
+        \quad \text{若 } A^2=I_n\ (\text{此时 } A \text{ 称为对合矩阵});
+    \]
+    \[
+        \rank A+\rank(A-I_n)=n,
+        \quad \text{若 } A^2=A\ (\text{此时 } A \text{ 称为幂等矩阵}).
+    \]
+\end{Example}
+
+\begin{Example}[]\label{AB零与秩和}
+    设 \(A,B\in M_n(\K)\)，且 \(AB=0\)。若存在矩阵 \(C_1,C_2\) 使
+    \[
+        C_1A+C_2B=I_n
+    \]
+    或
+    \[
+        AC_1+BC_2=I_n,
+    \]
+    则
+    \[
+        \rank A+\rank B=n.
+    \]
+\end{Example}
+\begin{proof}
+    由 \(AB=0\) 及\hyperref[Sylvester不等式]{Example~\ref{Sylvester不等式}}，
+    \[
+        0=\rank(AB)\ge\rank A+\rank B-n,
+    \]
+    故 \(\rank A+\rank B\le n\)。
+
+    若 \(C_1A+C_2B=I_n\)，则 \(I_n\) 的行向量组可由 \(A,B\) 的行向量组表出；由\hyperref[秩次可加]{Example~\ref{秩次可加}}，
+    \[
+        n=\rank I_n=\rank(C_1A+C_2B)
+        \le\rank(C_1A)+\rank(C_2B)
+        \le\rank A+\rank B.
+    \]
+    于是 \(\rank A+\rank B=n\)。\(AC_1+BC_2=I_n\) 的情形同理。
+\end{proof}
+
+
+\begin{Example}[\(\rank(A^TA)=\rank A\)]\label{转置乘积的秩}
     设 \(A\in M_{s\times n}(\R)\)。则
     \[
         \rank(A^TA)=\rank A.
@@ -295,16 +355,23 @@
     \(A^TA\) 的证明用了 \(\R\) 上的正定性；第六章会用内积再解释一遍。
 \end{Remark}
 
-\begin{Definition}[共轭转置]\label{共轭转置新}
+\begin{Definition}[共轭转置]\label{共轭转置}
     对 \(A\in M_{s\times n}(\C)\)，定义 \(A^\dagger\) 为
     \[
         A^\dagger(i,j)=\overline{A(j,i)}.
     \]
+    它有如下性质：
+    \begin{enumerate}
+        \item \((A+B)^\dagger=A^\dagger+B^\dagger\)；
+        \item \((cA)^\dagger=\bar c A^\dagger\)；
+        \item \((AB)^\dagger=B^\dagger A^\dagger\)；
+        \item \((A^\dagger)^\dagger=A\)。
+    \end{enumerate}
 \end{Definition}
-\begin{Example}[\(\rank(A^\dagger A)=\rank A\)]\label{共轭转置乘积的秩新}
+\begin{Example}[\(\rank(A^\dagger A)=\rank A\)]\label{共轭转置乘积的秩}
     设 \(A\in M_{s\times n}(\C)\)。则
     \[
-        \rank(A^\dagger A)=\rank A.
+        \rank(A^\dagger A)=\rank A=\rank(AA^\dagger).
     \]
 \end{Example}
 \begin{proof}
@@ -314,7 +381,7 @@
         \Rightarrow (A\beta)^\dagger(A\beta)=0
         \Rightarrow A\beta=0.
     \]
-    故 \(S_{E_{A^\dagger A}}\subseteq S_{E_A}\)；反向显然。于是 \(\rank(A^\dagger A)=\rank A\)。
+    故 \(S_{E_{A^\dagger A}}\subseteq S_{E_A}\)；反向显然。于是 \(\rank(A^\dagger A)=\rank A\)。对 \(A^\dagger\) 用同样的论证，得 \(\rank(AA^\dagger)=\rank A^\dagger=\rank A\)。
 \end{proof}
 \begin{Remark}
     \(A^\dagger A\) 的证明也用了正定性；第六章会用 Hermite 内积再解释。
@@ -324,169 +391,73 @@
     取 \(X=QY\)，方程组 \(AX=b\) 化为 \(D_rY=P^{-1}b\)。于是有解 \(\iff\) \(P^{-1}b\) 的第 \(r+1,\dots,s\) 个分量为零；这等价于 \(\rank A=\rank(A\mid b)\)，与第三章的判据一致。
 \end{Remark}
 
-% ================= 草案结束 =================
-
-\subsection{行列变换与相抵}
-
-\begin{Example}[]\label{行向量组等价与可逆矩阵}
-    设 \(A,B\in M_{s\times n}(\K)\)，其行向量组分别为 \(\Phi,\Psi\)。若有可逆矩阵 \(P\in M_s(\K)\) 使 \(A=PB\)，则
-    \[
-        \Phi\cong\Psi.
-    \]
-\end{Example}
-\begin{proof}
-    \(P\) 可逆，故 \(P^{-1}A=B\)。而 \(A=PB\) 表示 \(A\) 的每一行都是 \(B\) 的行的线性组合，故 \(\Phi\) 可由 \(\Psi\) 表出；同理 \(B=P^{-1}A\) 给出 \(\Psi\) 可由 \(\Phi\) 表出。故 \(\Phi\cong\Psi\)。
-\end{proof}
-
-\begin{Example}[]\label{行向量组的表出与矩阵}
-    设 \(A,B\in M_{s\times n}(\K)\)，分别以 \(\Phi,\Psi\) 为行向量组。若 \(\Phi\) 可由 \(\Psi\) 线性表出，则存在 \(P\in M_s(\K)\) 使 \(A=PB\)（即把表出时的各系数组合成矩阵 \(P\)）；此处不要求 \(P\) 可逆。进一步，若 \(\Phi,\Psi\) 为极大无关组，则
-    \[
-        s\ge\rank P\ge\rank(PB)=\rank A=s,
-    \]
-    故 \(\rank P=s\)，从而 \(P\) 可逆。
-\end{Example}
-
-\begin{Example}[]\label{可逆矩阵乘保持秩}
-    设 \(A,B\in M_{s\times n}(\K)\)，\(P\in M_s(\K)\)，\(Q\in M_n(\K)\)，且 \(P,Q\) 可逆。若 \(A=PB\) 或 \(A=BQ\)，则 \(A,B\) 同秩。
-\end{Example}
-\begin{proof}
-    \(A=PB\) 时，由\hyperref[行向量组等价与可逆矩阵]{Example~\ref{行向量组等价与可逆矩阵}}，\(A,B\) 的行向量组等价，故同秩；\(A=BQ\) 时同理（列变换）。
-\end{proof}
-
-\begin{Example}[]\label{阶梯型矩阵的行表出}
-    设 \(A,B\) 为同型阶梯型矩阵，\(A\) 的行向量组可由 \(B\) 表出，则存在可逆矩阵 \(P\) 使
-    \[
-        A=PB.
-    \]
-\end{Example}
-\begin{proof}
-    设 \(A,B\in M_{s\times n}(\K)\)，秩为 \(r\)。若 \(r=s\)，由\hyperref[行向量组的表出与矩阵]{Example~\ref{行向量组的表出与矩阵}}即得。若 \(r<s\)，令 \(A_1,B_1\) 分别为 \(A,B\) 的前 \(r\) 行构成的矩阵：
-    \[
-        A_1=A\begin{pmatrix}1\cdots r\\1\cdots n\end{pmatrix},\qquad
-        B_1=B\begin{pmatrix}1\cdots r\\1\cdots n\end{pmatrix}.
-    \]
-    由\hyperref[行向量组的表出与矩阵]{Example~\ref{行向量组的表出与矩阵}}，存在可逆矩阵 \(P_0\in M_r(\K)\) 使 \(A_1=P_0B_1\)。又
-    \[
-        A=\begin{pmatrix}A_1\\0\end{pmatrix},\qquad
-        B=\begin{pmatrix}B_1\\0\end{pmatrix}.
-    \]
-    取 \(C\in M_{s-r}(\K)\) 可逆（如 \(C=I_{s-r}\)），令
-    \[
-        P=\begin{pmatrix}P_0&0\\0&C\end{pmatrix}.
-    \]
-    则
-    \[
-        PB=\begin{pmatrix}P_0B_1\\0\end{pmatrix}
-        =\begin{pmatrix}A_1\\0\end{pmatrix}=A,
-    \]
-    且 \(P\) 可逆。得证。
-\end{proof}
-
-\begin{Proposition}\label{行表出与可逆矩阵}
-    设 \(A,B\) 为同型矩阵，\(A\) 的行向量组可由 \(B\) 的行向量组表出，则存在可逆矩阵 \(P\) 使
-    \[
-        A=PB.
-    \]
-\end{Proposition}
-\begin{proof}
-    设 \(A,B\) 经初等行变换 \(\mathcal P_A,\mathcal P_B\) 化为阶梯型
-    \[
-        A_1=\mathcal P_A(A),\qquad B_1=\mathcal P_B(B).
-    \]
-    令 \(P_A=\mathcal P_A(I)\)，\(P_B=\mathcal P_B(I)\)，则 \(P_A,P_B\) 可逆，且
-    \[
-        A_1=P_AA,\qquad B_1=P_BB.
-    \]
-    由\hyperref[阶梯型矩阵的行表出]{Example~\ref{阶梯型矩阵的行表出}}，\(A_1\) 的行向量组可由 \(B_1\) 表出，故存在可逆矩阵 \(R\) 使
-    \[
-        A_1=RB_1.
-    \]
-    于是
-    \[
-        A=P_A^{-1}A_1=P_A^{-1}RP_BB.
-    \]
-    取 \(P=P_A^{-1}RP_B\)，则 \(P\) 可逆，且 \(A=PB\)。得证。
-\end{proof}
-
-\begin{Corollary}\label{行表出的推论}
-    设 \(A,B\) 为同型矩阵，\(A\) 的行向量组可由 \(B\) 的行向量组表出，则 \(A,B\) 行等价。
-\end{Corollary}
-\begin{proof}
-    由\hyperref[行表出与可逆矩阵]{Proposition~\ref{行表出与可逆矩阵}}即得。
-\end{proof}
-
-\begin{Proposition}\label{行等价与可逆矩阵}
-    设 \(A,B\) 同型。\(A,B\) 的行向量组等价 \(\iff\) 存在可逆矩阵 \(P\) 使
-    \[
-        A=PB.
-    \]
-\end{Proposition}
-\begin{proof}
-    \(\Leftarrow\) 由\hyperref[行向量组等价与可逆矩阵]{Example~\ref{行向量组等价与可逆矩阵}}；\(\Rightarrow\) 由\hyperref[行表出与可逆矩阵]{Proposition~\ref{行表出与可逆矩阵}}。
-\end{proof}
-
-\begin{Proposition}\label{行向量组等秩}
-    设 \(A,B\) 同型。\(A,B\) 的行向量组等秩（即 \(\rank A=\rank B\)）\(\iff\) 存在可逆矩阵 \(P,Q\) 使
-    \[
-        A=PBQ.
-    \]
-\end{Proposition}
-\begin{proof}
-    设 \(\rank A=\rank B=r\)。通过初等行列变换，可将 \(A,B\) 化为同一标准形
-    \[
-        \begin{pmatrix}I_r&0\\0&0\end{pmatrix},
-    \]
-    即存在可逆矩阵 \(P_1,Q_1,P_2,Q_2\) 使
-    \[
-        P_1AQ_1=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}=P_2BQ_2.
-    \]
-    于是
-    \[
-        A=P_1^{-1}P_2\,B\,Q_2Q_1^{-1}.
-    \]
-    取 \(P=P_1^{-1}P_2\)，\(Q=Q_2Q_1^{-1}\)，则 \(P,Q\) 可逆，且 \(A=PBQ\)。
-
-    反之，若 \(A=PBQ\) 且 \(P,Q\) 可逆，则
-    \[
-        \rank A=\rank(PBQ)\le\rank(BQ)=\rank B,
-    \]
-    对称地 \(\rank B\le\rank A\)，故 \(\rank A=\rank B\)。
-\end{proof}
-
-\begin{Definition}[相抵]\label{相抵}
-    设 \(A,B\) 同型。若存在可逆矩阵 \(P,Q\) 使
-    \[
-        A=PBQ,
-    \]
-    则称 \(A,B\) 相抵，记为 \(A\overset{d}{\sim}B\)。
-\end{Definition}
-
-有下列性质：
-\begin{itemize}
-    \item \(A\overset{d}{\sim}A\)；
-    \item \(A\overset{d}{\sim}B \iff B\overset{d}{\sim}A\)；
-    \item \(A\overset{d}{\sim}B,\ B\overset{d}{\sim}C \Rightarrow A\overset{d}{\sim}C\)。
-\end{itemize}
-即 \(\overset{d}{\sim}\) 是等价关系；且
-\[
-    A\overset{d}{\sim}B \iff A,B\text{ 同型且 }\rank A=\rank B
-\]
-（见\hyperref[行向量组等秩]{Proposition~\ref{行向量组等秩}}）。
-
-\begin{Proposition}\label{相抵与初等变换}
-    两同型矩阵相抵 \(\iff\) 可通过 \(\mathcal H,\mathcal L\) 变换互化。
-\end{Proposition}
-\begin{proof}
-    若 \(A,B\) 可通过 \(\mathcal H,\mathcal L\) 变换互化，则存在初等矩阵 \(P_1,\dots,P_k,Q_1,\dots,Q_l\) 使
-    \[
-        (P_1\cdots P_k)A(Q_1\cdots Q_l)=B.
-    \]
-    令 \(P=\prod_{i=1}^k P_i\)，\(Q=\prod_{j=1}^l Q_j\)，则 \(P,Q\) 可逆，且 \(PAQ=B\)，即 \(A=P^{-1}BQ^{-1}\)，故 \(A,B\) 相抵。
-
-    反之，若 \(A,B\) 相抵，由\hyperref[可逆矩阵的初等分解]{Proposition~\ref{可逆矩阵的初等分解}}，可逆矩阵 \(P,Q\) 可分解为初等矩阵之积，故 \(A\) 可经 \(\mathcal H,\mathcal L\) 变换化为 \(B\)。得证。
-\end{proof}
 
 \subsection{矩阵的相似}
+
+\subsubsection{引子：幂等矩阵与相抵的局限}
+
+本节从一道题开始，而不是从定义开始。
+
+\begin{Example}\label{幂等矩阵的标准形}
+    设 \(A\in M_n(\K)\)，\(A^2=A\)，\(\rank A=r\)。证明：存在可逆矩阵 \(P\)，使
+    \[
+        A=P^{-1}D_rP.
+    \]
+\end{Example}
+\begin{proof}
+    由 5.1 的\hyperref[相抵标准形]{相抵标准形}，存在可逆 \(P,Q\)，使
+    \[
+        A=PD_rQ.
+    \]
+    代入 \(A^2=A\)：
+    \[
+        PD_rQPD_rQ=PD_rQ.
+    \]
+    左乘 \(P^{-1}\)、右乘 \(Q^{-1}\)，得
+    \[
+        D_rQPD_r=D_r.
+    \]
+    记
+    \[
+        R=QP=\begin{pmatrix}R_1&R_2\\R_3&R_4\end{pmatrix},
+    \]
+    其中 \(R_1\) 为 \(r\times r\)。则
+    \[
+        D_rRD_r=\begin{pmatrix}R_1&0\\0&0\end{pmatrix}=D_r,
+    \]
+    故 \(R_1=I_r\)。
+
+    得到的这一结论应该如何应用呢？
+    我们注意到\(\ A=PD_rQ=PD_rQPP^{-1}\)，这样我们就可以凑出一个我们想要的\(QP=R\)，并且形式上左右也已经变成成对的\(P\)和\(P^{-1}\)了。也就是说下一步只需要弄清楚\(D_rR\)就可以了。
+
+    显然
+    \[
+        R'=D_rR=\begin{pmatrix}I_r&R_2\\0&0\end{pmatrix}.
+    \]
+    为了消去多余的\(R_2\)，我们可以继续做块行列变换，比如让第一列右乘\(R_2\)减到第二列去，也即\(\mathcal{L}_{\bar{1}\bar{2}}^{-R_2}\)。但这里我们会发现，题目要求我们只能做成对的块行列变换，这或许会引入我们不想要的干扰。对应的逆放在左边也就相当于做\(\mathcal{H}_{\bar{2}\bar{1}}^{R_2}\)的变换，也就是第二行左乘\(R_2\)加到第一行去。我们惊喜地发现，由于第二块行全为\(\bm{0}\)，所以\textbf{这一步实际上没有任何干扰！}
+
+    如果用矩阵来计算，我们可以令
+    \[
+        S=\begin{pmatrix}I_r&-R_2\\0&I_{n-r}\end{pmatrix},
+        \qquad
+        S^{-1}=\begin{pmatrix}I_r&R_2\\0&I_{n-r}\end{pmatrix}.
+    \]
+    直接计算：
+    \[
+        R'S=\begin{pmatrix}I_r&R_2\\0&0\end{pmatrix}
+        \begin{pmatrix}I_r&-R_2\\0&I\end{pmatrix}
+        =\begin{pmatrix}I_r&0\\0&0\end{pmatrix}=D_r,
+    \]
+    故 \(S^{-1}R'S=D_r\)。于是
+    \[
+        A=PR'P^{-1}=PSD_rS^{-1}P^{-1}=(PS)D_r(PS)^{-1}.
+    \]
+    取 \(P'=PS\) 即可。
+\end{proof}
+
+最后一步左乘 \(S^{-1}\)、右乘 \(S\)，两者互逆。它不是相抵（相抵允许两端独立换基），而是“两端用同一组基”的变换。这正是本节要研究的相似。为什么最后能够有惊无险地没有引入任何扰动呢？我们接下来会研究这个问题。
+
+\subsubsection{相似与成对行列变换}
 
 \begin{Definition}[相似]\label{相似}
     设 \(A,B\) 同型。若存在可逆矩阵 \(U\) 使
@@ -498,9 +469,37 @@
 
 同样，\(\overset{s}{\sim}\) 满足自反、对称、传递三性质。
 
-\begin{Property}
-    \(A\overset{s}{\sim}B \Rightarrow \det A=\det B\)。
-\end{Property}
+类比相抵，我们同样可以把相似拆成这些基本操作：
+\begin{Definition}[初等相似变换]
+    把“左乘 \(E\)、右乘 \(E^{-1}\)”拆成三种基本操作：
+    \begin{itemize}
+        \item \(\mathcal T^\lambda_{ij}\)：第 \(j\) 行加第 \(i\) 行的 \(\lambda\) 倍，同时第 \(i\) 列减第 \(j\) 列的 \(\lambda\) 倍；
+        \item \(\mathcal T_{ij}\)：交换第 \(i,j\) 行，同时交换第 \(i,j\) 列；
+        \item \(\mathcal T^\mu_i\)：第 \(i\) 行乘 \(\mu\neq0\)，同时第 \(i\) 列乘 \(1/\mu\)。
+    \end{itemize}
+    用矩阵写，就是 \(A\mapsto EAE^{-1}\)，其中 \(E\) 是相应的初等矩阵。
+\end{Definition}
+
+\begin{Proposition}\label{成对变换生成相似}
+    可逆矩阵 \(P\) 是初等矩阵之积，因此上述 \(\mathcal T\) 生成全部相似变换。
+\end{Proposition}
+\begin{proof}
+    由第四章\hyperref[可逆矩阵的初等分解]{Proposition~\ref{可逆矩阵的初等分解}}，\(P=E_1\cdots E_k\)。于是
+    \[
+        P^{-1}AP=E_k^{-1}\cdots E_1^{-1}AE_1\cdots E_k,
+    \]
+    每一步都是 \(E^{-1}(\cdot)E\)，即一个 \(\mathcal T\)。
+\end{proof}
+
+
+5.2.1 的 \(S^{-1}R'S\) 就是一个成对的分块行列变换；把 \(S\) 拆成初等矩阵，就得到一串 \(\mathcal T\)。
+
+\begin{Remark}
+    \(\mathcal T\) 在第四章也用作初等变换的泛指；本节带下标的 \(\mathcal T^\lambda_{ij},\mathcal T_{ij},\mathcal T^\mu_i\) 专指三种成对变换。为避免与第二章的对换 \(\mathcal P_{ij}\) 冲突，本节不用 \(\mathcal P\)。
+\end{Remark}
+
+\subsubsection{相似的良好性质：行列式与迹}
+
 
 \begin{Property}
     若 \(A\overset{s}{\sim}B\) 且 \(A^{-1}\) 存在，则 \(B^{-1}\) 存在，且
@@ -508,6 +507,15 @@
         A^{-1}\overset{s}{\sim}B^{-1}.
     \]
 \end{Property}
+证明即套用定义并两边取逆。
+
+\begin{Property}\label{取幂保持相似}
+    设 \(A,B\in M_n(\K)\)，\(A\overset{s}{\sim}B\)。则对任意正整数 \(m \in \N\)，
+    \[
+        A^m\overset{s}{\sim}B^m.
+    \]
+\end{Property}
+证明即套用定义。
 
 \begin{Property}
     设 \(A,B\in M_n(\K)\)，\(A\overset{s}{\sim}B\)。则对任意多项式 \(f\)，
@@ -515,6 +523,46 @@
         f(A)\overset{s}{\sim}f(B).
     \]
 \end{Property}
+\begin{proof}
+    由定义，有\(A=P^{-1}BP\)，并且由\hyperref[取幂保持相似]{Property~\ref{取幂保持相似}}可得任意次单项式\(kA^m=P^{-1}(kB^m)P\)。
+
+    接下来即证任意两单项式的和仍保持相似即可。
+    设\(f_1, f_2\)为两单项式，并且有
+    \[
+        f_1(A)=P^{-1}f_1(B)P,\quad f_2(A)=P^{-1}f_2(B)P
+    \]
+    两式相加并由分配律立刻可以得到
+    \[
+        f_1(A)+f_2(A)=P^{-1}f_1(B)P + P^{-1}f_2(B)P=(P^{-1}f_1(B) + P^{-1}f_2(B))P=P^{-1}(f_1(B) + f_2(B))P
+    \]
+\end{proof}
+
+\begin{Corollary}
+    特别地，当\(A\overset{s}{\sim}B\)时，取多项式\(f(A) = (\lambda I_n - A)^m\)，其中\(\lambda \in \K,  m \in \N \)，有可逆矩阵\(P\)，使
+    \[
+        (\lambda I_n - A)^m = P^{-1}(\lambda I_n - B)^mP.
+    \]
+    
+    以及，相似本身也是相抵，也就是说我们也有
+    \[
+        \rank (\lambda I_n - A)^m = \rank (\lambda I_n - B)^m
+    \]
+
+    这也是判断是否相似的一个很好的判据，它几乎是充分的。
+\end{Corollary}
+
+\begin{Property}
+    若存在同一个可逆矩阵\(P\)，可以使得 \(A_0=P^{-1}AP\)，\(B_0=P^{-1}BP\)，则
+    \[
+        A_0B_0=P^{-1}ABP.
+    \]
+\end{Property}
+
+\begin{Property}
+    \(A\overset{s}{\sim}B \Rightarrow \det A=\det B\)。
+\end{Property}
+
+可以看到，似乎找到一个不变量来代表相似并不那么容易。行列式相等只是相似的必要条件，但并不充分。
 
 \begin{Definition}[迹]\label{迹}
     对 \(A\in M_n(\K)\)，定义
@@ -535,7 +583,7 @@
         \tr(AB)=\sum_{i=1}^{n}\sum_{j=1}^{m}A(i,j)B(j,i)
         =\sum_{j=1}^{m}\sum_{i=1}^{n}B(j,i)A(i,j)=\tr(BA).
     \]
-    由此可得循环置换不变性
+    由此推广，也可得循环置换不变性
     \[
         \tr(ABC)=\tr(BCA)=\tr(CAB).
     \]
@@ -559,257 +607,11 @@
     \]
 \end{proof}
 
-\subsection{相抵相似的若干应用}
+实际上，相似是一个非常严格的条件，不过也正因如此，它保留了很好的性质，例如矩阵自身的多项式并不影响相似关系等。那么我们是不是可以类比相似，寻找互相相似的矩阵之间比较简单并且唯一的形式的矩阵，也即标准形？
 
-\begin{Example}[]\label{AB减BA不等于I}
-    不存在 \(A,B\in M_n(\K)\) 使
-    \[
-        AB-BA=I_n.
-    \]
-\end{Example}
-\begin{proof}
-    若 \(AB-BA=I_n\)，则
-    \[
-        \tr(AB-BA)=\tr(I_n)=n,
-    \]
-    而由\hyperref[迹的循环性]{Property~\ref{迹的循环性}}与迹的线性性，
-    \[
-        \tr(AB-BA)=\tr(AB)-\tr(BA)=0,
-    \]
-    矛盾。故不存在这样的 \(A,B\)。
-\end{proof}
+\subsubsection{特征值与特征向量}
 
-\begin{Convention}[齐次方程组的记号]\label{齐次方程组记号}
-    \(E_A\) 表示齐次线性方程组 \(AX=0\)。
-\end{Convention}
-
-\begin{Definition}[行满秩、列满秩]\label{行满秩列满秩}
-    行（列）向量组线性无关的矩阵称为行（列）满秩矩阵。
-\end{Definition}
-
-\begin{Example}[]\label{秩的标准形}
-    秩为 \(r\) 的矩阵可化为如下标准形：
-    \[
-        \text{行满秩}\ \xrightarrow{\mathcal L}\ \begin{pmatrix}I_r&0\end{pmatrix},\qquad
-        \text{列满秩}\ \xrightarrow{\mathcal H}\ \begin{pmatrix}I_r\\0\end{pmatrix},\qquad
-        \text{一般}\ \xrightarrow{\mathcal T}\ \begin{pmatrix}I_r&0\\0&0\end{pmatrix},
-    \]
-    其中 \(\mathcal T\) 表示 \(\mathcal H,\mathcal L\) 的统称。
-\end{Example}
-
-\begin{Example}[]\label{矩阵的满秩分解}
-    任一非零矩阵可分解为列满秩矩阵与行满秩矩阵之积。
-\end{Example}
-\begin{proof}[证一]
-    设 \(A=(\beta_1,\dots,\beta_n)\in M_{s\times n}(\K)\)，\(\rank A=r\)。取 \(A\) 的列向量组的一个极大线性无关组 \(\beta_{i_1},\dots,\beta_{i_r}\)，令
-    \[
-        B=(\beta_{i_1},\dots,\beta_{i_r}).
-    \]
-    则 \(A\) 的每一列都可由 \(B\) 的列线性表出，故存在 \(C\in M_{r\times n}(\K)\) 使
-    \[
-        A=BC.
-    \]
-    又
-    \[
-        r=\rank A=\rank(BC)\le\rank C\le r,
-    \]
-    故 \(\rank C=r\)，即 \(C\) 行满秩；而 \(B\) 列满秩。得证。
-\end{proof}
-\begin{proof}[证二]
-    由\hyperref[相抵与初等变换]{Proposition~\ref{相抵与初等变换}}（相抵标准形），存在可逆矩阵 \(P,Q\) 使
-    \[
-        A=P\begin{pmatrix}I_r&0\\0&0\end{pmatrix}Q
-        =P\begin{pmatrix}I_r\\0\end{pmatrix}\begin{pmatrix}I_r&0\end{pmatrix}Q.
-    \]
-    其中 \(P\begin{pmatrix}I_r\\0\end{pmatrix}\) 列满秩，\(\begin{pmatrix}I_r&0\end{pmatrix}Q\) 行满秩。得证。
-\end{proof}
-
-\begin{Example}[]\label{解空间包含}
-    设 \(A,B\) 可连乘，且 \(B\) 有 \(n\) 列。则
-    \[
-        S_{E_B}\subseteq S_{E_{AB}}.
-    \]
-\end{Example}
-\begin{proof}
-    若 \(\eta\in S_{E_B}\)，即 \(B\eta=0\)，则 \(AB\eta=A0=0\)，故 \(\eta\in S_{E_{AB}}\)。
-\end{proof}
-
-\begin{Remark}
-    于是
-    \[
-        n-\rank B=\dim S_{E_B}\le\dim S_{E_{AB}}=n-\rank(AB),
-    \]
-    故 \(\rank(AB)\le\rank B\)。这是秩不等式的另一证法。
-\end{Remark}
-
-\begin{Example}[]\label{秩相等与解空间相等}
-    \[
-        \rank(AB)=\rank B \iff S_{E_{AB}}=S_{E_B}.
-    \]
-    （由 \(S_{E_B}\subseteq S_{E_{AB}}\)，两者维数相等即空间相等。）
-\end{Example}
-
-\begin{Example}[]\label{秩与转置乘积}
-    设 \(A\in M_{s\times n}(\R)\)，则
-    \[
-        \rank(A^TA)=\rank A.
-    \]
-\end{Example}
-\begin{proof}
-    利用 \(\R\) 上的性质：\(\forall\gamma\in\R^n\)，
-    \[
-        \gamma^T\gamma=0\Rightarrow\gamma=0.
-    \]
-    若 \(\beta\in S_{E_{A^TA}}\)，即 \(A^TA\beta=0\)，则
-    \[
-        \beta^TA^TA\beta=0
-        \Rightarrow(A\beta)^T(A\beta)=0
-        \Rightarrow A\beta=0,
-    \]
-    故 \(\beta\in S_{E_A}\)。反向包含 \(S_{E_A}\subseteq S_{E_{A^TA}}\) 显然。故 \(S_{E_{A^TA}}=S_{E_A}\)，从而
-    \[
-        n-\rank(A^TA)=n-\rank A,
-    \]
-    即 \(\rank(A^TA)=\rank A\)。
-\end{proof}
-
-\begin{Definition}[共轭转置]\label{共轭转置}
-    对 \(A\in M_{s\times n}(\C)\)，定义 \(A^\dagger\) 为
-    \[
-        A^\dagger(i,j)=\overline{A(j,i)}.
-    \]
-    它有如下性质：
-    \begin{enumerate}
-        \item \((A+B)^\dagger=A^\dagger+B^\dagger\)；
-        \item \((cA)^\dagger=\bar c A^\dagger\)；
-        \item \((AB)^\dagger=B^\dagger A^\dagger\)；
-        \item \((A^\dagger)^\dagger=A\)。
-    \end{enumerate}
-\end{Definition}
-
-\begin{Corollary}\label{共轭转置的秩}
-    \(\C\) 上任一矩阵 \(A\)，有
-    \[
-        \rank(A^\dagger A)=\rank A=\rank(AA^\dagger).
-    \]
-\end{Corollary}
-\begin{proof}
-    \(\C\) 上有重要性质：\(\forall\gamma\in{}^n\C\)，
-    \[
-        \gamma^\dagger\gamma=0\Rightarrow\gamma=0.
-    \]
-    若 \(\beta\in S_{E_{A^\dagger A}}\)，即 \(A^\dagger A\beta=0\)，则
-    \[
-        \beta^\dagger A^\dagger A\beta=0
-        \Rightarrow(A\beta)^\dagger(A\beta)=0
-        \Rightarrow A\beta=0,
-    \]
-    故 \(\beta\in S_{E_A}\)。反向包含 \(S_{E_A}\subseteq S_{E_{A^\dagger A}}\) 显然。故 \(S_{E_{A^\dagger A}}=S_{E_A}\)，从而
-    \[
-        n-\rank(A^\dagger A)=n-\rank A,
-    \]
-    即 \(\rank(A^\dagger A)=\rank A\)。对 \(A^\dagger\) 用同样的论证，得 \(\rank(AA^\dagger)=\rank A^\dagger=\rank A\)。
-\end{proof}
-
-\begin{Example}[Sylvester 不等式]\label{Sylvester不等式}
-    设 \(A\in M_{s\times n}(\K)\)，\(B\in M_{n\times t}(\K)\)，则
-    \[
-        \rank(AB)\ge\rank A+\rank B-n.
-    \]
-\end{Example}
-\begin{proof}[证一]
-    设 \(\rank A=r\)，由\hyperref[相抵与初等变换]{Proposition~\ref{相抵与初等变换}}，存在可逆矩阵 \(P,Q\) 使
-    \[
-        A=P\begin{pmatrix}I_r&0\\0&0\end{pmatrix}Q.
-    \]
-    于是
-    \[
-        AB=P\begin{pmatrix}I_r&0\\0&0\end{pmatrix}QB.
-    \]
-    记
-    \[
-        QB=\begin{pmatrix}H_1\\H_2\end{pmatrix},
-        \qquad H_1\in M_{r\times t}(\K),\ H_2\in M_{(n-r)\times t}(\K).
-    \]
-    则
-    \[
-        AB=P\begin{pmatrix}H_1\\0\end{pmatrix},
-    \]
-    故 \(\rank(AB)=\rank H_1\)。又
-    % TODO: 这里用到 \rank([[H_1],[H_2]]) \le \rank H_1+\rank H_2，需要引用或补证。
-    \[
-        \rank B=\rank(QB)=\rank\begin{pmatrix}H_1\\H_2\end{pmatrix}
-        \le\rank H_1+\rank H_2
-        \le\rank H_1+n-r.
-    \]
-    故
-    \[
-        \rank(AB)=\rank H_1\ge\rank B-(n-r)=\rank A+\rank B-n.
-    \]
-\end{proof}
-\begin{proof}[证二]
-    考虑块矩阵
-    \[
-        G=\begin{pmatrix}AB&A\\0&I_n\end{pmatrix},
-    \]
-    则 \(\rank G=\rank(AB)+n\)。经块行、列变换
-    \[
-        G\xrightarrow{\mathcal H,\mathcal L}\begin{pmatrix}0&A\\-B&I_n\end{pmatrix}.
-    \]
-    于是
-    \[
-        \rank(AB)+n=\rank G
-        =\rank\begin{pmatrix}0&A\\-B&I_n\end{pmatrix}
-        \ge\rank A+\rank B,
-    \]
-    故 \(\rank(AB)\ge\rank A+\rank B-n\)。
-    % TODO: 最后的 \rank([[0,A],[-B,I_n]]) \ge \rank A+\rank B 需要单独证明或引用已有命题。
-\end{proof}
-
-\begin{Example}[]\label{AB零与秩和}
-    设 \(A,B\in M_n(\K)\)，且 \(AB=0\)。若存在矩阵 \(C_1,C_2\) 使
-    \[
-        C_1A+C_2B=I_n
-    \]
-    或
-    \[
-        AC_1+BC_2=I_n,
-    \]
-    则
-    \[
-        \rank A+\rank B=n.
-    \]
-\end{Example}
-\begin{proof}
-    由 \(AB=0\) 及\hyperref[Sylvester不等式]{Example~\ref{Sylvester不等式}}，
-    \[
-        0=\rank(AB)\ge\rank A+\rank B-n,
-    \]
-    故 \(\rank A+\rank B\le n\)。
-
-    若 \(C_1A+C_2B=I_n\)，则 \(I_n\) 的行向量组可由 \(A,B\) 的行向量组表出，故
-    % TODO: 这里用到 \rank(X+Y)\le\rank X+\rank Y，需要引用或补证。
-    \[
-        n=\rank I_n=\rank(C_1A+C_2B)
-        \le\rank(C_1A)+\rank(C_2B)
-        \le\rank A+\rank B.
-    \]
-    于是 \(\rank A+\rank B=n\)。\(AC_1+BC_2=I_n\) 的情形同理。
-\end{proof}
-
-\begin{Example}[]\label{对合与幂等}
-    设 \(A\) 为 \(n\) 阶方阵，则
-    \[
-        \rank(A+I_n)+\rank(A-I_n)=n,
-        \quad \text{若 } A^2=I_n\ (\text{此时 } A \text{ 称为对合矩阵});
-    \]
-    \[
-        \rank A+\rank(A-I_n)=n,
-        \quad \text{若 } A^2=A\ (\text{此时 } A \text{ 称为幂等矩阵}).
-    \]
-\end{Example}
-
-\subsection{矩阵特征值与特征向量}
+对于标准形，一个自然的想法是上三角阵。因为相似首先保证了行列式相同，而行列式实际上是可以通过
 
 \begin{Convention}[对角块矩阵]\label{对角块矩阵}
     设 \(A_1,\dots,A_r\) 为 \(\K\) 上的方阵（\(\K\) 中元素视为 \(M_1(\K)\)）。符号 \(\diag(A_1,\dots,A_r)\) 表示对角线上依次为 \(A_1,\dots,A_r\)、其余块为 \(\bm0\) 的矩阵。特别地，若 \(A_1,\dots,A_r\) 的阶数不全为 1，则称 \(\diag(A_1,\dots,A_r)\) 为对角块矩阵（或准对角矩阵）。
@@ -836,11 +638,11 @@
 \[
     (A-\lambda_iI_n)\beta_i=\bm0.
 \]
-若把 \(\lambda_i\) 看作变元，则要求
+若把 \(\lambda_i\) 看作变元，则要求对应的线性方程组有非零解，也就是说
 \[
     |A-\lambda_iI_n|=0.
 \]
-这给出了求 \(\lambda_i\) 的一种方法；对应的线性方程组有非零解。
+这给出了求 \(\lambda_i\) 的一种方法。
 
 从而 \(A\in M_n(\K)\) 在 \(\K\) 中可对角化 \(\iff\) 存在 \(\lambda_1,\dots,\lambda_n\in\K\) 与线性无关的 \(\beta_1,\dots,\beta_n\in{}^n\K\)，使
 \[
@@ -921,7 +723,9 @@
     设 \(A\in M_n(\K)\)，定义函数 \(f:\K\to\K\)，\(\mu\mapsto|\mu I_n-A|\)。则 \(\lambda\) 为 \(A\) 在 \(\K\) 中的特征值 \(\iff f(\lambda)=0\)（由\hyperref[特征值的行列式判据]{Example~\ref{特征值的行列式判据}}）。
 \end{Example}
 
-\subsection{特征多项式}
+
+\subsubsection{多项式函数与特征多项式}
+
 
 \begin{Definition}[多项式函数]\label{多项式函数}
     设 \(\K\) 上以 \(\lambda\) 为变元，函数由
@@ -952,7 +756,7 @@
         V_{n+1}=(\mu_i^j)_{0\le i,j\le n}.
     \]
     因 \(\mu_0,\dots,\mu_n\) 互异，
-    % TODO: Vandermonde 行列式 \det V_{n+1}=\prod_{i<j}(\mu_j-\mu_i) 在第二章未出现，需要补证或引用。
+    % 参见第二章“行列式的重要例子：Vandermonde行列式”小节中的范德蒙德行列式公式。
     \[
         \det V_{n+1}=\prod_{0\le i<j\le n}(\mu_j-\mu_i)\neq0,
     \]
@@ -968,7 +772,7 @@
 \end{Corollary}
 
 \begin{Remark}
-    本课程把多项式与多项式函数混为一谈（时间所限）。上面的 Proposition 是这个混用的补丁：在无限域上，多项式函数恒为零 \(\iff\) 形式多项式的系数全为零，故“两个多项式相等”与“同次项系数相等”一致，等号是良定义的。若 \(\K\) 是有限域，则不一定成立，例如 \(\K=\Z_2=\{0,1\}\)（\(1+1=0\)）时，\(p(\lambda)=\lambda^2+\lambda\) 满足 \(p(0)=p(1)=0\)，即 \(p\) 作为函数恒为零，但 \(p\neq0\)。
+    这里把多项式与多项式函数混为一谈。上面的 Proposition 是这个混用的补丁：在无限域上，多项式函数恒为零 \(\iff\) 形式多项式的系数全为零，故“两个多项式相等”与“同次项系数相等”一致，等号是良定义的。若 \(\K\) 是有限域，则不一定成立，例如 \(\K=\Z_2=\{0,1\}\)（\(1+1=0\)）时，\(p(\lambda)=\lambda^2+\lambda\) 满足 \(p(0)=p(1)=0\)，即 \(p\) 作为函数恒为零，但 \(p\neq0\)。
 \end{Remark}
 
 \begin{Question}
@@ -1152,7 +956,9 @@
     \]
 \end{proof}
 
-\subsection{矩阵可对角化条件}
+
+\subsubsection{可对角化条件}
+
 
 \begin{Example}[]\label{可对角化判据}
     设 \(A\in M_n(\K)\)。\(A\) 在 \(\K\) 中可对角化 \(\iff\) \(A\) 在 \(\K\) 中有 \(n\) 个线性无关的特征向量。等价地，把 \(A\) 的各个特征子空间的基拼起来，恰为 \({}^n\K\) 的一组基。
@@ -1192,7 +998,7 @@
         \end{pmatrix}.
     \]
     因 \(\lambda_1,\dots,\lambda_r\) 互异，
-    % TODO: 这里再次用到 Vandermonde 行列式 \det V=\prod_{i<j}(\lambda_j-\lambda_i)，第二章未出现，需要补证或引用。
+    % 参见第二章“行列式的重要例子：Vandermonde行列式”小节中的范德蒙德行列式公式。
     \[
         \det V=\prod_{1\le i<j\le r}(\lambda_j-\lambda_i)\neq0,
     \]
@@ -1287,6 +1093,55 @@
     对 \(\lambda\notin\Lambda\)，\(V_\lambda(A)=\{\bm0\}\)，即 \(\dim(V_\lambda(A))=0\)。故 \(\Omega\) 中除 \(\Lambda\) 外的项不影响和；由\hyperref[可对角化的维数和]{Proposition~\ref{可对角化的维数和}}即得。
 \end{proof}
 
+
+\subsubsection{可对角化情形的划分}
+
+\begin{Theorem}\label{可对角化情形的划分}
+    设 \(A,B\in M_n(\K)\) 均在 \(\K\) 上可对角化。则
+    \[
+        A\overset{s}{\sim}B \iff |\lambda I_n-A|=|\lambda I_n-B|.
+    \]
+\end{Theorem}
+\begin{proof}
+    \(\Rightarrow\)：相似矩阵有相同的特征多项式（见\hyperref[相似矩阵的特征多项式]{Example~\ref{相似矩阵的特征多项式}}）。
+
+    \(\Leftarrow\)：设两特征多项式相同。两者都可对角化，故存在可逆 \(P,Q\)，使
+    \[
+        P^{-1}AP=\diag(\lambda_1,\dots,\lambda_n),\qquad
+        Q^{-1}BQ=\diag(\mu_1,\dots,\mu_n).
+    \]
+    相同的特征多项式给出相同的特征值及重数，故两组对角元只差一个排列；用置换矩阵把其中一个变成另一个。于是 \(A\overset{s}{\sim}B\)。
+\end{proof}
+\begin{Remark}
+    这不是一般分类；特征多项式对不可对角化矩阵不充分。例如
+    \[
+        I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+        J_2=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+    \]
+    的特征多项式同为 \((\lambda-1)^2\)，但 \(I_2\) 可对角化、\(J_2\) 不可，故不相似。一般情形见 5.2.9 与新章。
+\end{Remark}
+
+\subsubsection{应用}
+
+
+\begin{Example}[]\label{AB减BA不等于I}
+    不存在 \(A,B\in M_n(\K)\) 使
+    \[
+        AB-BA=I_n.
+    \]
+\end{Example}
+\begin{proof}
+    若 \(AB-BA=I_n\)，则
+    \[
+        \tr(AB-BA)=\tr(I_n)=n,
+    \]
+    而由\hyperref[迹的循环性]{Property~\ref{迹的循环性}}与迹的线性性，
+    \[
+        \tr(AB-BA)=\tr(AB)-\tr(BA)=0,
+    \]
+    矛盾。故不存在这样的 \(A,B\)。
+\end{proof}
+
 \begin{Example}[]\label{幂等矩阵可对角化}
     设 \(A\in M_n(\K)\)，且 \(A^2=A\)。则 \(A\) 在 \(\K\) 中可对角化。
 \end{Example}
@@ -1311,3 +1166,143 @@
     \]
     由\hyperref[可对角化的更大集合]{Corollary~\ref{可对角化的更大集合}}（取 \(\Omega=\{0,1\}\supset\Lambda\)），\(A\) 在 \(\K\) 中可对角化。
 \end{proof}
+
+\begin{Remark}[幂等分解]\label{幂等分解}
+    设 \(A^2=A\)。对任意 \(x\)，有
+    \[
+        x=Ax+(I-A)x,
+    \]
+    且 \(Ax\) 在 \(1\)-特征子空间中，\((I-A)x\) 在 \(0\)-特征子空间中。故两个特征子空间张满全空间，\(A\) 可对角化。这个分解其实是插值多项式 \(L_1(t)=t\)、\(L_0(t)=1-t\) 的作用；一般矩阵的 \(f(A)\)、零化多项式，留到新章。
+\end{Remark}
+
+\subsubsection{若尔当块的变换}
+
+前面的 5.2.6、5.2.7 只解决了可对角化的情形。不能对角化时，对角形不存在；但可以把矩阵化到“尽量接近对角”的形式。本小节只讲存在性；唯一性与多项式解释留到新章。
+
+\begin{Theorem}[若尔当标准形，存在性]\label{若尔当标准形存在}
+    设 \(A\in M_n(\C)\)。则存在可逆 \(P\)，使
+    \[
+        P^{-1}AP=\diag(J_{k_1}(\lambda_1),\dots,J_{k_s}(\lambda_s)),
+    \]
+    其中
+    \[
+        J_k(\lambda)=
+        \begin{pmatrix}
+        \lambda&1&&\\
+        &\ddots&\ddots&\\
+        &&\ddots&1\\
+        &&&\lambda
+        \end{pmatrix}_{k\times k}.
+    \]
+\end{Theorem}
+\begin{proof}
+    分三步。
+
+    \textbf{第一步：上三角化。} 对 \(n\) 归纳。\(n=1\) 显然。设 \(n>1\)。由代数基本定理，\(A\) 有特征值 \(\lambda\) 与特征向量 \(v\)。把 \(v\) 扩充为 \(\C^n\) 的一组基，则 \(A\) 在这组基下为
+    \[
+        \begin{pmatrix}\lambda&\alpha\\0&A_1\end{pmatrix}.
+    \]
+    由归纳假设，存在可逆 \(S_1\) 使 \(S_1^{-1}A_1S_1\) 为上三角。于是
+    \[
+        \begin{pmatrix}1&0\\0&S_1\end{pmatrix}^{-1}
+        \begin{pmatrix}\lambda&\alpha\\0&A_1\end{pmatrix}
+        \begin{pmatrix}1&0\\0&S_1\end{pmatrix}
+        =
+        \begin{pmatrix}\lambda&\alpha S_1\\0&S_1^{-1}A_1S_1\end{pmatrix}
+    \]
+    为上三角。
+
+    \textbf{第二步：按特征值分块。} 把相同特征值调到相邻列。对不同特征值之间的元素 \(a_{ik}\)（\(i\) 在左块、\(k\) 在右块），用
+    \[
+        \mathcal T^\lambda_{k,i}:\quad
+        r_i\leftarrow r_i+\lambda r_k,\qquad
+        c_k\leftarrow c_k-\lambda c_i,
+    \]
+    其中
+    \[
+        \lambda=\frac{a_{ik}}{a_{ii}-a_{kk}}.
+    \]
+    它把 \(a_{ik}\) 变为 \(0\)，且不动两个对角块。按“下一行从左到右，再上一行”的顺序消去，最后得到分块对角，每个块只有一个特征值。
+
+    例如
+    \[
+        A=\begin{pmatrix}
+        5&0&2&4&7\\
+        0&5&2&0&3\\
+        0&0&5&9&4\\
+        0&0&0&3&0\\
+        0&0&0&0&3
+        \end{pmatrix}
+    \]
+    的 \(5\) 块与 \(3\) 块，依次用
+    \[
+        \mathcal T^{9/2}_{43},\ 
+        \mathcal T^{2}_{53},\ 
+        \mathcal T^{-9/2}_{42},\ 
+        \mathcal T^{-1/2}_{52},\ 
+        \mathcal T^{-5/2}_{41},\ 
+        \mathcal T^{3/2}_{51}
+    \]
+    （每步 \(\lambda\) 取当前 \(a_{ik}/(5-3)\)），得到
+    \[
+        \diag\left(
+        \begin{pmatrix}5&0&2\\0&5&2\\0&0&5\end{pmatrix},
+        3I_2\right).
+    \]
+
+    \textbf{第三步：块内算法。} 设块 \(B\) 的对角元全为 \(\lambda_0\)。令 \(M=(\lambda_0+1)I-B\)，则 \(M\) 对角元全为 \(1\)。对 \(M\) 逐行：
+    \begin{enumerate}
+        \item 当前行对角元后第一个非零元，用成对缩放归一化为 \(1\)；
+        \item 用 \(\mathcal T^{a}_{k,j}\)（\(a\) 为当前 \((i,k)\)）清掉该行后面的非零元；
+        \item 把该行唯一剩下的非零元挪到超对角线；交换行列若产生 \((r,i)\) 污染，用 \(\mathcal T^{-x}_{ij}\) 修回上三角；
+        \item 从上往下处理下一行。
+    \end{enumerate}
+    例如对全 \(5\) 的
+    \[
+        A=\begin{pmatrix}
+        5&9&2&4&7\\
+        0&5&7&0&3\\
+        0&0&5&9&4\\
+        0&0&0&5&0\\
+        0&0&0&0&5
+        \end{pmatrix},
+    \]
+    取 \(M=6I-A\)，按上述步骤得到
+    \[
+        M_1=\begin{pmatrix}
+        1&1&-2&-4&-7\\
+        0&1&63&0&27\\
+        0&0&1&-9&-4\\
+        0&0&0&1&0\\
+        0&0&0&0&1
+        \end{pmatrix},\qquad
+        M_3=\begin{pmatrix}
+        1&1&0&0&0\\
+        0&1&1&18&35\\
+        0&0&1&-567&-252\\
+        0&0&0&1&0\\
+        0&0&0&0&1
+        \end{pmatrix},
+    \]
+    \[
+        M_6=\begin{pmatrix}
+        1&1&0&0&0\\
+        0&1&1&0&0\\
+        0&0&1&1&0\\
+        0&0&0&1&0\\
+        0&0&0&0&1
+        \end{pmatrix}
+        =I+E_{1,2}+E_{2,3}+E_{3,4}.
+    \]
+    故
+    \[
+        A\sim 6I-M_6=5I-(E_{1,2}+E_{2,3}+E_{3,4}),
+    \]
+    即 \(\diag(J_4(5),J_1(5))\)（超对角符号可由相似翻转）。
+\end{proof}
+\begin{Remark}
+    上三角化的归纳思路在第六章实 Schur 还会反复使用。
+\end{Remark}
+\begin{Remark}
+    唯一性、最小多项式、不变因子、一般 \(f(A)\) 的应用，留到新章。
+\end{Remark}

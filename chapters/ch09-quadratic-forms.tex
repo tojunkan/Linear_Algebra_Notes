@@ -1,0 +1,711 @@
+% chapters/ch09-quadratic-forms.tex
+
+\newpage
+
+\section{二次型}
+
+\subsection{双线性函数与二次型}
+
+\begin{Example}[]
+    设 \(V\) 为 \(\K\) 上线性空间。\(V\) 上的一元函数构成 \(\K^V\)，其中一元线性函数构成 \(V^*\)（\(V\) 的对偶空间），且
+    \[
+        \dim V^*=\dim V.
+    \]
+\end{Example}
+
+\begin{Example}[]
+    设 \(V\) 为 \(\K\) 上线性空间。\(V\) 上的二元函数构成 \(\K^{V^2}\)，其中 \(V^2=V\times V\)；二元线性函数构成 \((V^2)^*\)，且
+    \[
+        \dim(V^2)^*=\dim(V^2)=2\dim V.
+    \]
+\end{Example}
+
+\begin{Definition}[双线性函数]
+    设 \(f\) 为 \(V^2\) 上的 \(\K\) 值函数。若 \(\forall u,v,w\in V\)，\(k\in\K\)，\(f\) 满足
+    \[
+        f(u+v,w)=f(u,w)+f(v,w),\qquad
+        f(u,v+w)=f(u,v)+f(u,w),
+    \]
+    \[
+        f(ku,v)=kf(u,v)=f(u,kv),
+    \]
+    则称 \(f\) 为 \(V^2\) 上的双线性函数；它是 \(V\) 上特殊的二元函数。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(f\) 为 \(V^2\) 上的线性函数（二元线性函数），则
+    \[
+        f(u+v,w)
+        =f(u+v,w+\bm0)
+        =f\bigl((u,w)+(v,\bm0)\bigr)
+        =f(u,w)+f(v,\bm0).
+    \]
+\end{Example}
+
+\begin{Example}[双线性与线性的本质不同]
+    \(\forall v\in V\) 及 \(V^2\) 上任意双线性函数 \(f\)，有
+    \[
+        f(v,\bm0)=0=f(\bm0,v).
+    \]
+    若 \(\bm0\neq v\in V\)，则存在 \(V^2\) 上的线性函数 \(g\)，使
+    \[
+        g(v,\bm0)\neq0\quad\text{且}\quad g(\bm0,v)\neq0.
+    \]
+\end{Example}
+\begin{proof}
+    先看双线性情形。由双线性，
+    \[
+        f(v,\bm0)=f(v,\bm0+\bm0)=f(v,\bm0)+f(v,\bm0),
+    \]
+    故 \(f(v,\bm0)=0\)；同理
+    \[
+        f(\bm0,v)=f(\bm0+\bm0,v)=f(\bm0,v)+f(\bm0,v),
+    \]
+    故 \(f(\bm0,v)=0\)。
+
+    再设 \(\bm0\neq v\in V\)。取 \(\varphi\in V^*\) 使 \(\varphi(v)\neq0\)：把 \(v\) 扩充为 \(V\) 的一组基，取对偶基中在 \(v\) 上取值为 \(1\) 的元素即可。定义
+    \[
+        g:V^2\to\K,\qquad g(x,y)=\varphi(x)+\varphi(y).
+    \]
+    则 \(g\) 为 \(V^2\) 上的线性函数（加法与数乘逐分量验证），且
+    \[
+        g(v,\bm0)=\varphi(v)+0=\varphi(v)\neq0,\qquad
+        g(\bm0,v)=0+\varphi(v)=\varphi(v)\neq0.
+    \]
+    故 \(g(v,\bm0)\neq0\) 且 \(g(\bm0,v)\neq0\)，即双线性函数与 \(V^2\) 上的线性函数有本质不同。
+\end{proof}
+
+\begin{Example}[]
+    \(f\) 为 \(V^2\) 上的双线性函数 \(\iff\) \(\forall u,v,w\in V\)，\(k,l\in\K\)，有
+    \begin{enumerate}
+        \item \(f(ku+lv,w)=kf(u,w)+lf(v,w)\)；
+        \item \(f(u,kv+lw)=kf(u,v)+lf(u,w)\)。
+    \end{enumerate}
+    % TODO: 证明。条件 (1)(2) 即偏映射 \(u\mapsto f(u,w)\)、\(w\mapsto f(u,v)\) 的线性性，见\hyperref[线性映射的线性组合判据]{Example~\ref{线性映射的线性组合判据}}。
+\end{Example}
+
+\begin{Example}[]
+    设 \(f\) 为 \(V^2\) 上的双线性函数，则任取 \(v_i,w_j\in V\)，\(k_i,l_j\in\K\)（\(i,j=1,\dots,n\)），有
+    \[
+        f\left(\sum_{i=1}^n k_i v_i,\sum_{j=1}^n l_j w_j\right)
+        =\sum_{i=1}^n\sum_{j=1}^n k_i l_j f(v_i,w_j).
+    \]
+\end{Example}
+
+\begin{Corollary}
+    若上式中 \(v_i,w_j\) 均取 \(V\) 的一组基，则函数 \(f\) 由这些值确定。
+\end{Corollary}
+
+\begin{Example}[]
+    设 \(\mathbb{B}\) 为 \(V^2\) 上的双线性函数（bilinear），\(\Phi=(\alpha_1,\dots,\alpha_n)\) 为 \(V\) 上的有序基。又
+    \[
+        v=\sum_{i=1}^n x_i\alpha_i=\Phi X_\Phi,\qquad
+        w=\sum_{j=1}^n y_j\alpha_j=\Phi Y_\Phi
+    \]
+    为 \(V\) 中任意两向量。若令
+    \[
+        B=(b_{ij})_{n\times n}\in M_n(\K),\qquad
+        b_{ij}=\mathbb{B}(\alpha_i,\alpha_j),
+    \]
+    则有
+    \[
+        \mathbb{B}(v,w)=X_\Phi^T B Y_\Phi.
+    \]
+\end{Example}
+\begin{proof}
+    由定义，
+    \[
+        \mathbb{B}(v,w)
+        =\mathbb{B}(\Phi X_\Phi,\Phi Y_\Phi)
+        =\sum_{i=1}^n\sum_{j=1}^n x_i y_j\,\mathbb{B}(\alpha_i,\alpha_j)
+        =X_\Phi^T B Y_\Phi.
+    \]
+\end{proof}
+
+\begin{Definition}[二次齐次函数]
+    设 \(\mathbb{B}\) 为 \(V^2\) 上的双线性函数。\(V\) 上由
+    \[
+        \mathbb{B}(v)=\mathbb{B}(v,v)
+    \]
+    定义的函数（左边一元、右边二元）称为从属 \(\mathbb{B}\) 的二次齐次函数。
+\end{Definition}
+
+\begin{Remark}
+    类比高等数学，将数域上的情形推广至线性空间上。
+\end{Remark}
+
+\begin{Definition}[二次型]
+    设 \(V\) 为 \(\K\) 上 \(n\) 维线性空间，\(\mathbb{B}\) 为 \(V^2\) 上的双线性函数。对 \(V\) 之任一有序基 \(\Phi\)，定义 \(\K^n\) 上的函数
+    \[
+        \mathbb{B}_\Phi:\quad \forall x\in\K^n,\quad \mathbb{B}_\Phi(x)=\mathbb{B}(\Phi x,\Phi x),
+    \]
+    称为 \(\K^n\) 上从属 \(\mathbb{B}\) 的二次型。从属同一 \(\mathbb{B}\) 的二次型称为等价二次型。
+\end{Definition}
+
+\begin{Example}[]
+    \(\K^n\) 上的二次型 \(Q_1,Q_2\)（quadratic）等价 \(\iff\) 存在可逆矩阵 \(C\in M_n(\K)\)，使
+    \[
+        \forall Y\in\K^n,\qquad Q_1(CY)=Q_2(Y).
+    \]
+\end{Example}
+\begin{proof}
+    若 \(Q_1,Q_2\) 等价，由定义可取 \(V\) 中两个有序基 \(\Phi,\Psi\) 与 \(V\) 上的双线性函数 \(\mathbb{B}\)，使
+    \[
+        Q_1=\mathbb{B}_\Phi,\qquad Q_2=\mathbb{B}_\Psi,
+    \]
+    且有 \(\Psi=\Phi T_{\Psi\Phi}\)。令 \(C=T_{\Psi\Phi}\)，则 \(C\) 可逆。于是 \(\forall Y\in\K^n\)，
+    \[
+        \begin{aligned}
+            Q_1(CY)
+            &=\mathbb{B}_\Phi(CY)
+            =\mathbb{B}\bigl(\Phi(CY),\Phi(CY)\bigr)\\
+            &=\mathbb{B}\bigl((\Phi T_{\Psi\Phi})Y,(\Phi T_{\Psi\Phi})Y\bigr)
+            =\mathbb{B}(\Psi Y,\Psi Y)
+            =\mathbb{B}_\Psi(Y)=Q_2(Y).
+        \end{aligned}
+    \]
+    反之，若 \(\forall Y\in\K^n\)，\(Q_1(CY)=Q_2(Y)\)。设 \(Q_1=\mathbb{B}_\Phi\)，则
+    \[
+        Q_2(Y)
+        =Q_1(CY)
+        =\mathbb{B}_\Phi(CY)
+        =\mathbb{B}\bigl(\Phi(CY),\Phi(CY)\bigr)
+        =\mathbb{B}\bigl((\Phi C)Y,(\Phi C)Y\bigr).
+    \]
+    令 \(\Psi=\Phi C\)。因 \(C\) 可逆，\(\Psi\) 亦为 \(V\) 的有序基，从而
+    \[
+        Q_2(Y)=\mathbb{B}(\Psi Y,\Psi Y)=\mathbb{B}_\Psi(Y),
+    \]
+    即 \(Q_2=\mathbb{B}_\Psi\)。故 \(Q_1=\mathbb{B}_\Phi\) 与 \(Q_2=\mathbb{B}_\Psi\) 从属同一 \(\mathbb{B}\)，即等价。
+\end{proof}
+
+由此可知，两二次型等价只由其选取之基不同，两者只差“非退化线性替换”。
+
+\begin{Definition}[非退化线性替换]
+    设 \(X,Y\) 为 \(\K^n\) 上的向量，\(C\in M_n(\K)\) 且 \(C\) 可逆。关系式
+    \[
+        X=CY
+    \]
+    称为从 \(X\) 至 \(Y\) 的非退化线性替换。
+\end{Definition}
+
+\begin{Example}[]
+    二次型 \(Q_1,Q_2\) 等价 \(\iff\) 存在非退化线性替换 \(X=CY\)，使 \(Q_1(X)\) 化为 \(Q_2(Y)\)。
+\end{Example}
+
+\begin{Example}[]
+    设 \(Q\) 为 \(\K^n\) 上的二次型，则存在 \(B\in M_n(\K)\)，使
+    \[
+        Q(X)=X^T B X
+        =\sum_{i=1}^n b_{ii}x_i^2+\sum_{i<j}(b_{ij}+b_{ji})x_i x_j,
+        \qquad \forall X=(x_1,\dots,x_n)^T\in\K^n.
+    \]
+\end{Example}
+
+\begin{Definition}[二次齐次函数]
+    \(\K^n\) 上的函数 \(f\)，若其表达式形如
+    \[
+        f(x_1,\dots,x_n)
+        =\sum_{i=1}^n a_{ii}x_i^2+\sum_{i<j}a_{ij}x_i x_j,
+    \]
+    则称 \(f\) 为 \(\K\) 上 \(n\) 元二次齐次函数；其中的 \(a_{ii},a_{ij}\) 称为其系数。
+\end{Definition}
+
+\begin{Remark}
+    此处为函数，故需证“函数 \(f\equiv0\) \(\iff\) 系数全为零”；若是形式多项式，则无需证（由定义）。
+\end{Remark}
+
+\begin{Proposition}
+    若 \(n\) 元二次齐次函数 \(f\) 满足 \(f(X)\equiv0\)（\(\forall X\in\K^n\)），则其系数 \(a_{ii},a_{ij}\) 全为零。
+\end{Proposition}
+\begin{proof}
+    记系数为 \(a_{ii}\ (i=1,\dots,n)\)、\(a_{ij}\ (i<j)\)，共有
+    \[
+        N=n+\frac{n(n-1)}2=\frac{n(n+1)}2
+    \]
+    个未知量。
+
+    取 \(n\) 个两两互质且均大于 \(1\) 的整数 \(r_1,\dots,r_n\)（例如前 \(n\) 个素数）。考虑
+    \[
+        q_\ell\in\{r_i^2\ (1\le i\le n)\}\cup\{r_i r_j\ (1\le i<j\le n)\},
+    \]
+    共 \(N\) 个数。由两两互质可知它们两两不同：若 \(r_i r_j=r_k r_l\)，则 \(\{i,j\}=\{k,l\}\)；而 \(r_i^2=r_j r_k\) 也不可能（否则 \(r_i\) 与 \(r_j,r_k\) 有公因子）。故 \(q_1,\dots,q_N\) 互异。
+
+    对 \(k=0,1,\dots,N-1\)，取
+    \[
+        P_k=(r_1^k,r_2^k,\dots,r_n^k)\in\K^n.
+    \]
+    由 \(f\equiv0\)，有 \(f(P_k)=0\)。而
+    \[
+        f(P_k)
+        =\sum_{i=1}^n a_{ii}(r_i^2)^k
+        +\sum_{i<j}a_{ij}(r_i r_j)^k
+        =\sum_{\ell=1}^N c_\ell q_\ell^k,
+    \]
+    其中 \(c_\ell\) 为相应的系数 \(a_{ii}\) 或 \(a_{ij}\)。于是得到以 \(c_1,\dots,c_N\) 为未知量的齐次线性方程组
+    \[
+        \sum_{\ell=1}^N q_\ell^k\,c_\ell=0,
+        \qquad k=0,1,\dots,N-1.
+    \]
+    其系数矩阵为 Vandermonde 矩阵
+    \[
+        V=(q_\ell^k)_{0\le k\le N-1,\ 1\le\ell\le N},
+    \]
+    行列式
+    \[
+        |V|=\prod_{1\le \ell<m\le N}(q_m-q_\ell)\neq0.
+    \]
+    故方程组只有零解，即所有 \(a_{ii},a_{ij}\) 都为零。
+
+    反之，若系数全为零，则显然 \(f\equiv0\)。得证。
+\end{proof}
+
+\begin{Corollary}
+    设 \(f,g\) 为 \(\K\) 上 \(n\) 元二次齐次函数，则
+    \[
+        \forall X\in\K^n,\ f(X)=g(X)
+        \iff f,g\text{ 的系数对应相等}.
+    \]
+\end{Corollary}
+
+\begin{Corollary}
+    设 \(A,B\in M_n(\K)\)。若 \(\forall X\in\K^n\)，\(X^T A X=X^T B X\)，则
+    \[
+        A(i,j)+A(j,i)=B(i,j)+B(j,i),
+        \qquad i,j\in\{1,\dots,n\}.
+    \]
+\end{Corollary}
+
+\begin{Corollary}
+    设 \(Q\) 为 \(\K^n\) 上的二次型，则存在唯一的 \(n\) 阶对称矩阵 \(A\)，使
+    \[
+        Q(X)=X^T A X,\qquad \forall X\in\K^n.
+    \]
+\end{Corollary}
+
+\begin{Definition}
+    对任意 \(n\) 阶方阵 \(A\)，\(Q_A\) 为映射
+    \[
+        Q_A:\K^n\to\K,\qquad X\mapsto X^T A X.
+    \]
+\end{Definition}
+
+\subsection{二次型的性质}
+
+\begin{Proposition}
+    二次型 \(Q_A,Q_B\) 等价 \(\iff\) 存在可逆矩阵 \(C\)，使
+    \[
+        C^T A C=B.
+    \]
+\end{Proposition}
+\begin{proof}
+    \(Q_A\) 与 \(Q_B\) 等价 \(\iff\) \(\forall Y\in\K^n\)，\(Q_A(CY)=Q_B(Y)\)，而
+    \[
+        Q_A(CY)=(CY)^T A(CY)
+        =Y^T(C^T A C)Y
+        =Y^T B Y.
+    \]
+    由上一页 Corollary 3（对称矩阵由二次型唯一确定），即得 \(C^TAC=B\)。故命题成立。
+\end{proof}
+
+\begin{Definition}[合同]
+    设 \(A,B\) 为 \(\K\) 上同阶矩阵。若存在 \(C\in M_n(\K)\) 且 \(C\) 可逆，使
+    \[
+        C^T A C=B,
+    \]
+    则称 \(A\) 在 \(\K\) 中合同于 \(B\)，记为 \(A\overset{h}{\sim}B\)。
+\end{Definition}
+
+\begin{Remark}
+    此处“在 \(\K\) 中合同”以及合同关系的等价类、所用矩阵所在域，待进一步说明。
+\end{Remark}
+
+\begin{Example}[]
+    设
+    \[
+        D=\diag(d_1,\dots,d_n),\qquad
+        \tilde D=\diag(d_{\sigma(1)},\dots,d_{\sigma(n)}),
+    \]
+    其中 \(\sigma\) 为 \(\{1,\dots,n\}\) 的一个全排列。则
+    \[
+        D\overset{h}{\sim}\tilde D.
+    \]
+\end{Example}
+\begin{proof}
+    \(\sigma\) 为全排列，即给出了 \(\{1,\dots,n\}\to\{1,\dots,n\}\) 的一个双射（见\hyperref[排列的映射视角]{Remark~\ref{排列的映射视角}}）。令
+    \[
+        x_{\sigma(k)}=y_k\qquad(k=1,\dots,n),
+    \]
+    它定义了一个非退化线性替换 \(X=CY\)（因为可由任意 \(Y\) 反解出对应的 \(X\)）。于是
+    \[
+        Q_D(CY)
+        =\sum_{j=1}^n d_j x_j^2
+        =\sum_{k=1}^n d_{\sigma(k)}x_{\sigma(k)}^2
+        =\sum_{k=1}^n d_{\sigma(k)}y_k^2
+        =Q_{\tilde D}(Y).
+    \]
+    故 \(Q_D\) 与 \(Q_{\tilde D}\) 等价，即 \(D\overset{h}{\sim}\tilde D\)。
+\end{proof}
+
+\begin{Example}[]\label{交叉项的合同标准形}
+    设 \(Q_A(X)=x_i x_j\)（\(i\neq j\)），则
+    \[
+        A\overset{h}{\sim}E_{ii}-E_{jj}.
+    \]
+\end{Example}
+\begin{proof}
+    令 \(B=E_{ii}-E_{jj}\)，则 \(Q_B(X)=x_i^2-x_j^2\)。即证 \(Q_A\) 与 \(Q_B\) 等价。
+
+    考虑变量替换
+    \[
+        \begin{cases}
+            x_i=y_i-y_j,\\
+            x_j=y_i+y_j,\\
+            x_k=y_k & (k\neq i,j).
+        \end{cases}
+    \]
+    它定义了非退化线性替换 \(X=CY\)（\(C\) 可逆）。此时
+    \[
+        Q_A(CY)=x_i x_j=(y_i-y_j)(y_i+y_j)=y_i^2-y_j^2=Q_B(Y).
+    \]
+    故 \(A\overset{h}{\sim}B=E_{ii}-E_{jj}\)。
+\end{proof}
+
+\begin{Definition}[标准形]
+    若 \(Q_A\) 与 \(Q_B\) 等价，而 \(B\) 为对角矩阵，则称 \(Q_B\) 为 \(Q_A\) 之标准形。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(A\overset{h}{\sim}B\)，可逆矩阵 \(C\) 满足 \(C^TAC=B\)。则存在初等矩阵 \(P_1,\dots,P_k\)，使
+    \[
+        P_k^T\cdots P_2^T P_1^T A P_1 P_2\cdots P_k=B.
+    \]
+\end{Example}
+\begin{proof}
+    \(C\) 可逆，由\hyperref[可逆矩阵的初等分解]{Proposition~\ref{可逆矩阵的初等分解}} 知 \(C\) 可分解为若干初等矩阵之积，记
+    \[
+        C=P_1P_2\cdots P_k.
+    \]
+    则
+    \[
+        C^TAC=(P_1P_2\cdots P_k)^T A(P_1P_2\cdots P_k)
+        =P_k^T\cdots P_1^T A P_1\cdots P_k.
+    \]
+\end{proof}
+\begin{Remark}
+    此处矩阵乘法有顺序要求：\(C=P_1P_2\cdots P_k\)，而 \(C^T=P_k^T\cdots P_1^T\)。
+\end{Remark}
+
+\begin{Definition}[偶对初等变换]
+    对任意初等矩阵 \(P\)，对应初等变换为 \(\mathcal T\)，定义偶对初等变换 \(\mathcal D_P\) 为
+    \[
+        \mathcal D_P=L_{P^T}\circ R_P
+    \]
+    （\(L\) 为左乘变换，\(R\) 为右乘变换，见\hyperref[左乘右乘变换]{Definition~\ref{左乘右乘变换}}），或记为 \(\mathcal D\)。
+\end{Definition}
+
+\begin{Remark}
+    其他资料多将此称为“成对初等变换”。
+\end{Remark}
+
+\begin{Example}[]
+    设 \(A\in M_n(\K)\) 为对称矩阵，则 \(\mathcal D(A)\) 仍为对称矩阵。
+\end{Example}
+
+\begin{Convention}
+    当 \(\mathcal T\) 分别为一、二、三类初等变换时，有记号：
+    \[
+        \begin{cases}
+            \mathcal D_{ij}^\lambda=\mathcal H_{ij}^\lambda\mathcal L_{ij}^\lambda, & \text{即第 }i\text{ 行的 }\lambda\text{ 倍加到第 }j\text{ 行时，第 }i\text{ 列的 }\lambda\text{ 倍加到第 }j\text{ 列};\\[2pt]
+            \mathcal D_{ij}=\mathcal H_{ij}\mathcal L_{ij}, & \text{即交换 }i,j\text{ 两行时，交换 }i,j\text{ 两列};\\[2pt]
+            \mathcal D_i^\mu=\mathcal H_i^\mu\mathcal L_i^\mu, & \text{即第 }i\text{ 行变为其 }\mu\text{ 倍时，第 }i\text{ 列变为其 }\mu\text{ 倍}.
+        \end{cases}
+    \]
+\end{Convention}
+
+\begin{Proposition}
+    \(A\overset{h}{\sim}B\) \(\iff\) 存在有限个初等矩阵 \(P_1,\dots,P_r\)，使
+    \[
+        B=P_r^T\cdots P_1^T A P_1\cdots P_r,
+    \]
+    即 \(A\) 可经有限次偶对初等变换化为 \(B\)。
+\end{Proposition}
+
+要证\hyperref[偶对变换与二次型]{Proposition~\ref{偶对变换与二次型}}，我们先给出几个例子作为铺垫；其思想与\hyperref[行列秩相等]{Theorem~\ref{行列秩相等}}（行秩 = 列秩）的证明一脉相承。
+
+\begin{Convention}
+    对矩阵 \(A\)，若 \(A(1,1)\neq0\)，则称 \(A\) 为正则形矩阵（非通用）。
+\end{Convention}
+
+\begin{Example}[]
+    正则形对称矩阵 \(A\) 经有限次 \(\mathcal D\) 变换，可得形如
+    \[
+        \diag(a_{11},A_1)
+    \]
+    的分块对角矩阵，且 \(A_1\) 为对称矩阵。
+\end{Example}
+
+\begin{Example}[]
+    任一非零对称矩阵 \(A\)，经有限次 \(\mathcal D\) 变换可得正则形对称矩阵。
+\end{Example}
+\begin{proof}
+    \(A\) 不为零矩阵，故有 \(a_{ij}\neq0\)；又 \(A\) 对称，故 \(a_{ij}=a_{ji}\neq0\)。对 \(A\) 作如下分类讨论：
+    \begin{enumerate}
+        \item \(a_{11}\neq0\)：则 \(A\) 已为正则形。
+        \item \(a_{11}=0\)，但存在 \(i\in\{1,\dots,n\}\) 使 \(a_{ii}\neq0\)：对 \(A\) 作 \(\mathcal D_{1i}\)，将 \(a_{ii}\) 移到 \((1,1)\) 位置。
+        \item \(A\) 的对角元均为 \(0\)：因存在 \(a_{ij}\neq0\)（\(i\neq j\)），对 \(A\) 作 \(\mathcal D_{ij}^1\)，使 \((j,j)\) 元变为
+        \[
+            a_{jj}+2a_{ij}+a_{ii}=2a_{ij}\neq0,
+        \]
+        从而化为情形 2。
+    \end{enumerate}
+    由此命题得证。
+\end{proof}
+
+\begin{Proposition}\label{偶对变换与二次型}
+    设对称矩阵 \(A\) 经偶对初等变换 \(\mathcal D_{P_1},\dots,\mathcal D_{P_r}\) 得到 \(B\)，则由 \(A\) 定义之二次型经非退化线性替换 \(X=CY\) 化为 \(Q_B(Y)\)，其中
+    \[
+        C=P_1\cdots P_r,
+    \]
+    即把相应的右乘变换 \(R_{P_1},\dots,R_{P_r}\) 依次作用在单位阵 \(I\) 上所得。
+\end{Proposition}
+
+从而，上文 Proposition 可由下证明成立。
+
+\begin{proof}
+    设 \(A\) 为非零对称矩阵。由上一 Example，不妨假定 \(A(1,1)\neq0\)。再由其上 Example 可得
+    \[
+        A\overset{h}{\sim}\diag\bigl(A(1,1),A_1\bigr),
+    \]
+    其中 \(A_1\) 仍为对称矩阵；对 \(A_1\) 归纳即可。
+\end{proof}
+
+\begin{Corollary}
+    任一对称矩阵合同于对角阵；任一二次型有标准形。
+\end{Corollary}
+
+\begin{Example}[]
+    \(\K\) 上任一对称矩阵 \(A\)，在 \(\C\) 中合同于
+    \[
+        \diag(I_{\rank A},\bm{0})
+    \]
+    （若 \(A\) 可逆，则 \(\bm{0}\) 不出现）。
+\end{Example}
+\begin{proof}
+    将其对角化得
+    \[
+        A_0=\diag(a_{11},\dots,a_{nn}).
+    \]
+    对 \(a_{ii}\neq0\)，有 \(\sqrt{a_{ii}}\in\C\)，从而用 \(1/\sqrt{a_{ii}}\) 可使其归一；对角元为 \(0\) 的项保持为 \(0\)。故在 \(\C\) 中 \(A\) 合同于 \(\diag(I_{\rank A},\bm{0})\)。
+\end{proof}
+
+上一例实际上给出了复二次型的规范形。那么其余域上呢？
+
+\begin{Example}[]
+    \(Q_A\) 为 \(\K^n\) 上的二次型，其表达式为
+    \[
+        Q_A(X)=\Bigl(\sum_{i=1}^n a_{1i}x_i\Bigr)\Bigl(\sum_{i=1}^n a_{2i}x_i\Bigr),
+    \]
+    其中
+    \[
+        \begin{vmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{vmatrix}\neq0.
+    \]
+    试求其标准形。
+\end{Example}
+\begin{Solution}
+    考虑变量替换
+    \[
+        \begin{cases}
+            y_1=\sum\limits_{i=1}^n a_{1i}x_i,\\[2pt]
+            y_2=\sum\limits_{i=1}^n a_{2i}x_i,\\[2pt]
+            y_k=x_k & (k\neq1,2).
+        \end{cases}
+    \]
+    该替换实为非退化线性替换 \(Y=CX\)。按前文写出
+    \[
+        C=\begin{pmatrix}C_{11}&C_{12}\\\bm0&I_{n-2}\end{pmatrix},
+    \]
+    其中
+    \[
+        C_{11}=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}
+    \]
+    可逆，\(C\) 为分块上三角矩阵，故 \(C\) 可逆，从而该替换非退化。
+
+    于是
+    \[
+        Q_A(C^{-1}Y)=y_1y_2.
+    \]
+    由\hyperref[交叉项的合同标准形]{Example~\ref{交叉项的合同标准形}} 知，其可再做替换得到
+    \[
+        Q_B(Y)=y_1^2-y_2^2,
+    \]
+    即 \(Q_{E_{11}-E_{22}}\) 为 \(Q_A\) 之标准形（\(E_{11},E_{22}\) 为基本矩阵）。
+\end{Solution}
+
+\subsection{实二次型的规范形}
+
+\begin{Definition}[实二次型]
+    \(\R^n\) 上的二次型称为实二次型。
+\end{Definition}
+
+\begin{Example}[]
+    \(Q_A(X)\) 为实二次型 \(\iff\) \(A\) 为实对称矩阵。
+\end{Example}
+
+\begin{Example}[]
+    \(A\) 为实对称矩阵，共有 \(p\) 个正特征值 \(\lambda_1,\dots,\lambda_p\)、\(q\) 个负特征值 \(-\mu_1,\dots,-\mu_q\)，则 \(A\) 在 \(\R\) 中合同于
+    \[
+        \diag(\lambda_1,\lambda_2,\dots,\lambda_p,-\mu_1,-\mu_2,\dots,-\mu_q,0,\dots,0).
+    \]
+    这即 \(A\) 之正交相似对角化过程（见\hyperref[实对称正交对角化]{Proposition~\ref{实对称正交对角化}}）。
+\end{Example}
+
+\begin{Example}[]
+    \(A\) 为实对称矩阵，则存在非负整数 \(p,q\)，使 \(A\) 合同于
+    \[
+        \diag(I_p,-I_q,\bm0)
+    \]
+    （约定 \(I_0=\bm0\)，\(A\) 可逆时 \(\bm0\) 不出现）。
+\end{Example}
+\begin{proof}
+    即 \(A\) 正交相似对角化后，对非零特征值 \(\lambda_i\) 做变换
+    \[
+        y_i\mapsto
+        \begin{cases}
+            (\sqrt{\lambda_i})^{-1}y_i, & \lambda_i>0,\\[2pt]
+            (\sqrt{-\lambda_i})^{-1}y_i, & \lambda_i<0.
+        \end{cases}
+    \]
+\end{proof}
+
+\begin{Question}
+    上两例中的 \(p,q\) 一定相同吗？
+\end{Question}
+
+要回答此问题，即证上例中的 \(p,q\) 是否唯一。下证这一点。
+
+\begin{Proposition}
+    设 \(p_1,p_2,q_1,q_2\in\Z^+\)，且在 \(\R\) 上
+    \[
+        \diag(I_{p_1},-I_{q_1},\bm0)\overset{h}{\sim}\diag(I_{p_2},-I_{q_2},\bm0),
+    \]
+    则 \(p_1=p_2\)，\(q_1=q_2\)。
+\end{Proposition}
+\begin{proof}
+    令题设中矩阵的阶数为 \(n\)，并记
+    \[
+        A=\diag(I_{p_1},-I_{q_1},\bm0),\qquad
+        B=\diag(I_{p_2},-I_{q_2},\bm0).
+    \]
+    由合同的定义，存在可逆 \(C\in M_n(\R)\)，使
+    \[
+        C^TAC=B,\qquad (C^{-1})^TB(C^{-1})=A.
+    \]
+    由相抵性质知 \(\rank A=\rank B\)，即
+    \[
+        p_1+q_1=p_2+q_2.
+    \]
+
+    设 \(p_2>p_1\)。由下面的 Lemma，存在非零向量
+    \[
+        \gamma=(k_1,\dots,k_{p_2},0,\dots,0)^T\in W=\langle e_1,\dots,e_{p_2}\rangle
+    \]
+    使
+    \[
+        C\gamma=(0,\dots,0,l_{p_1+1},\dots,l_n)^T\in\tilde W=\langle e_{p_1+1},\dots,e_n\rangle.
+    \]
+    于是
+    \[
+        \gamma^TB\gamma=\sum_{i=1}^{p_2}k_i^2>0,
+    \]
+    而
+    \[
+        (C\gamma)^TA(C\gamma)=-\sum_{i=p_1+1}^{p_1+q_1}l_i^2\le0.
+    \]
+    但 \(B=C^TAC\) 给出
+    \[
+        \gamma^TB\gamma=(C\gamma)^TA(C\gamma),
+    \]
+    矛盾。故 \(p_2\le p_1\)。
+
+    再对 \(A=(C^{-1})^TB(C^{-1})\) 同理可得 \(p_1\le p_2\)，从而 \(p_1=p_2\)。再由 \(p_1+q_1=p_2+q_2\) 得 \(q_1=q_2\)。
+\end{proof}
+
+上文缺失的引理于此补全：
+
+\begin{Lemma}
+    设 \(A\in M_n(\R)\) 可逆，
+    \[
+        W=\langle e_1,\dots,e_{p_2}\rangle\subset{}^n\R,\qquad
+        \tilde W=\langle e_{p_1+1},\dots,e_n\rangle\subset{}^n\R,
+    \]
+    且 \(p_2>p_1\)。则存在非零向量 \(\gamma\in W\)，使 \(A\gamma\neq\bm0\) 且 \(A\gamma\in\tilde W\)。
+\end{Lemma}
+\begin{proof}[Proof 1]
+    只需证 \(A(W)\cap\tilde W\neq\{\bm0\}\)。
+
+    \(A\) 可逆，故 \(\dim(A(W))=\dim W=p_2\)。若 \(A(W)\cap\tilde W=\{\bm0\}\)，则两子空间线性无关，
+    \[
+        A(W)+\tilde W=A(W)\oplus\tilde W,
+    \]
+    导致
+    \[
+        \dim\bigl(A(W)+\tilde W\bigr)
+        =\dim A(W)+\dim\tilde W
+        =p_2+n-p_1>n
+    \]
+    （因 \(p_2-p_1>0\)），矛盾。故 \(A(W)\cap\tilde W\neq\{\bm0\}\)，引理成立。
+\end{proof}
+\begin{proof}[Proof 2]
+    视 \(A\) 为分块矩阵
+    \[
+        A=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix},
+    \]
+    其中 \(A_{11}\in M_{p_1\times p_2}(\K)\)。则 \(\forall(\gamma_1,\bm0)^T\in{}^n\K\)，
+    \[
+        A\gamma
+        =\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}
+        \begin{pmatrix}\gamma_1\\\bm0\end{pmatrix}
+        =\begin{pmatrix}A_{11}\gamma_1\\A_{21}\gamma_1\end{pmatrix}.
+    \]
+    而 \(p_2>p_1\) 时
+    \[
+        \rank A_{11}\le p_1<p_2,
+    \]
+    即 \(A_{11}\) 列不满秩，故存在非零向量 \(\gamma_1\)，使
+    \[
+        A_{11}\gamma_1=\bm0.
+    \]
+    又 \(A\) 可逆，故 \(A\gamma\neq\bm0\)，即 \(A_{21}\gamma_1\neq0\)。此时
+    \[
+        A\gamma=\begin{pmatrix}\bm0\\A_{21}\gamma_1\end{pmatrix}\neq\bm0
+    \]
+    属于 \(\tilde W\)。由此得证。
+\end{proof}
+
+\begin{Corollary}
+    对任意实对称矩阵 \(A\)，存在唯一的非负整数 \(p,q\)，使 \(A\) 在 \(\R\) 上合同于
+    \[
+        \diag(I_p,-I_q,\bm0),
+    \]
+    且 \(p\) 等于正特征值个数，\(q\) 等于负特征值个数。
+\end{Corollary}
+
+\begin{Definition}[合同规范形与惯性指数]
+    \(\diag(I_p,-I_q,\bm0)\) 称为 \(A\) 之合同规范形；\(p,q\) 分别称为实二次型 \(Q_A\) 之正、负惯性指数；\(p-q\) 称为其符号差。
+\end{Definition}
+
+\begin{Remark}
+    实数是有序的，即可对实数考虑大小关系；因此可以讨论实二次型的值域形态与范围。
+\end{Remark}
+
+\begin{Example}[]
+    等价二次型有相同的值域（不限于实二次型）。
+\end{Example}
+\begin{proof}
+    \(Q_1,Q_2\) 等价 \(\iff\) 存在可逆线性映射 \(\mathbb{A}\)，使
+    \[
+        Q_1(\mathbb{A}Y)=Q_2(Y),\qquad\forall Y\in\K^n.
+    \]
+    而 \(\mathbb{A}\) 可逆 \(\Rightarrow \mathbb{A}(\K^n)=\K^n\)，故得证。
+\end{proof}

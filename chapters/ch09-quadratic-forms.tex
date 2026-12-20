@@ -142,6 +142,14 @@
     称为 \(\K^n\) 上从属 \(\mathbb{B}\) 的二次型。从属同一 \(\mathbb{B}\) 的二次型称为等价二次型。
 \end{Definition}
 
+\begin{Definition}[通过矩阵等价]\label{二次型通过矩阵等价}
+    设 \(Q_1,Q_2\) 为 \(\K^n\) 上的二次型，\(A\in M_n(\K)\)。若
+    \[
+        \forall Y\in\K^n,\qquad Q_1(AY)=Q_2(Y),
+    \]
+    则称 \(Q_1\) 与 \(Q_2\) 通过矩阵 \(A\) 等价。
+\end{Definition}
+
 \begin{Example}[]
     \(\K^n\) 上的二次型 \(Q_1,Q_2\)（quadratic）等价 \(\iff\) 存在可逆矩阵 \(C\in M_n(\K)\)，使
     \[
@@ -407,6 +415,19 @@
 \begin{Remark}
     其他资料多将此称为“成对初等变换”。
 \end{Remark}
+
+\begin{Definition}[偶对块行列变换]\label{偶对块行列变换}
+    约定：块初等行变换的上标带 tilde 表示取转置，即
+    \[
+        \mathcal H_{\bar i\bar j}^{\tilde B}:=\mathcal H_{\bar i\bar j}^{B^T}.
+    \]
+    定义偶对块行列变换
+    \[
+        \mathcal D_{\bar i\bar j}^{B}
+        =\mathcal H_{\bar i\bar j}^{\tilde B}\mathcal L_{\bar i\bar j}^{B}
+    \]
+    （先作以 \(B\) 为系数的块列变换，再作以 \(B^T\) 为系数的块行变换）。约定上标不带 tilde 的 \(B\) 对应块列变换，带 tilde 的对应块行变换；第二、三类块初等变换的偶对块行列变换类似定义。
+\end{Definition}
 
 \begin{Example}[]
     设 \(A\in M_n(\K)\) 为对称矩阵，则 \(\mathcal D(A)\) 仍为对称矩阵。
@@ -709,3 +730,349 @@
     \]
     而 \(\mathbb{A}\) 可逆 \(\Rightarrow \mathbb{A}(\K^n)=\K^n\)，故得证。
 \end{proof}
+
+\begin{Example}[]
+    设 \(Q_1,Q_2\) 为 \(\R^n\) 上的二次型，且 \(Q_1\) 与 \(Q_2\) 通过矩阵 \(A\) 等价（见\hyperref[二次型通过矩阵等价]{Definition~\ref{二次型通过矩阵等价}}）。若 \(\R^n\) 的子集 \(\Omega\) 满足 \(\mathbb{A}(\Omega)=\Omega\)，且 \(x_0\) 是 \(Q_2|_\Omega\) 的极大（小）值点，则 \(\mathbb{A}x_0\) 为 \(Q_1|_\Omega\) 的极大（小）值点。
+\end{Example}
+
+\begin{Definition}
+    \(\R^{n+1}\) 的子集
+    \[
+        S^n=\Bigl\{X\in{}^{n+1}\R\ \Bigm|\ \sum_{i=1}^{n+1}x_i^2=1\Bigr\}
+    \]
+    称为 \(n\) 维单位球面。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(D\) 为 \(n+1\) 阶对角矩阵，则 \(Q_D|_{S^n}\) 的最大值、最小值分别是 \(D\) 的最大、最小元。
+\end{Example}
+
+\begin{Corollary}
+    设 \(A\) 为 \(n+1\) 阶实对称矩阵，则 \(Q_A|_{S^n}\) 的最大值、最小值分别是 \(A\) 的最大、最小特征值。
+\end{Corollary}
+
+\subsection{正定与半正定二次型}
+
+\begin{Definition}[正定与半正定]
+    设 \(Q\) 为 \(\R^n\) 上的二次型。若 \(\forall X\in\R^n\setminus\{\bm0\}\)，均有 \(Q(X)>0\)（\(Q(X)\ge0\)），则称 \(Q\) 为正定（半正定）二次型。
+\end{Definition}
+
+\begin{Example}[]\label{正定的值域刻画}
+    \(\R^n\) 上的二次型 \(Q\) 正定（半正定）\(\iff\)
+    \[
+        Q\bigl(\R^n\setminus\{\bm0\}\bigr)\subseteq\R^+\setminus\{0\}
+        \quad\bigl(Q\bigl(\R^n\setminus\{\bm0\}\bigr)\subseteq\R^+\bigr).
+    \]
+    其中 \(\R^+\) 为非负实数集合，即 \(\R^+=\{x\in\R\mid x\ge0\}\)。
+\end{Example}
+
+\begin{Definition}
+    实对称矩阵 \(A\) 正定（半正定），如果 \(Q_A\) 为正定（半正定）二次型。
+\end{Definition}
+
+\begin{Remark}
+    若用 Dirac 的符号表示，有：正定（半正定）二次型即
+    \[
+        \forall|X\rangle\in\R^n\setminus\{\bm0\},\qquad
+        \langle X|AX\rangle>0\quad(\langle X|AX\rangle\ge0).
+    \]
+    物理上多不采用 \(\langle X|AX\rangle\) 的表达式，而多写作 \(\langle X|A|X\rangle\)。由\hyperref[狄拉克符号]{Convention~\ref{狄拉克符号}} 的约定可知 \(|X\rangle=X\)（即列向量），可以证明
+    \[
+        |\mathbb{A}X\rangle=\mathbb{A}|X\rangle=\mathbb{A}(|X\rangle).
+    \]
+\end{Remark}
+
+\begin{Proposition}[合同保持正定]
+    设 \(A,B\in M_n(\R)\) 为对称矩阵且 \(A\overset{h}{\sim}B\)，则
+    \[
+        A\text{ 正定（半正定）}\iff B\text{ 正定（半正定）}
+    \]
+    （证见下页）。
+\end{Proposition}
+\begin{proof}
+    依题设，存在可逆矩阵 \(P\in M_n(\R)\)，使
+    \[
+        P^TAP=B.
+    \]
+    令 \(\Omega=\R^n\setminus\{\bm0\}\)，并记 \(\mathbb{P}\) 为 \(P\) 对应的线性映射。因 \(P\) 可逆（双射），有
+    \[
+        \mathbb{P}(\Omega)=\Omega.
+    \]
+    从而
+    \[
+        Q_A(\Omega)=Q_A\bigl(\mathbb{P}(\Omega)\bigr)=Q_B(\Omega),
+    \]
+    故由\hyperref[正定的值域刻画]{Example~\ref{正定的值域刻画}} 知命题成立。
+\end{proof}
+
+\begin{Proposition}
+    设 \(A=\diag(I_p,-I_q,\bm0)\in M_n(\R)\)，则
+    \[
+        A\text{ 正定}\iff p=n,\qquad
+        A\text{ 半正定}\iff q=0.
+    \]
+\end{Proposition}
+
+\begin{Corollary}
+    实对称矩阵正定（半正定）\(\iff\) 特征值均正（非负）。
+\end{Corollary}
+
+\begin{Corollary}
+    实对称矩阵正定（半正定），则
+    \[
+        \det A>0\quad(\det A\ge0).
+    \]
+\end{Corollary}
+
+\begin{Proposition}
+    设 \(A\in M_n(\R)\) 对称，则
+    \[
+        A\text{ 正定}\iff \exists\text{ 可逆 }C,\ A=C^TC.
+    \]
+\end{Proposition}
+\begin{proof}
+    若 \(A=C^TC\)，则
+    \[
+        \langle X|A|X\rangle
+        =\langle X|C^TC|X\rangle
+        =\langle CX|CX\rangle\ge0,
+    \]
+    且 \(C\) 可逆时 \(X\neq\bm0\Rightarrow CX\neq\bm0\)，故 \(A\) 正定。
+\end{proof}
+
+\begin{Question}
+    若 \(A\) 半正定，该命题是否可以去掉 \(C\) 可逆这一条件？
+\end{Question}
+
+\begin{Definition}[主子阵与主子式]
+    设 \(A\in M_n(\K)\)，并有集合 \(K\subset\{1,\dots,n\}\)，\(|K|=k\)，记 \(K=\{i_1,\dots,i_k\}\)。\(A\) 之子阵
+    \[
+        A_{KK}\ \Bigl(\text{即 }A\begin{pmatrix}i_1\cdots i_k\\i_1\cdots i_k\end{pmatrix}\Bigr)
+    \]
+    （与其对应子式 \(|A|_{KK}\)）称为 \(A\) 的 \(k\) 阶主子阵（主子式）。
+
+    特别地，当 \(K=\{1,2,\dots,k\}\) 时，\(A_{KK}\)（\(|A|_{KK}\)）称为 \(A\) 的 \(k\) 阶顺序主子阵（顺序主子式）。
+\end{Definition}
+
+\begin{Proposition}
+    正定（半正定）矩阵之任意主子阵亦正定（半正定）。
+\end{Proposition}
+\begin{proof}
+    设 \(A\) 为 \(n\) 阶实对称矩阵，\(B=A_{KK}\) 为任取 \(K\) 所得之主阵，记 \(K=\{i_1,\dots,i_k\}\)。由定义，\(B\) 为实对称矩阵，且
+    \[
+        B(p,q)=A(i_p,i_q).
+    \]
+    任给定 \(y=(y_1,\dots,y_k)^T\in\R^k\)，可由下式给出唯一的 \(x=(x_1,\dots,x_n)^T\in\R^n\)：
+    \[
+        \begin{cases}
+            x_i=0 & (i\notin K),\\
+            x_{i_p}=y_p & (p=1,\dots,k).
+        \end{cases}
+    \]
+    （即按 \(K\) 将 \(y\) 补零扩到 \(\R^n\) 中。）于是
+    \[
+        \begin{aligned}
+            x^TAx
+            &=\sum_{i=1}^n\sum_{j=1}^n A(i,j)x_ix_j\\
+            &=\sum_{p=1}^k\sum_{q=1}^k A(i_p,i_q)x_{i_p}x_{i_q}
+            =\sum_{p=1}^k\sum_{q=1}^k B(p,q)y_py_q
+            =y^TBy.
+        \end{aligned}
+    \]
+    从而
+    \[
+        Q_B\bigl(\R^k\setminus\{\bm0\}\bigr)\subseteq Q_A\bigl(\R^n\setminus\{\bm0\}\bigr),
+    \]
+    命题成立。
+\end{proof}
+
+\begin{Corollary}
+    正定（半正定）矩阵的所有主子式为正（非负）。
+\end{Corollary}
+
+\begin{Proposition}
+    设 \(A\in M_n(\K)\)，则
+    \[
+        |\lambda I_n-A|=\sum_{k=0}^n a_k\lambda^{n-k},
+    \]
+    其中 \(a_0=1\)，\(a_k=(-1)^k\sigma_k\)；而 \(\sigma_k\) 为 \(A\) 的所有 \(k\) 阶主子式之和（\(\sigma_0=1\)）。（※ Ref: trace 讨论，见\hyperref[特征多项式的系数]{Proposition~\ref{特征多项式的系数}}。）
+\end{Proposition}
+
+\begin{Proposition}
+    设 \(A\in M_n(\R)\) 对称。若 \(A\) 的所有主子式为正（非负），则 \(A\) 正定（半正定）。
+\end{Proposition}
+\begin{proof}[Proof（？）]
+    % TODO: 原稿此处标为“（？）”，疑似证明的不是紧挨上方的命题，待完善。
+    考虑 \(A\) 的特征值。假定 \(A\) 的所有 \(k\) 阶主子式均正（非负），则诸 \(\sigma_k\) 均正（非负）。由前一 Proposition，取任一非正实数 \(\mu\)，有 \(\mu=-|\mu|\)，则
+    \[
+        \begin{aligned}
+            |\mu I_n-A|
+            &=\sum_{k=0}^n(-1)^k\sigma_k\mu^{n-k}\\
+            &=\sum_{k=0}^n(-1)^k\sigma_k(-|\mu|)^{n-k}\\
+            &=(-1)^n\sum_{k=0}^n\sigma_k|\mu|^{n-k}.
+        \end{aligned}
+    \]
+    将首尾抽出：
+    \[
+        (-1)^n\Bigl(|\mu|^n+\sum_{k=1}^{n-1}\sigma_k|\mu|^{n-k}+|A|\Bigr)\neq0.
+    \]
+    而 \(|A|\) 为 \(n\) 阶主子式，正（非负），从而 \(\mu\le0\)（半正定时 \(\mu<0\)）时 \(|\mu I_n-A|\neq0\)，从而 \(A\) 的特征值为正（非负），此时 \(A\) 正定（半正定）。
+\end{proof}
+
+至此我们给出了正定/半正定的充要条件，接下来我们尝试进一步弱化该条件：
+\[
+    A\text{ 正定}\iff A\text{ 的所有主子式为正}\overset{?}{\Longleftarrow}\text{顺序主子式均正},
+\]
+\[
+    A\text{ 半正定}\iff A\text{ 的所有主子式非负}\overset{?}{\Longleftarrow}\text{顺序主子式非负}.
+\]
+
+\begin{Proposition}
+    设 \(A\in M_n(\R)\) 且 \(A\) 对称。若所有顺序主子式为正，则 \(A\) 正定。
+\end{Proposition}
+\begin{proof}
+    \(A\) 为 \(n\) 阶实对称矩阵，并记
+    \[
+        A_{n-1}=A\begin{pmatrix}1,2,\dots,n-1\\1,2,\dots,n-1\end{pmatrix}
+    \]
+    同样对称。依题设 \(\det A_{n-1}>0\)，故 \(A_{n-1}\) 可逆（半正定则此处未必可逆）。
+
+    视 \(A\) 为分块矩阵
+    \[
+        A=\begin{pmatrix}A_{n-1}&\beta\\\beta^T&a_{nn}\end{pmatrix},
+    \]
+    再令
+    \[
+        B=-A_{n-1}^{-1}\beta,\qquad
+        \tilde B=-\beta^TA_{n-1}^{-1}=B^T.
+    \]
+    则有块行、列变换 \(\mathcal H_{\bar1\bar2}^{\tilde B}\)、\(\mathcal L_{\bar1\bar2}^B\)，它们构成偶对块行列变换（见\hyperref[偶对块行列变换]{Definition~\ref{偶对块行列变换}}）。（简要证明：）
+    \[
+        P=\mathcal L_{\bar1\bar2}^B=\begin{pmatrix}I_{n-1}&B\\\bm0&1\end{pmatrix},\qquad
+        Q=\mathcal H_{\bar1\bar2}^{\tilde B}=\begin{pmatrix}I_{n-1}&\bm0\\\tilde B&1\end{pmatrix}=P^T.
+    \]
+    故可得
+    \[
+        \mathcal D_{\bar1\bar2}^B(A)
+        =\begin{pmatrix}A_{n-1}&\bm0\\
+        \bm0&a_{nn}-\beta^TA_{n-1}^{-1}\beta\end{pmatrix}.
+    \]
+    故而
+    \[
+        A\overset{h}{\sim}\diag\bigl(A_{n-1},\,a_{nn}-\beta^TA_{n-1}^{-1}\beta\bigr),
+    \]
+    且
+    \[
+        |A|=|A_{n-1}|\bigl(a_{nn}-\beta^TA_{n-1}^{-1}\beta\bigr).
+    \]
+    而 \(|A|,|A_{n-1}|\) 均为正，故
+    \[
+        a_{nn}-\beta^TA_{n-1}^{-1}\beta>0.
+    \]
+    此时 \(A_{n-1}\) 正定可推出 \(A\) 正定：\(A\) 所有顺序主子式为正 \(\Rightarrow\) \(A_{n-1}\) 所有顺序主子式均正，从而可使用该推理，说明 \(A\) 合同于对角元均正之对角矩阵，\(A\) 正定。
+\end{proof}
+
+\begin{Corollary}
+    实对称矩阵顺序主子式为正时，所有主子式均为正。
+\end{Corollary}
+
+半正定呢？可以举出反例：
+
+\begin{Example}[]
+    设
+    \[
+        A=\begin{pmatrix}1&1&2\\1&1&2\\2&2&1\end{pmatrix}.
+    \]
+    所有顺序主子式非负，但主子式
+    \[
+        A\begin{pmatrix}2&3\\2&3\end{pmatrix}=-3
+    \]
+    为负。
+\end{Example}
+
+\begin{Corollary}
+    半正定之充分条件不能减弱为“所有顺序主子式非负”。
+\end{Corollary}
+
+下探究何种矩阵运算保持正定。
+
+\begin{Example}[]
+    \(A\) 正定 \(\Rightarrow A^{-1}\) 正定。
+\end{Example}
+
+\begin{Example}[]
+    设 \(A,B\in M_n(\R)\) 且 \(A,B\) 对称，\(A,B,A-B\) 均正定，则
+    \[
+        B^{-1}-A^{-1}
+    \]
+    亦正定。
+\end{Example}
+\begin{proof}
+    类比数域的灵感：
+    \[
+        \frac1b-\frac1a=\frac{a-b}{ab}=b^{-1}(a-b)a^{-1}.
+    \]
+
+    \(B^{-1}-A^{-1}\) 显然实对称，且
+    \[
+        B^{-1}-A^{-1}=B^{-1}(A-B)A^{-1}.
+    \]
+    我们用 Dirac 符号简化运算：\(\forall 0\neq X\in\R^n\)，
+    \[
+        \begin{aligned}
+            \langle X|(B^{-1}-A^{-1})X\rangle
+            &=\langle X|B^{-1}(A-B)A^{-1}X\rangle\\
+            &=\langle B^{-1}X\mid(A-B)A^{-1}X\rangle.
+        \end{aligned}
+    \]
+    配凑 \(A^{-1}X\)：
+    \[
+        \begin{aligned}
+            \langle B^{-1}X\mid(A-B)A^{-1}X\rangle
+            &=\langle B^{-1}X-A^{-1}X+A^{-1}X\mid(A-B)A^{-1}X\rangle\\
+            &=\underbrace{\langle(B^{-1}-A^{-1})X\mid(A-B)A^{-1}X\rangle}_{P}\\
+            &\quad+\underbrace{\langle A^{-1}X\mid(A-B)A^{-1}X\rangle}_{Q}.
+        \end{aligned}
+    \]
+    记
+    \[
+        P=\langle(B^{-1}-A^{-1})X\mid(A-B)A^{-1}X\rangle
+        =\langle B^{-1}(A-B)A^{-1}X\mid(A-B)A^{-1}X\rangle,
+    \]
+    \[
+        Q=\langle A^{-1}X\mid(A-B)A^{-1}X\rangle.
+    \]
+    则
+    \[
+        P=\langle(A-B)A^{-1}X\mid B^{-1}(A-B)A^{-1}X\rangle>0
+    \]
+    （\((A-B)A^{-1}\) 可逆，且 \(B^{-1}\) 正定）；
+    \[
+        Q>0
+    \]
+    （\(A^{-1}\) 可逆，且 \(A-B\) 正定）。故
+    \[
+        \langle X|(B^{-1}-A^{-1})X\rangle=P+Q>0,
+    \]
+    即 \(B^{-1}-A^{-1}\) 正定。
+\end{proof}
+
+\begin{Example}[]
+    设 \(S\) 和 \(A\) 为同阶实矩阵，且 \(A^TS+S^TA\) 正定。求证 \(S\) 和 \(A\) 均可逆。
+\end{Example}
+\begin{proof}
+    由 \(A^TS+S^TA\) 正定知，\(\forall 0\neq X\in\R^n\)，有
+    \[
+        0<\langle X|(A^TS+S^TA)X\rangle
+        =\langle AX|SX\rangle+\langle SX|AX\rangle
+        =2\langle AX|SX\rangle.
+    \]
+    从而 \(AX=0,\ SX=0\) 只有零解，故
+    \[
+        \det A\neq0,\qquad \det S\neq0.
+    \]
+\end{proof}
+
+\begin{Remark}
+    可见，正定、可逆还可与方程组的解联系起来。
+\end{Remark}

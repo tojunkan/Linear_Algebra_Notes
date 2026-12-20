@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.15)  10 DEC 2026 11:56
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (preloaded format=xelatex 2026.11.15)  20 DEC 2026 17:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1222,7 +1222,8 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 (chapters/ch02-determinants.aux) (chapters/ch03-linear-systems-advanced.aux)
 (chapters/ch04-matrix-operations.aux) (chapters/ch05-equivalence-similarity.aux
 ) (chapters/ch06-matrix-geometry.aux) (chapters/ch07-linear-space.aux)
-(chapters/ch08-linear-mapping.aux) (chapters/ch09-quadratic-forms.aux))
+(chapters/ch08-linear-mapping.aux) (chapters/ch09-quadratic-forms.aux)
+(chapters/ch10-applications-in-physics.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 62.
@@ -1395,15 +1396,16 @@ Missing character: There is no ① in font [lmroman10-regular]:mapping=tex-text;
 
 ] [16]
 [17] [18] [19] [20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31]
-[32] [33] [34] [35] [36] [37]) [38]
+[32] [33] [34] [35] [36] [37] [38]) [39]
 \openout2 = `chapters/ch03-linear-systems-advanced.aux'.
 
- (chapters/ch03-linear-systems-advanced.tex
-[39
+
+(chapters/ch03-linear-systems-advanced.tex [40
 
 
 
-] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50]
+] [41] [42] [43] [44] [45]
+[46] [47] [48] [49] [50] [51]
 Overfull \hbox (8.6681pt too wide) detected at line 733
 \OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 W[]\OMS/cmsy/m/n/10.95 i \OT1/cmr/m/n/
 10.95 = \OMS/cmsy/m/n/10.95 h\OML/cmm/m/it/10.95 W[]\OMS/cmsy/m/n/10.95 i  ([])
@@ -1413,41 +1415,41 @@ Overfull \hbox (8.6681pt too wide) detected at line 733
 5 W[]:
  []
 
-[51]
+[52]
 
 LaTeX Font Warning: Font shape `TU/SimSun(0)/b/it' undefined
 (Font)              using `TU/SimSun(0)/b/n' instead on input line 827.
 
-[52] [53] [54] [55] [56] [57] [58]) [59]
+[53] [54] [55] [56] [57] [58] [59]) [60]
 \openout2 = `chapters/ch04-matrix-operations.aux'.
 
  (chapters/ch04-matrix-operations.tex
-[60
+[61
 
 
 
-] [61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73]
+] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74]
 Missing character: There is no ① in font [lmroman10-regular]:mapping=tex-text;!
 Missing character: There is no ② in font [lmroman10-regular]:mapping=tex-text;!
 Missing character: There is no ③ in font [lmroman10-regular]:mapping=tex-text;!
-[74] [75] [76]) [77]
+[75] [76] [77]) [78]
 \openout2 = `chapters/ch05-equivalence-similarity.aux'.
 
- (chapters/ch05-equivalence-similarity.tex [78
+ (chapters/ch05-equivalence-similarity.tex [79
 
 
 
-] [79]
-[80] [81] [82] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92] [93] [94]
-[95] [96] [97]) [98]
+] [80]
+[81] [82] [83] [84] [85] [86] [87] [88] [89] [90] [91] [92] [93] [94] [95]
+[96] [97] [98]) [99]
 \openout2 = `chapters/ch06-matrix-geometry.aux'.
 
- (chapters/ch06-matrix-geometry.tex [99
+ (chapters/ch06-matrix-geometry.tex [100
 
 
 
-] [100] [101]
-[102] [103] [104] [105] [106] [107] [108]
+] [101] [102]
+[103] [104] [105] [106] [107] [108] [109]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\(' on input line 743.
@@ -1460,25 +1462,25 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\)' on input line 743.
 
-[109] [110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120]
-[121] [122] [123]) [124]
+[110] [111] [112] [113] [114] [115] [116] [117] [118] [119] [120] [121]
+[122] [123] [124]) [125]
 \openout2 = `chapters/ch07-linear-space.aux'.
 
- (chapters/ch07-linear-space.tex [125
+ (chapters/ch07-linear-space.tex [126
 
 
 
-] [126] [127]
-[128] [129] [130] [131] [132] [133] [134] [135] [136]) [137]
+] [127] [128]
+[129] [130] [131] [132] [133] [134] [135] [136] [137]) [138]
 \openout2 = `chapters/ch08-linear-mapping.aux'.
 
 
-(chapters/ch08-linear-mapping.tex [138
+(chapters/ch08-linear-mapping.tex [139
 
 
 
-] [139] [140] [141] [142] [143] [144]
-[145] [146] [147] [148]
+] [140] [141] [142] [143] [144] [145]
+[146] [147] [148] [149]
 Overfull \hbox (19.06302pt too wide) in paragraph at lines 761--762
 []\TU/SimSun(0)/m/n/10.95 其 余 情 况：|  求 解 以 $\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/1
 0.95 ^^K[]; [] ; ^^K[]; ^^L[]; [] ; ^^L[]\OT1/cmr/m/n/10.95 )$ \TU/SimSun(0)/m/
@@ -1486,21 +1488,43 @@ n/10.95 为 系 数 矩 阵 的 齐 次 方 程 组，|  得 其 基 础 解 系
 /10.95 ^^M[]; [] ; ^^M[]\OT1/cmr/m/n/10.95 )$\TU/SimSun(0)/m/n/10.95 。| 
  []
 
-[149] [150] [151] [152] [153] [154] [155] [156] [157] [158] [159] [160])
-[161]
+[150] [151] [152] [153] [154] [155] [156] [157] [158] [159] [160] [161])
+[162]
 \openout2 = `chapters/ch09-quadratic-forms.aux'.
 
- (chapters/ch09-quadratic-forms.tex [162
+ (chapters/ch09-quadratic-forms.tex [163
 
 
 
-] [163] [164] [165] [166] [167]
-[168] [169] [170] [171]) [172] (main.aux (chapters/ch00-notation.aux)
-(chapters/ch01-linear-systems.aux) (chapters/ch02-determinants.aux)
-(chapters/ch03-linear-systems-advanced.aux)
+] [164] [165] [166] [167] [168]
+[169] [170] [171] [172] [173] [174] [175] [176] [177]) [178]
+\openout2 = `chapters/ch10-applications-in-physics.aux'.
+
+
+(chapters/ch10-applications-in-physics.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\(' on input line 7.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 7.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\)' on input line 7.
+
+[179
+
+
+
+] [180] [181] [182] [183] [184] [185] [186]) [187] (main.aux
+(chapters/ch00-notation.aux) (chapters/ch01-linear-systems.aux)
+(chapters/ch02-determinants.aux) (chapters/ch03-linear-systems-advanced.aux)
 (chapters/ch04-matrix-operations.aux) (chapters/ch05-equivalence-similarity.aux
 ) (chapters/ch06-matrix-geometry.aux) (chapters/ch07-linear-space.aux)
-(chapters/ch08-linear-mapping.aux) (chapters/ch09-quadratic-forms.aux))
+(chapters/ch08-linear-mapping.aux) (chapters/ch09-quadratic-forms.aux)
+(chapters/ch10-applications-in-physics.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026/08/11>
@@ -1510,15 +1534,15 @@ L3 programming layer <2026/08/11>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AA2C7ECB81CE774A5C226CCB556DE806;10206.
+(rerunfilecheck)             Checksum: C168A5C7BF5EDF869E7BCA4894BF367B;10643.
  ) 
 Here is how much of TeX's memory you used:
- 30085 strings out of 402987
- 679773 string characters out of 5448523
- 1076492 words of memory out of 5000000
- 58250 multiletter control sequences out of 15000+600000
+ 30269 strings out of 402987
+ 690336 string characters out of 5448523
+ 1080471 words of memory out of 5000000
+ 58427 multiletter control sequences out of 15000+600000
  645603 words of font info for 152 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  93i,18n,111p,574b,854s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (172 pages).
+Output written on main.pdf (187 pages).

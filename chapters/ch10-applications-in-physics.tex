@@ -1,0 +1,583 @@
+% chapters/ch10-applications-in-physics.tex
+
+\newpage
+
+\section{拓展：线性代数在物理上的若干应用}
+
+\subsection{\({}^3\R\) 上向量积和张量}
+
+\begin{Convention}
+    此节中 \(\K\) 为 \(\R\) 或 \(\C\)。\(\forall k\in\K\)，符号 \(\bar k\) 表示
+    \[
+        \bar k=
+        \begin{cases}
+            k, & k\in\R,\\
+            k\text{ 之复共轭}, & k\in\C.
+        \end{cases}
+    \]
+\end{Convention}
+
+\begin{Definition}[内积]
+    设 \(V\) 为 \(\K\) 上线性空间，二元函数 \(\langle\cdot|\cdot\rangle: V\times V\to\K\) 满足：
+    \begin{enumerate}
+        \item \(\langle\alpha|\beta\rangle=\overline{\langle\beta|\alpha\rangle}\)；
+        \item \(\langle\alpha|k_1\beta_1+k_2\beta_2\rangle=k_1\langle\alpha|\beta_1\rangle+k_2\langle\alpha|\beta_2\rangle\)；
+        \item \(\forall 0\neq\alpha\in V,\ \langle\alpha|\alpha\rangle>0\)。
+    \end{enumerate}
+    则称 \(\langle\cdot|\cdot\rangle\) 为 \(V\) 上一种内积。
+\end{Definition}
+
+\begin{Definition}[正交补]
+    对 \(V\) 上任一子空间 \(W\)，定义
+    \[
+        W^\perp=\{\alpha\in V\mid \langle\alpha|w\rangle=0,\ \forall w\in W\}.
+    \]
+    称 \(W^\perp\) 为 \(W\) 之正交补空间。
+\end{Definition}
+
+\begin{Example}[]
+    \(W^\perp\) 为子空间。
+\end{Example}
+
+\begin{Example}[]
+    对 \(V\) 的任一子空间 \(W\)，\(W^\perp\) 与 \(W\) 为线性无关子空间；即
+    \[
+        W+W^\perp=W\oplus W^\perp,\qquad W\cap W^\perp=\{\bm0\}.
+    \]
+\end{Example}
+
+\begin{Example}[]
+    任取 \(V\) 中子空间 \(W\)，则
+    \[
+        \dim V=\dim W+\dim W^\perp.
+    \]
+\end{Example}
+\begin{proof}
+    设 \(\{\alpha_1,\dots,\alpha_m\}\) 为 \(W\subseteq V\) 之单位正交基，则 \(\forall x\in V\)，
+    \[
+        |x\rangle-\sum_{i=1}^{m}|\alpha_i\rangle\langle\alpha_i|x\rangle\in W^\perp
+    \]
+    （见\hyperref[正交投影的狄拉克形式]{Example~\ref{正交投影的狄拉克形式}}），且
+    \[
+        |x\rangle=\left(|x\rangle-\sum_{i=1}^{m}|\alpha_i\rangle\langle\alpha_i|x\rangle\right)
+        +\sum_{i=1}^{m}|\alpha_i\rangle\langle\alpha_i|x\rangle,
+    \]
+    从而 \(V=W+W^\perp\)。而 \(W\) 与 \(W^\perp\) 线性无关，故
+    \[
+        V=W\oplus W^\perp,\qquad \dim V=\dim W+\dim W^\perp.
+    \]
+\end{proof}
+
+\begin{Example}[]
+    \((W^\perp)^\perp=W\)。
+\end{Example}
+
+\begin{Question}
+    哪些在无穷维下不成立？
+\end{Question}
+
+\begin{Convention}
+    诸如 \(\vec{a}\) 符号表示抽象向量，\(a_i\) 为其所属基下的坐标。
+
+    （\({}^3\R\) 上）有序单位正交基称为（正交）标架，所有标架的集合记为 \(O\)。
+\end{Convention}
+
+\begin{Definition}[向量积]
+    对 \({}^3\R\) 之任一标架 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\)，定义 \({}^3\R\) 上二元运算“\(\times_\Phi\)”如下：
+    \[
+        \begin{cases}
+            \vec e_1\times_\Phi\vec e_2=\vec e_3,\\
+            \vec e_2\times_\Phi\vec e_3=\vec e_1,\\
+            \vec e_3\times_\Phi\vec e_1=\vec e_2,
+        \end{cases}
+        \qquad\qquad
+        \vec e_i\times_\Phi\vec e_j=-(\vec e_j\times_\Phi\vec e_i),
+    \]
+    \[
+        \left(\sum_{i=1}^{3}k_i\vec e_i\right)\times_\Phi\left(\sum_{j=1}^{3}l_j\vec e_j\right)
+        =\sum_{i=1}^{3}\sum_{j=1}^{3}k_il_j(\vec e_i\times_\Phi\vec e_j).
+    \]
+    称为 \({}^3\R\) 上的向量积。
+\end{Definition}
+
+\begin{Definition}
+    \(\forall i,j,k\in\{1,2,3\}\)，符号 \(\varepsilon_{ijk}\) 定义为
+    \[
+        \varepsilon_{ijk}=
+        \begin{cases}
+            \varepsilon(ijk)=(-1)^{\tau(ijk)}, & i,j,k\text{ 互异（即 }ijk\text{ 为 }\{1,2,3\}\text{ 之全排列）},\\
+            0, & \text{其余情况}.
+        \end{cases}
+    \]
+\end{Definition}
+
+\begin{Example}[]\label{基向量叉积}
+    取标架 \(\Phi\in O\)，并记 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\)，则有
+    \[
+        \vec e_i\times_\Phi\vec e_j=\sum_{k=1}^{3}\varepsilon_{ijk}\vec e_k.
+    \]
+\end{Example}
+
+\begin{Convention}
+    上式 RHS 可简写作 \(\varepsilon_{ijk}\vec e_k\)，此为爱因斯坦求和约定。
+\end{Convention}
+
+\begin{Convention}
+    后文约定：\(\sum\limits_{i,j,k=1}^{n}\) 表示 \(i,j,k\) 三个变量独立地从 \(1\) 到 \(n\) 求和，即三层求和。
+\end{Convention}
+
+\begin{Remark}
+    在第二章中的 \(\varepsilon(ijk)\)（\hyperref[奇偶排列]{Definition~\ref{奇偶排列}}）与 \(\varepsilon_{ijk}\) 可能情况不同。
+\end{Remark}
+
+\begin{Example}[]\label{三阶行列式展开}
+    设 \(A=(a_{ij})_{3\times3}\)，则
+    \[
+        \varepsilon_{i_1i_2i_3}|A|
+        =\sum_{j_1=1}^{3}\sum_{j_2=1}^{3}\sum_{j_3=1}^{3}
+        a_{i_1j_1}a_{i_2j_2}a_{i_3j_3}\varepsilon_{j_1j_2j_3}.
+    \]
+\end{Example}
+\begin{proof}
+    \[
+        |A|=\sum_{i_1i_2i_3}a_{i_11}a_{i_22}a_{i_33}\varepsilon(i_1i_2i_3)
+    \]
+    \[
+        =\sum_{i_1}\sum_{i_2}\sum_{i_3}a_{i_11}a_{i_22}a_{i_33}\varepsilon_{i_1i_2i_3}
+        \qquad(i_1i_2i_3\text{ 不互异时为 }0).
+    \]
+    上式可由\hyperref[行置换行列式]{Example~\ref{行置换行列式}}进一步写为
+    \[
+        \varepsilon(i_1i_2i_3)|A|
+        =\sum_{j_1j_2j_3}a_{i_1j_1}a_{i_2j_2}a_{i_3j_3}\varepsilon(j_1j_2j_3)
+        \qquad(\text{交换行列式}),
+    \]
+    即
+    \[
+        |A|=\varepsilon(i_1i_2i_3)\sum_{j_1}\sum_{j_2}\sum_{j_3}
+        a_{i_1j_1}a_{i_2j_2}a_{i_3j_3}\varepsilon_{j_1j_2j_3}.
+    \]
+    \(\varepsilon(i_1i_2i_3)=\pm1\)，故有
+    \[
+        \varepsilon(i_1i_2i_3)|A|
+        =\sum_{j_1,j_2,j_3=1}^{3}a_{i_1j_1}a_{i_2j_2}a_{i_3j_3}\varepsilon_{j_1j_2j_3},
+    \]
+    由此拓展得
+    \[
+        \varepsilon_{i_1i_2i_3}|A|
+        =\sum_{j_1,j_2,j_3=1}^{3}a_{i_1j_1}a_{i_2j_2}a_{i_3j_3}\varepsilon_{j_1j_2j_3}.
+    \]
+\end{proof}
+
+\begin{Proposition}
+    \(\forall\vec a,\vec b,\vec c\in{}^3\R\)，\(\forall\Phi\in O\)，有
+    \[
+        (\vec a\times_\Phi\vec b)\cdot\vec c
+        =\begin{vmatrix}a_\Phi & b_\Phi & c_\Phi\end{vmatrix}.
+    \]
+\end{Proposition}
+\begin{proof}
+    设 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\)，依定义有 \(\vec a=\Phi a_\Phi\)，\(\vec b=\Phi b_\Phi\)，\(\vec c=\Phi c_\Phi\)。
+    \[
+        \begin{aligned}
+            \vec a\times_\Phi\vec b
+            &=\left(\sum_{i=1}^{3}a_\Phi(i)\vec e_i\right)\times_\Phi
+              \left(\sum_{j=1}^{3}b_\Phi(j)\vec e_j\right)\\
+            &=\sum_{i,j=1}^{3}a_\Phi(i)b_\Phi(j)\sum_{k=1}^{3}\varepsilon_{ijk}\vec e_k
+            =\sum_{i,j,k=1}^{3}a_\Phi(i)b_\Phi(j)\varepsilon_{ijk}\vec e_k.
+        \end{aligned}
+    \]
+    从而
+    \[
+        (\vec a\times_\Phi\vec b)\cdot\vec c
+        =\left(\sum_{i,j,k=1}^{3}a_\Phi(i)b_\Phi(j)\varepsilon_{ijk}\vec e_k\right)
+         \cdot\left(\sum_{l=1}^{3}c_\Phi(l)\vec e_l\right).
+    \]
+    当 \(k\neq l\) 时 \(\vec e_k\cdot\vec e_l=0\)，故 RHS
+    \[
+        =\sum_{i,j,k=1}^{3}a_\Phi(i)b_\Phi(j)c_\Phi(k)\varepsilon_{ijk}
+        =\begin{vmatrix}a_\Phi & b_\Phi & c_\Phi\end{vmatrix}.
+    \]
+\end{proof}
+
+\begin{Remark}
+    可由此式定义体积，需证明与顺序无关。
+\end{Remark}
+
+\begin{Corollary}\label{混合积循环对称}
+    \(\forall\vec a,\vec b,\vec c\in{}^3\R\)，\(\forall\Phi\in O\)，
+    \[
+        (\vec a\times_\Phi\vec b)\cdot\vec c
+        =(\vec b\times_\Phi\vec c)\cdot\vec a
+        =(\vec c\times_\Phi\vec a)\cdot\vec b.
+    \]
+\end{Corollary}
+
+\begin{Corollary}
+    \((\vec a\times_\Phi\vec b)\perp\vec a\)，且 \((\vec a\times_\Phi\vec b)\perp\vec b\)。
+\end{Corollary}
+
+\begin{Corollary}
+    \(\vec a\times_\Phi\vec b=\bm0\iff \vec a,\vec b\) 线性相关。
+\end{Corollary}
+
+\begin{Corollary}
+    \(\langle\vec a,\vec b\rangle^\perp=\langle\vec a\times_\Phi\vec b\rangle\)（对 \({}^3\R\)），
+    \(\langle\vec a,\vec b\rangle^{\perp\perp}=\langle\vec a,\vec b\rangle\)。
+\end{Corollary}
+
+\begin{Proposition}
+    \(\forall\vec a,\vec b,\vec c\in{}^3\R\)，\(\mathbb A\in\mathcal L({}^3\R)\)，\(\Phi\in O\)，则
+    \[
+        (\mathbb A\vec a\times_\Phi\mathbb A\vec b)\cdot\mathbb A\vec c
+        =|\mathbb A|(\vec a\times_\Phi\vec b)\cdot\vec c.
+    \]
+\end{Proposition}
+\begin{proof}
+    \[
+        \text{LHS}=\left|(\mathbb A\vec a)_\Phi,\ (\mathbb A\vec b)_\Phi,\ (\mathbb A\vec c)_\Phi\right|
+        =\left|A_\Phi a_\Phi,\ A_\Phi b_\Phi,\ A_\Phi c_\Phi\right|
+        =|A_\Phi|\left|a_\Phi,\ b_\Phi,\ c_\Phi\right|.
+    \]
+\end{proof}
+
+\begin{Example}\label{向量积连乘}
+    \(\forall\vec a,\vec b,\vec c\in{}^3\R\)，\(\forall\Phi\in O\)，
+    \[
+        (\vec a\times_\Phi\vec b)\times_\Phi\vec c\in\langle\vec a,\vec b\rangle.
+    \]
+\end{Example}
+\begin{proof}
+    \(\vec a,\vec b\) 线性相关时，LHS 即 \(\bm0\)，故显然成立。
+
+    \(\vec a,\vec b\) 线性无关时，有
+    \[
+        (\vec a\times_\Phi\vec b)\times_\Phi\vec c
+        \in\langle\vec a\times_\Phi\vec b\rangle^\perp
+        =\langle\vec a,\vec b\rangle.
+    \]
+\end{proof}
+
+我们考察向量积的连乘情况：
+
+\begin{Example}\label{双重向量积}
+    \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\in O\)，有
+    \[
+        (\vec e_i\times_\Phi\vec e_j)\times_\Phi\vec e_k
+        =(\vec e_i\cdot\vec e_k)\vec e_j-(\vec e_j\cdot\vec e_k)\vec e_i.
+    \]
+\end{Example}
+\begin{proof}
+    由上\hyperref[向量积连乘]{Example~\ref{向量积连乘}}，LHS \(\in\langle\vec e_i,\vec e_j\rangle\)，故可将 LHS 记为 \(\alpha\vec e_i+\beta\vec e_j\)，\(\alpha,\beta\in\R\)。
+
+    当 \(i=j\) 时，可简单验证等式成立；
+
+    当 \(i\neq j\) 时，分别对 LHS 与 \(\vec e_i,\vec e_j\) 做内积：
+    \[
+        ((\vec e_i\times_\Phi\vec e_j)\times_\Phi\vec e_k)\cdot\vec e_i
+        =(\alpha\vec e_i+\beta\vec e_j)\cdot\vec e_i=\alpha,
+    \]
+    而该式左侧可变为（由\hyperref[混合积循环对称]{Corollary~\ref{混合积循环对称}}）
+    \begin{align*}
+        ((\vec e_i\times_\Phi\vec e_j)\times_\Phi\vec e_k)\cdot\vec e_i
+        &=(\vec e_k\times_\Phi\vec e_i)\cdot(\vec e_i\times_\Phi\vec e_j)\\
+        &=\left(\sum_l\varepsilon_{kil}\vec e_l\right)\cdot\left(\sum_m\varepsilon_{ijm}\vec e_m\right)\\
+        &=\sum_l\varepsilon_{kil}\varepsilon_{ijl}
+          &&\text{（}l\neq m\text{ 时 }\vec e_l\cdot\vec e_m=0\text{）}\\
+        &=\sum_{l\neq i,j}\varepsilon_{kil}\varepsilon_{ijl}
+          &&\text{（}l=i\text{ 或 }j\text{ 时为零）}\\
+        &=\varepsilon_{jil}\varepsilon_{ijl}\delta_{jk}
+          &&\text{（}l\notin\{i,j\}\text{ 唯一，仅 }k=j\text{ 时非零）}\\
+        &=-\delta_{jk}=-(\vec e_j\cdot\vec e_k)
+          &&\text{（}\varepsilon_{jil}=-\varepsilon_{ijl}\text{）}.
+    \end{align*}
+    故
+    \[
+        \alpha=-\delta_{jk}=-(\vec e_j\cdot\vec e_k).
+    \]
+    同理（交换 \(\vec e_i,\vec e_j\)）亦有
+    \[
+        \beta=\delta_{ik}=\vec e_i\cdot\vec e_k.
+    \]
+    从而
+    \[
+        (\vec e_i\times_\Phi\vec e_j)\times_\Phi\vec e_k
+        =\alpha\vec e_i+\beta\vec e_j
+        =-(\vec e_j\cdot\vec e_k)\vec e_i+(\vec e_i\cdot\vec e_k)\vec e_j
+        =(\vec e_i\cdot\vec e_k)\vec e_j-(\vec e_j\cdot\vec e_k)\vec e_i,
+    \]
+    命题成立。
+\end{proof}
+
+将该\hyperref[双重向量积]{Example~\ref{双重向量积}} 扩展至任意向量。
+
+\begin{Proposition}\label{双重向量积公式}
+    \(\forall\vec a,\vec b,\vec c\in{}^3\R\)，\(\forall\Phi\in O\)，
+    \[
+        (\vec a\times_\Phi\vec b)\times_\Phi\vec c
+        =(\vec a\cdot\vec c)\vec b-(\vec b\cdot\vec c)\vec a.
+    \]
+\end{Proposition}
+\begin{proof}
+    记 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\)，而
+    \[
+        \vec a=\Phi a_\Phi=\sum_{i=1}^{3}a_i\vec e_i,
+    \]
+    同理有 \(\vec b=\sum_{j=1}^{3}b_j\vec e_j\)，\(\vec c=\sum_{k=1}^{3}c_k\vec e_k\)。
+
+    从而
+    \[
+        \vec a\times_\Phi\vec b
+        =\sum_{i=1}^{3}\sum_{j=1}^{3}a_ib_j(\vec e_i\times_\Phi\vec e_j),
+    \]
+    \[
+        \text{LHS}=\sum_{i=1}^{3}\sum_{j=1}^{3}\sum_{k=1}^{3}
+        a_ib_jc_k(\vec e_i\times_\Phi\vec e_j)\times_\Phi\vec e_k.
+    \]
+    由\hyperref[双重向量积]{Example~\ref{双重向量积}}知，
+    \[
+        (\vec e_i\times_\Phi\vec e_j)\times_\Phi\vec e_k
+        =(\vec e_i\cdot\vec e_k)\vec e_j-(\vec e_j\cdot\vec e_k)\vec e_i
+        =\delta_{ik}\vec e_j-\delta_{jk}\vec e_i,
+    \]
+    代入即
+    \[
+        \text{LHS}=\sum_{i,j,k=1}^{3}a_ib_jc_k(\delta_{ik}\vec e_j-\delta_{jk}\vec e_i).
+    \]
+    只关注 \(\delta\) 有贡献的项，即
+    \[
+        \begin{aligned}
+            \text{LHS}
+            &=\sum_{i,j=1}^{3}a_ib_jc_i\vec e_j
+              -\sum_{i,j=1}^{3}a_ib_jc_j\vec e_i\\
+            &=\sum_{i=1}^{3}a_ic_i\sum_{j=1}^{3}b_j\vec e_j
+              -\sum_{j=1}^{3}b_jc_j\sum_{i=1}^{3}a_i\vec e_i\\
+            &=(\vec a\cdot\vec c)\vec b-(\vec b\cdot\vec c)\vec a.
+        \end{aligned}
+    \]
+    命题得证。
+\end{proof}
+
+\begin{Corollary}
+    \(\forall\vec a,\vec b,\vec c,\vec d\in{}^3\R\)，\(\forall\Phi\in O\)，
+    \[
+        (\vec a\times_\Phi\vec b)\cdot(\vec c\times_\Phi\vec d)
+        =\begin{vmatrix}
+            \vec a\cdot\vec c & \vec a\cdot\vec d\\
+            \vec b\cdot\vec c & \vec b\cdot\vec d
+        \end{vmatrix}.
+    \]
+\end{Corollary}
+\begin{proof}
+    由\hyperref[混合积循环对称]{Corollary~\ref{混合积循环对称}}（将 \(\vec c\times_\Phi\vec d\) 视为一整体），
+    \[
+        (\vec a\times_\Phi\vec b)\cdot(\vec c\times_\Phi\vec d)
+        =((\vec c\times_\Phi\vec d)\times_\Phi\vec a)\cdot\vec b.
+    \]
+    代入\hyperref[双重向量积公式]{Proposition~\ref{双重向量积公式}}之结论即得
+    \[
+        \begin{aligned}
+            \left[(\vec c\cdot\vec a)\vec d-(\vec d\cdot\vec a)\vec c\right]\cdot\vec b
+            &=(\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c)\\
+            &=\begin{vmatrix}
+                \vec a\cdot\vec c & \vec a\cdot\vec d\\
+                \vec b\cdot\vec c & \vec b\cdot\vec d
+            \end{vmatrix}.
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{Corollary}
+    \(\forall\vec a,\vec b\in{}^3\R\)，\(\forall\Phi\in O\)，
+    \[
+        \|\vec a\times_\Phi\vec b\|=\|\vec a\|\|\vec b\|\sin\theta,
+    \]
+    其中 \(\theta\) 由内积定义。
+\end{Corollary}
+\begin{proof}
+    核心即计算
+    \[
+        (\vec a\times_\Phi\vec b)\cdot(\vec a\times_\Phi\vec b)
+        =\begin{vmatrix}
+            \vec a\cdot\vec a & \vec a\cdot\vec b\\
+            \vec b\cdot\vec a & \vec b\cdot\vec b
+        \end{vmatrix}
+        =\|\vec a\|^2\|\vec b\|^2-(\vec a\cdot\vec b)^2.
+    \]
+    故
+    \[
+        \|\vec a\times_\Phi\vec b\|
+        =\|\vec a\|\|\vec b\|
+        \sqrt{1-\left(\frac{\vec a\cdot\vec b}{\|\vec a\|\|\vec b\|}\right)^2},
+    \]
+    由\hyperref[Cauchy-Schwarz]{Proposition~\ref{Cauchy-Schwarz}} 可保证 \(\abs{\vec a\cdot\vec b}\le\|\vec a\|\|\vec b\|\)，从而定义
+    \[
+        \cos\theta=\frac{\vec a\cdot\vec b}{\|\vec a\|\|\vec b\|}
+        \quad(\text{见}\hyperref[内积与夹角]{Example~\ref{内积与夹角}}),
+    \]
+    从而原式 \(=\|\vec a\|\|\vec b\|\sin\theta\)。
+\end{proof}
+
+三维向量还有另一种表述方式：
+
+\begin{Definition}
+    \(\forall\Phi\in{}^3\R\times{}^3\R\times{}^3\R\)（不必为标架），\(\alpha\in\R^3\)，\(\beta\in\R^3\)，定义
+    \[
+        \begin{vmatrix}\Phi\\ \alpha\\ \beta\end{vmatrix}
+    \]
+    表示
+    \[
+        \sum_{kij\in P(\{1,2,3\})}\Phi(k)\alpha(i)\beta(j)\varepsilon(kij),
+    \]
+    即
+    \[
+        \begin{vmatrix}
+            \vec i & \vec j & \vec k\\
+            a_1 & a_2 & a_3\\
+            b_1 & b_2 & b_3
+        \end{vmatrix}
+    \]
+    （按行列式求法所得向量）。
+\end{Definition}
+
+这一向量的表示方式用来表达向量积非常清爽。
+
+\begin{Example}
+    \(\forall\vec a,\vec b\in{}^3\R\)，\(\Phi\in O\)，有
+    \[
+        \vec a\times_\Phi\vec b=\begin{vmatrix}\Phi\\ a_\Phi^T\\ b_\Phi^T\end{vmatrix}.
+    \]
+\end{Example}
+\begin{proof}
+    记 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\)，则
+    \[
+        \vec a=\sum_{i=1}^{3}a_\Phi(i)\vec e_i,\qquad
+        \vec b=\sum_{j=1}^{3}b_\Phi(j)\vec e_j.
+    \]
+    而
+    \[
+        \vec a\times_\Phi\vec b=\sum_{i,j=1}^{3}a_\Phi(i)b_\Phi(j)(\vec e_i\times_\Phi\vec e_j).
+    \]
+    由\hyperref[基向量叉积]{Example~\ref{基向量叉积}}知，\(\vec e_i\times_\Phi\vec e_j=\sum_{k=1}^{3}\varepsilon_{ijk}\vec e_k\)，从而原式即
+    \[
+        \sum_{i,j,k=1}^{3}a_\Phi(i)b_\Phi(j)\vec e_k\varepsilon_{ijk},
+    \]
+    其中有贡献的项要求 \(\varepsilon_{ijk}\neq0\)，即 \(i,j,k\) 为全排列。从而
+    \[
+        \vec a\times_\Phi\vec b
+        =\sum_{ijk\in P(\{1,2,3\})}a_\Phi(i)b_\Phi(j)\vec e_k\varepsilon(ijk)
+        =\begin{vmatrix}\Phi\\ a_\Phi^T\\ b_\Phi^T\end{vmatrix}.
+    \]
+\end{proof}
+
+\begin{Proposition}\label{向量值行列式数乘}
+    \(\forall\Phi\in({}^3\R)^3\)，\(\alpha,\beta\in\R^3\)，\(A\in M_3(\R)\)，有
+    \[
+        \begin{vmatrix}\Phi A\\ \alpha A\\ \beta A\end{vmatrix}
+        =\begin{vmatrix}\Phi\\ \alpha\\ \beta\end{vmatrix}|A|.
+    \]
+\end{Proposition}
+\begin{proof}
+    这里顺便提供一种证明 \(\det(AB)=\det A\cdot\det B\) 的暴力证法。同时，其证明过程不似前文\hyperref[行列式的乘积公式]{Proposition~\ref{行列式的乘积公式}}与\hyperref[乘积行列式的块矩阵证明]{Example~\ref{乘积行列式的块矩阵证明}}，并未使用（块）行列变换，故可自然推广至此处形式上的行列式。下文中令 \(N=\{1,2,\cdots,n\}\)，并设 \(A,B\) 为 \(n\) 阶。
+
+    思路即暴力展开：
+    \[
+        \det(AB)=\sum_{i_1i_2\cdots i_n\in P(N)}
+        (AB)(1,i_1)(AB)(2,i_2)\cdots(AB)(n,i_n)\varepsilon(i_1i_2\cdots i_n).
+    \]
+    而 \((AB)(k,i_k)\) 可展开为 \(\sum_{j_k=1}^{n}A(k,j_k)B(j_k,i_k)\)，将诸 \(j_k\) 求和并至一处，即
+    \[
+        \begin{aligned}
+            \det(AB)=\sum_{i_1\cdots i_n\in P(N)}\sum_{j_1j_2\cdots j_n\in N^n}
+            &A(1,j_1)B(j_1,i_1)A(2,j_2)B(j_2,i_2)\cdots\\
+            &\cdots A(n,j_n)B(j_n,i_n)\varepsilon(i_1\cdots i_n).
+        \end{aligned}
+    \]
+    若先对诸排列 \(i_1\cdots i_n\) 求和，则诸 \(A\) 的矩阵元可提出，使内部和成为某矩阵 \(\tilde B\) 之行列式，即：
+    \[
+        \det(AB)=\sum_{j_1\cdots j_n\in N^n}A(1,j_1)\cdots A(n,j_n)
+        \left[\sum_{i_1\cdots i_n\in P(N)}
+        B(j_1,i_1)B(j_2,i_2)\cdots B(j_n,i_n)\varepsilon(i_1\cdots i_n)\right].
+    \]
+    记上式方括号中的和为
+    \[
+        S(j_1,\cdots,j_n)
+        =\sum_{i_1\cdots i_n\in P(N)}B(j_1,i_1)\cdots B(j_n,i_n)\varepsilon(i_1\cdots i_n),
+    \]
+    它正是矩阵 \(\tilde B\) 的行列式，其中 \(\tilde B\) 的第 \(r\) 行为 \(B\) 的第 \(j_r\) 行。参照三阶版本的证明（\hyperref[三阶行列式展开]{Example~\ref{三阶行列式展开}}）：
+
+    若 \(j_1,\cdots,j_n\) 中有重复，则 \(\tilde B\) 有两行相同，由\hyperref[重合得0]{Property~\ref{重合得0}}知 \(S=0\)，该项对求和无贡献；故对 \(j_1\cdots j_n\) 的求和范围可由 \(N^n\) 缩小至 \(P(N)\)。
+
+    若 \((j_1,\cdots,j_n)\in P(N)\)，则 \(\tilde B\) 由 \(B\) 经行置换得到。逆序对 \(\tau(j_1\cdots j_n)\) 正是从 \(12\cdots n\) 变为 \(j_1\cdots j_n\) 所需的对换数，每次对换使行列式变号，故
+    \[
+        S(j_1,\cdots,j_n)=(-1)^{\tau(j_1\cdots j_n)}|B|=\varepsilon(j_1\cdots j_n)|B|.
+    \]
+    于是
+    \[
+        \begin{aligned}
+            \det(AB)
+            &=\sum_{j_1\cdots j_n\in P(N)}A(1,j_1)\cdots A(n,j_n)\varepsilon(j_1\cdots j_n)|B|\\
+            &=|B|\sum_{j_1\cdots j_n\in P(N)}A(1,j_1)\cdots A(n,j_n)\varepsilon(j_1\cdots j_n)\\
+            &=|B||A|.
+        \end{aligned}
+    \]
+    从而 \(\det(AB)=|A||B|\)。
+\end{proof}
+
+由此我们研究起，向量积在不同标架下的表现时便会容易得多了。
+
+\begin{Proposition}\label{标架变换下的向量积}
+    \(\forall\vec a,\vec b\in{}^3\R\)，\(\forall\Phi,\Phi'\in O\)，
+    \[
+        \vec a\times_{\Phi'}\vec b=(\vec a\times_\Phi\vec b)\abs{T_{\Phi'\Phi}}.
+    \]
+\end{Proposition}
+\begin{proof}
+    我们有 \(\Phi'=\Phi T_{\Phi'\Phi}\)，且 \(\Phi'\) 与 \(\Phi\) 为标架，故 \(T_{\Phi'\Phi}\) 为正交阵。
+    \[
+        T_{\Phi'\Phi}a_{\Phi'}=a_\Phi,
+    \]
+    故
+    \[
+        a_{\Phi'}=T_{\Phi'\Phi}^{-1}a_\Phi=T_{\Phi'\Phi}^Ta_\Phi,
+    \]
+    同理 \(b_{\Phi'}=T_{\Phi'\Phi}^Tb_\Phi\)。故由\hyperref[向量值行列式数乘]{Proposition~\ref{向量值行列式数乘}}，
+    \[
+        \begin{aligned}
+            \text{LHS}
+            &=\begin{vmatrix}\Phi'\\ a_{\Phi'}^T\\ b_{\Phi'}^T\end{vmatrix}
+            =\begin{vmatrix}\Phi T_{\Phi'\Phi}\\ (T_{\Phi'\Phi}^Ta_\Phi)^T\\ (T_{\Phi'\Phi}^Tb_\Phi)^T\end{vmatrix}\\
+            &=\begin{vmatrix}\Phi T_{\Phi'\Phi}\\ a_\Phi^TT_{\Phi'\Phi}\\ b_\Phi^TT_{\Phi'\Phi}\end{vmatrix}
+            =\begin{vmatrix}\Phi\\ a_\Phi^T\\ b_\Phi^T\end{vmatrix}\abs{T_{\Phi'\Phi}}.
+        \end{aligned}
+    \]
+\end{proof}
+
+而我们知道，正交阵 \(T\) 满足 \(\det T=\pm1\)，从而可给出两标架间的关系：
+
+\begin{Definition}[相容]
+    设 \(\Phi,\Phi'\in O\)。若 \(\abs{T_{\Phi'\Phi}}=1\)，则称 \(\Phi,\Phi'\) 相容。
+\end{Definition}
+
+\begin{Remark}
+    这是一种等价关系：
+    \begin{itemize}
+        \item \textbf{反身}：\(\Phi=\Phi T_{\Phi\Phi}\)，\(\abs{T_{\Phi\Phi}}=\abs{I_n}=1\)，故 \(\Phi\) 与 \(\Phi\) 相容。
+        \item \textbf{对称}：\(\Psi=\Phi T_{\Psi\Phi}\)，\(\Phi=\Psi T_{\Phi\Psi}=\Phi T_{\Psi\Phi}T_{\Phi\Psi}\)，故
+        \[
+            \abs{T_{\Phi\Psi}}=\abs{T_{\Psi\Phi}^{-1}}=\abs{T_{\Psi\Phi}}^{-1};
+        \]
+        因此若 \(\Phi\) 与 \(\Psi\) 相容，则 \(\Psi\) 与 \(\Phi\) 相容。
+        \item \textbf{传递}：\(\Psi=\Phi T_{\Psi\Phi}\)，\(\Gamma=\Psi T_{\Gamma\Psi}=\Phi T_{\Psi\Phi}T_{\Gamma\Psi}\)；当 \(\abs{T_{\Psi\Phi}}=\abs{T_{\Gamma\Psi}}=1\) 时，\(\abs{T_{\Gamma\Phi}}=1\)，故若 \(\Phi\) 与 \(\Psi\) 相容且 \(\Psi\) 与 \(\Gamma\) 相容，则 \(\Phi\) 与 \(\Gamma\) 相容。
+    \end{itemize}
+    从而可将各标架分类，相容的标架归为一类。
+\end{Remark}
+
+\begin{Example}[]
+    任取 \(\Phi\in O\) 及满足 \(\abs{T_{\Phi'\Phi}}=-1\) 的标架 \(\Phi'\in O\)，令
+    \[
+        O_+=\{\Gamma\in O\mid \Gamma\text{ 与 }\Phi\text{ 相容}\},\qquad
+        O_-=\{\Omega\in O\mid \Omega\text{ 与 }\Phi'\text{ 相容}\},
+    \]
+    则 \(O=O_+\cup O_-\)，\(O_+\cap O_-=\varnothing\)。不妨称 \(O_+\)（\(O_-\)）中标架为右旋（左旋）标架。
+\end{Example}

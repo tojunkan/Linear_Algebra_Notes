@@ -358,7 +358,7 @@
     命题得证。
 \end{proof}
 
-\begin{Corollary}
+\begin{Corollary}\label{混合积展开}
     \(\forall\vec a,\vec b,\vec c,\vec d\in{}^3\R\)，\(\forall\Phi\in O\)，
     \[
         (\vec a\times_\Phi\vec b)\cdot(\vec c\times_\Phi\vec d)
@@ -581,3 +581,922 @@
     \]
     则 \(O=O_+\cup O_-\)，\(O_+\cap O_-=\varnothing\)。不妨称 \(O_+\)（\(O_-\)）中标架为右旋（左旋）标架。
 \end{Example}
+
+角动量、角速度间的关系：
+
+线速度 \(\vec v\) 不因标架（参考系）的变化而改变。
+
+而 \(\vec v=\vec\omega\times_\Phi\vec r\) 中，\(\vec r\) 是在 \(\Phi\) 下定义的，从而为了使 \(\vec v\) 与 \(\Phi\) 无关，\(\vec\omega\) 必须是一个和 \(\Phi\) 相关的量（方能抵消）。这就是赝（轴）矢量。
+
+同理，若将角动量 \(\vec J\) 定义为 \(\vec r\times_\Phi\vec p\)，\(\vec J\) 也与标架的选取相关，它本身也是赝矢量。
+
+\(\mathbb{E}_3\) 上的等距变换：
+
+\begin{Definition}[等距变换]\label{等距变换}
+    设 \(\phi:\mathbb{E}_3\to\mathbb{E}_3\)，\(P\mapsto P'\)（\(\mathbb{E}_3\) 为伴随欧几里得空间，见\hyperref[伴随欧几里德空间]{Definition~\ref{伴随欧几里德空间}}），满足：\(\forall P,Q\in\mathbb{E}_3\)，\(\abs{PQ}=\abs{P'Q'}\)，则称 \(\phi\) 为等距变换。
+\end{Definition}
+
+\begin{Remark}
+    回顾\hyperref[伴随向量]{Convention~\ref{伴随向量}}中的定义约定，\(PQ\) 表示 \(\mathbb{E}_3\) 中有向线段，\(\overrightarrow{PQ}\) 为经伴随映射对应的向量。
+\end{Remark}
+
+\begin{Proposition}[等距变换保内积]\label{等距变换保内积}
+    设 \(\phi:\mathbb{E}_3\to\mathbb{E}_3\)，\(P\mapsto P'\) 为等距变换，则任取 \(O,P,Q\in\mathbb{E}_3\)，
+    \[
+        \overrightarrow{OP}\cdot\overrightarrow{OQ}
+        =\overrightarrow{O'P'}\cdot\overrightarrow{O'Q'}.
+    \]
+\end{Proposition}
+% TODO: 在 Proposition 旁补一张示意图（等距变换的说明图）：左图画从 O 出发到 P、Q 的两条有向线段，标出 \angle POQ；右图画等距变换后的 O'、P'、Q' 以及 \angle P'O'Q'，以示等距变换保持夹角，从而保持内积。
+\begin{proof}
+    由余弦定理，我们有：
+    \[
+        \begin{aligned}
+            \abs{PQ}^2
+            &=\overrightarrow{PQ}\cdot\overrightarrow{PQ}\\
+            &=(\overrightarrow{OQ}-\overrightarrow{OP})\cdot(\overrightarrow{OQ}-\overrightarrow{OP})\\
+            &=\abs{\overrightarrow{OQ}}^2+\abs{\overrightarrow{OP}}^2-2\overrightarrow{OP}\cdot\overrightarrow{OQ}.
+        \end{aligned}
+    \]
+    同理有
+    \[
+        \abs{P'Q'}^2
+        =\abs{\overrightarrow{O'Q'}}^2+\abs{\overrightarrow{O'P'}}^2
+        -2\overrightarrow{O'P'}\cdot\overrightarrow{O'Q'}.
+    \]
+    而等距变换保证 \(\abs{\overrightarrow{OP}}=\abs{\overrightarrow{O'P'}}\)，\(\abs{\overrightarrow{OQ}}=\abs{\overrightarrow{O'Q'}}\)，故
+    \[
+        \overrightarrow{OP}\cdot\overrightarrow{OQ}
+        =\overrightarrow{O'P'}\cdot\overrightarrow{O'Q'}.
+    \]
+\end{proof}
+
+我们期望将这样的变换搬到 \({}^3\R\) 上，而不是在可用工具不多的 \(\mathbb{E}_3\) 上。
+
+因此我们想问：如果 \(\abs{PQ}=\abs{P'Q'}\)，那么是否有 \(\abs{\overrightarrow{PQ}}=\abs{\overrightarrow{P'Q'}}\)？
+
+若 \(\overrightarrow{P_1Q_1}=\overrightarrow{P_2Q_2}=\alpha\)，那么 \(\overrightarrow{P'_1Q'_1}\) 是否等于 \(\overrightarrow{P'_2Q'_2}\)？
+
+它（即映射 \(\overrightarrow{PQ}\mapsto\overrightarrow{P'Q'}\)）未必良定义：\(\overrightarrow{PQ}\) 可能对应若干有向线段，即需考虑这一点。
+
+\begin{Corollary}\label{等距变换保向量内积}
+    \(\forall P_1,P_2,Q_1,Q_2\in\mathbb{E}_3\)，
+    \[
+        \overrightarrow{P_1Q_1}\cdot\overrightarrow{P_2Q_2}
+        =\overrightarrow{P'_1Q'_1}\cdot\overrightarrow{P'_2Q'_2}.
+    \]
+\end{Corollary}
+% TODO: 在第一 Corollary 的证明旁补示意图：标出四点 \(P_1,Q_1,P_2,Q_2\)，画出线段 \(P_1Q_1\)、\(Q_1P_2\)、\(P_2Q_2\)（折线 \(P_1\to Q_1\to P_2\to Q_2\)），示意将 \(\overrightarrow{P_1Q_1}\) 用起点在 \(P_2\) 的向量表示。
+\begin{proof}
+    \[
+        \begin{aligned}
+            \overrightarrow{P_1Q_1}\cdot\overrightarrow{P_2Q_2}
+            &=(\overrightarrow{P_1P_2}+\overrightarrow{P_2Q_1})\cdot\overrightarrow{P_2Q_2}\\
+            &=-\overrightarrow{P_2P_1}\cdot\overrightarrow{P_2Q_2}
+              +\overrightarrow{P_2Q_1}\cdot\overrightarrow{P_2Q_2}\\
+            &=-\overrightarrow{P'_2P'_1}\cdot\overrightarrow{P'_2Q'_2}
+              +\overrightarrow{P'_2Q'_1}\cdot\overrightarrow{P'_2Q'_2}\\
+            &=\cdots=\overrightarrow{P'_1Q'_1}\cdot\overrightarrow{P'_2Q'_2}.
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{Corollary}\label{等距变换保向量相等}
+    \(\overrightarrow{P_1Q_1}=\overrightarrow{P_2Q_2}\)，则 \(\overrightarrow{P'_1Q'_1}=\overrightarrow{P'_2Q'_2}\)。
+\end{Corollary}
+\begin{proof}
+    \[
+        \begin{aligned}
+            \overrightarrow{P_1Q_1}=\overrightarrow{P_2Q_2}
+            &\iff(\overrightarrow{P_1Q_1}-\overrightarrow{P_2Q_2})
+                    \cdot(\overrightarrow{P_1Q_1}-\overrightarrow{P_2Q_2})=0\\
+            &\iff\abs{\overrightarrow{P_1Q_1}}^2+\abs{\overrightarrow{P_2Q_2}}^2
+                    -2\overrightarrow{P_1Q_1}\cdot\overrightarrow{P_2Q_2}=0.
+        \end{aligned}
+    \]
+    同理
+    \[
+        \overrightarrow{P'_1Q'_1}=\overrightarrow{P'_2Q'_2}
+        \iff\abs{\overrightarrow{P'_1Q'_1}}^2+\abs{\overrightarrow{P'_2Q'_2}}^2
+        -2\overrightarrow{P'_1Q'_1}\cdot\overrightarrow{P'_2Q'_2}=0.
+    \]
+    由\hyperref[等距变换保向量内积]{Corollary~\ref{等距变换保向量内积}}知两式各项均相等。
+\end{proof}
+
+\begin{Corollary}\label{等距变换诱导映射}
+    设 \(\phi:\mathbb{E}_3\to\mathbb{E}_3\)，\(P\mapsto P'\) 为等距变换，则可良定义
+    \[
+        \tilde\phi:{}^3\R\to{}^3\R,\qquad \vec\alpha\mapsto\vec\alpha',
+    \]
+    并满足
+    \[
+        \langle\tilde\phi(\vec\alpha)|\tilde\phi(\vec\beta)\rangle
+        =\langle\vec\alpha|\vec\beta\rangle.
+    \]
+\end{Corollary}
+
+由此我们便将在 \(\mathbb{E}_3\) 上的变换搬到了 \({}^3\R\) 上了，但是否保线性？
+
+\begin{Definition}[正交变换]\label{正交变换}
+    设 \(\phi\) 为 \({}^3\R\) 上变换，若
+    \[
+        \phi(\vec a)\cdot\phi(\vec b)=\vec a\cdot\vec b,\qquad \forall\vec a,\vec b\in{}^3\R,
+    \]
+    则称 \(\phi\) 为正交变换。或简单地说，正交变换即 \({}^3\R\) 上保内积的变换。
+\end{Definition}
+
+\begin{Proposition}\label{正交变换是线性变换}
+    设 \(\phi\) 为 \({}^3\R\) 上正交变换，则 \(\phi\in\mathcal L({}^3\R)\)。
+\end{Proposition}
+\begin{proof}
+    \(\forall\vec a,\vec b\in{}^3\R\)，\(\phi(\vec a)\cdot\phi(\vec b)=\vec a\cdot\vec b\)，则：
+
+    a). 证明加性：
+    \[
+        \begin{aligned}
+            &\bigl(\phi(\vec a+\vec b)-(\phi(\vec a)+\phi(\vec b))\bigr)
+             \cdot\bigl(\phi(\vec a+\vec b)-(\phi(\vec a)+\phi(\vec b))\bigr)\\
+            &=\phi(\vec a+\vec b)\cdot\phi(\vec a+\vec b)
+              +\phi(\vec a)\cdot\phi(\vec a)+\phi(\vec b)\cdot\phi(\vec b)\\
+            &\quad-2\phi(\vec a+\vec b)\cdot\phi(\vec a)
+              -2\phi(\vec a+\vec b)\cdot\phi(\vec b)
+              +2\phi(\vec a)\cdot\phi(\vec b)\\
+            &=(\vec a+\vec b)\cdot(\vec a+\vec b)+\vec a\cdot\vec a+\vec b\cdot\vec b\\
+            &\quad-2(\vec a+\vec b)\cdot\vec a-2(\vec a+\vec b)\cdot\vec b+2\vec a\cdot\vec b\\
+            &=(\vec a\cdot\vec a+2\vec a\cdot\vec b+\vec b\cdot\vec b)
+              +\vec a\cdot\vec a+\vec b\cdot\vec b\\
+            &\quad-2(\vec a\cdot\vec a+\vec a\cdot\vec b)
+              -2(\vec a\cdot\vec b+\vec b\cdot\vec b)+2\vec a\cdot\vec b\\
+            &=0.
+        \end{aligned}
+    \]
+    故 \(\phi(\vec a+\vec b)=\phi(\vec a)+\phi(\vec b)\)，加性得证。
+
+    b). 证明齐性：
+    \[
+        \begin{aligned}
+            &\bigl(\phi(k\vec a)-k\phi(\vec a)\bigr)
+             \cdot\bigl(\phi(k\vec a)-k\phi(\vec a)\bigr)\\
+            &=\phi(k\vec a)\cdot\phi(k\vec a)
+              -k\phi(k\vec a)\cdot\phi(\vec a)
+              -k\phi(\vec a)\cdot\phi(k\vec a)
+              +k^2\phi(\vec a)\cdot\phi(\vec a)\\
+            &=\abs{k\vec a}^2-2k(k\vec a\cdot\vec a)+k^2\abs{\vec a}^2\\
+            &=k^2\abs{\vec a}^2-2k^2\abs{\vec a}^2+k^2\abs{\vec a}^2\\
+            &=0.
+        \end{aligned}
+    \]
+    故 \(\phi(k\vec a)=k\phi(\vec a)\)，齐性得证。
+
+    故 \(\phi\) 为线性变换。
+\end{proof}
+
+\begin{Proposition}\label{正交变换可逆}
+    设 \(\phi\) 为 \({}^3\R\) 上正交变换，则 \(\phi\) 可逆。
+\end{Proposition}
+\begin{proof}
+    证明 \(\ker\phi=\{\bm0\}\)，即可。（下略）
+\end{proof}
+
+\begin{Definition}[仿射变换]\label{仿射变换}
+    设 \(\phi:\mathbb{E}_3\to\mathbb{E}_3\)，\(P\mapsto P'\)。若存在 \(\tilde\phi\in\mathcal L({}^3\R)\)，s.t.
+    \[
+        \tilde\phi(\overrightarrow{PQ})=\overrightarrow{P'Q'}
+        =\overrightarrow{\phi(P)\phi(Q)},
+    \]
+    则称 \(\phi\) 为仿射变换，并称 \(\tilde\phi\) 为 \(\phi\) 的伴随线性变换。
+\end{Definition}
+
+\begin{Remark}
+    反射变换实为反照射影变换之简称。
+\end{Remark}
+
+由此便可利用前面所学研究 \(\phi\) 与 \(\tilde\phi\)。
+
+\subsection{正交变换的基本性质}
+
+\begin{Proposition}\label{正交变换与正交矩阵}
+    设 \(\mathbb A\in\mathcal L({}^3\R)\)，则
+    \[
+        \mathbb A\text{ 为正交变换}
+        \iff\text{任取标架 }\Phi\in O,\ A_\Phi\text{ 为正交矩阵}.
+    \]
+\end{Proposition}
+
+\begin{Proposition}\label{正交变换的旋转块}
+    假定 \(\lambda\in\C\) 为正交矩阵 \(A_\Phi\) 之一特征值，\(\lambda\neq\pm1\)。则
+    \[
+        A(\hat\alpha_1,\hat\alpha_2)
+        =(\hat\alpha_1,\hat\alpha_2)
+        \begin{pmatrix}
+            \cos\varphi & -\sin\varphi\\
+            \sin\varphi & \cos\varphi
+        \end{pmatrix}.
+    \]
+\end{Proposition}
+\begin{proof}
+    由\hyperref[酉与厄密的特征值]{Proposition~\ref{酉与厄密的特征值}}，正交矩阵作为酉矩阵，其特征值模为 \(1\)；故 \(\lambda=\pm1\) 当且仅当 \(\lambda=\bar\lambda\)。又 \(\lambda\neq\pm1\)，故 \(\bar\lambda\neq\lambda\)。
+
+    从而 \(A\) 属于 \(\lambda\) 之特征向量 \(\alpha\)，\(\bar\alpha\) 为属于 \(\bar\lambda\) 的特征向量（对 \(A\alpha=\lambda\alpha\) 取共轭，因 \(A\) 为实矩阵即得 \(A\bar\alpha=\bar\lambda\bar\alpha\)）。由\hyperref[不同特征值特征向量正交]{Proposition~\ref{不同特征值特征向量正交}}，\(\bar\alpha\) 与 \(\alpha\) 正交，即
+    \[
+        \overline{(\bar\alpha)}^T\alpha=0.
+    \]
+    将 \(\alpha\) 实虚部展开得
+    \[
+        (\alpha_1+i\alpha_2)^T(\alpha_1+i\alpha_2)=0.
+    \]
+    同时
+    \[
+        \bar\alpha^T\alpha=\|\alpha\|^2=\|\alpha_1\|^2+\|\alpha_2\|^2>0,
+    \]
+    从而
+    \[
+        \|\alpha_1\|^2=\|\alpha_2\|^2=\frac{\|\alpha\|^2}{2}>0,\qquad
+        \alpha_1\cdot\alpha_2=0.
+    \]
+    又有 \(A\alpha=\lambda\alpha\)，即
+    \[
+        A(\alpha_1+i\alpha_2)=e^{-i\theta}(\alpha_1+i\alpha_2),
+    \]
+    可知
+    \[
+        A(\alpha_1,\alpha_2)
+        =(\alpha_1,\alpha_2)
+        \begin{pmatrix}
+            \cos\theta & -\sin\theta\\
+            \sin\theta & \cos\theta
+        \end{pmatrix}.
+    \]
+    因此
+    \[
+        A(\hat\alpha_1,\hat\alpha_2)
+        =(\hat\alpha_1,\hat\alpha_2)
+        \begin{pmatrix}
+            \cos\varphi & -\sin\varphi\\
+            \sin\varphi & \cos\varphi
+        \end{pmatrix}.
+    \]
+\end{proof}
+
+\begin{Convention}
+    \(R(\theta)\in M_2(\R)\)：
+    \[
+        R(\theta)=
+        \begin{pmatrix}
+            \cos\theta & -\sin\theta\\
+            \sin\theta & \cos\theta
+        \end{pmatrix}.
+    \]
+\end{Convention}
+
+\begin{Proposition}\label{三阶正交相似标准形}
+    \(A\in M_3(\R)\)，\(A\) 正交，则存在 \(\theta\in[0,2\pi]\)，s.t. \(A\) 正交相似于
+    \[
+        \begin{pmatrix}
+            R(\theta) & 0\\
+            0 & \pm1
+        \end{pmatrix}
+        =\diag\bigl(R(\theta),\pm1\bigr).
+    \]
+\end{Proposition}
+\begin{proof}
+    设 \(A\) 有虚特征值 \(\lambda=e^{-i\theta}\)（\(\theta\in(0,\pi)\cup(\pi,2\pi)\)，即 \(\lambda\neq\pm1\)）。正交相似化的思路仿照\hyperref[酉相似上三角]{Proposition~\ref{酉相似上三角}}的证明：对阶数作数学归纳，先取一个特征值再降阶；这里第一轮先取这个虚特征值 \(\lambda\)。由\hyperref[正交变换的旋转块]{Proposition~\ref{正交变换的旋转块}}，存在一对正交单位实向量 \(\hat\alpha_1,\hat\alpha_2\)，使
+    \[
+        A(\hat\alpha_1,\hat\alpha_2)=(\hat\alpha_1,\hat\alpha_2)R(\theta).
+    \]
+    由\hyperref[单位正交组扩充]{Corollary~\ref{单位正交组扩充}}，可将其扩充为 \({}^3\R\) 的单位正交基 \(\Phi=(\hat\alpha_1,\hat\alpha_2,\gamma)\in O\)。由于 \(A\) 在平面 \(\langle\hat\alpha_1,\hat\alpha_2\rangle\) 上不变，有
+    \[
+        A\Phi=\Phi M,\qquad
+        M=\begin{pmatrix}
+            R(\theta) & \beta\\
+            0 & a
+        \end{pmatrix},
+    \]
+    其中 \(a\in\R\)，\(\beta\in{}^2\R\)。
+
+    由\hyperref[正交矩阵的乘积]{Example~\ref{正交矩阵的乘积}}，\(\Phi^T A\Phi=M\) 仍为正交矩阵。对上述分块矩阵 \(M\) 应用\hyperref[正交分块上三角]{Example~\ref{正交分块上三角}}（取 \(p=2,q=1\)），得 \(\beta=0\)，且 \(R(\theta),a\) 均为正交矩阵；特别地，\(a=\pm1\)。于是
+    \[
+        M=\begin{pmatrix}
+            R(\theta) & 0\\
+            0 & \pm1
+        \end{pmatrix}
+        =\diag\bigl(R(\theta),\pm1\bigr),
+    \]
+    即 \(A\) 正交相似于 \(\diag(R(\theta),\pm1)\)。得证。
+
+    若 \(A\) 无虚特征值，即 \(A\) 之特征值均实时，不难证明 \(A\) 正交相似于下面之一：
+    \[
+        \begin{pmatrix}1&&\\&1&\\&&1\end{pmatrix},\quad
+        \begin{pmatrix}1&&\\&1&\\&&-1\end{pmatrix},\quad
+        \begin{pmatrix}-1&&\\&-1&\\&&1\end{pmatrix},\quad
+        \begin{pmatrix}-1&&\\&-1&\\&&-1\end{pmatrix},
+    \]
+    而
+    \[
+        R(0)=\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+        R(\pi)=\begin{pmatrix}-1&0\\0&-1\end{pmatrix},
+    \]
+    由此结论得证。
+\end{proof}
+
+\begin{Corollary}\label{三阶正交相似标准形与行列式}
+    进一步地，当上述 \(A\) 有 \(\det A=1\)（\(\det A=-1\)）时，存在 \(\theta\in[0,2\pi]\) 使 \(A\) 正交相似于
+    \[
+        \diag\bigl(R(\theta),1\bigr)\quad\bigl(\diag\bigl(R(\theta),-1\bigr)\bigr).
+    \]
+\end{Corollary}
+
+\begin{Definition}[旋转变换]\label{旋转变换}
+    \(A\in M_3(\R)\)，\(A\) 正交，若 \(\abs A=1\)，则 \(A\) 所定义的 \(\mathbb A\in\mathcal L({}^3\R)\) 称为旋转变换。
+\end{Definition}
+
+\begin{Definition}\label{绕轴旋转}
+    设 \(\mathbb A\) 为 \({}^3\R\) 上正交变换，若有右旋（左旋）标架 \((\vec\alpha,\vec\beta,\vec\gamma)\)，s.t.
+    \[
+        \begin{cases}
+            \mathbb A\vec\gamma=\vec\gamma,\\
+            \mathbb A(\vec\alpha,\vec\beta)=(\vec\alpha,\vec\beta)R(\theta),
+        \end{cases}
+    \]
+    则称 \(\mathbb A\) 为绕 \(\vec\gamma\) 右旋（左旋）\(\theta\) 角的旋转变换。
+\end{Definition}
+
+\begin{Remark}
+    不考虑反射（即 \(\det A=-1\)）的情况，是因为运动不可能突变。
+\end{Remark}
+
+\({}^3\R\) 上可微正交变换族：
+
+\begin{Definition}[可微正交变换族]\label{可微正交变换族}
+    设 \(t\in[0,T]\subset\R\)，\(\mathbb A(t)\) 为 \({}^3\R\) 上正交变换，且 \(\forall\Phi\in O\)，\(A_\Phi(t)\) 对 \(t\) 可微（即每一矩阵元均对 \(t\) 可微），则称 \(\mathbb A(t)\ (t\in[0,T])\) 为可微正交变换族。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(\mathbb A(t)\ (t\in[0,T])\) 为可微正交变换族，若 \(\mathbb A(0)=\bm{1}_{{}^3\R}\)，则
+    \[
+        \abs{A_\Phi(t)}=1,\qquad \forall t\in[0,T].
+    \]
+\end{Example}
+
+\begin{Remark}
+    在此过程中，不可能出现 \(\det A_\Phi(0)=1\) 而 \(\det A_\Phi(t)=-1\) 的情况。
+\end{Remark}
+
+\begin{Definition}
+    设 \(\mathbb A(t)\ (t\in[0,T])\) 为可微正交变换族，\(\mathbb A(0)=\bm{1}_{{}^3\R}\)。对 \(\forall\vec a_0\in{}^3\R\)，定义
+    \[
+        \vec a(t)=\mathbb A(t)\vec a_0,
+    \]
+    从而 \(\vec a(0)=\mathbb A(0)\vec a_0=\vec a_0\)。
+\end{Definition}
+
+接下来我们将用代数的方法一气给出角速度之定义推导。
+
+% TODO: 此处缺少大量铺垫，需补写：
+% （1）向量函数的极限、导数、积分定义；
+% （2）物理中“运动”的定义，以及前述数学工具分别对应物理中运动的什么；
+% （3）刚体运动为什么保证等距（保持距离），以及为什么可以写成某个仿射变换；
+% （4）如何将上述讨论推广到其他运动（一阶近似）；
+% （5）原稿此处把随时间变化的向量写作 \vec r，但该结论对任意随时间变化的抽象向量都成立，故正文改记为 \vec a，以免误以为只对位矢成立。
+
+\begin{Lemma}[角速度]\label{角速度}
+    设 \(\mathbb A(t)\) 为 \({}^3\R\) 上可微正交变换族，\(\mathbb A(0)=\bm{1}_{{}^3\R}\)，\(\Phi\in O\)。则存在向量函数 \(\vec\omega(t)\)，使对任意 \(\vec a_0\in{}^3\R\) 及 \(\vec a(t)=\mathbb A(t)\vec a_0\)，有
+    \[
+        \dot{\vec a}(t)=\vec\omega(t)\times_\Phi\vec a(t).
+    \]
+\end{Lemma}
+\begin{proof}
+    考虑 \(\vec a(t)\)，依定义
+    \[
+        \begin{aligned}
+            \vec a(t)
+            &=\mathbb A(t)\vec a_0
+            =\mathbb A(t)\bigl(\Phi(a_0)_\Phi\bigr)
+            =\bigl(\mathbb A(t)\Phi\bigr)(a_0)_\Phi\\
+            &=\Phi A_\Phi(t)(a_0)_\Phi.
+        \end{aligned}
+    \]
+    故
+    \[
+        \dot{\vec a}(t)
+        =\Phi\dot A_\Phi(t)(a_0)_\Phi
+        =\Phi\dot A_\Phi(t)A_\Phi^T(t)A_\Phi(t)(a_0)_\Phi
+        =\Phi\dot A_\Phi(t)A_\Phi^T(t)a_\Phi(t).
+    \]
+    而 \(A_\Phi(t)A_\Phi^T(t)=I\)，故求导即得
+    \[
+        \dot A_\Phi(t)A_\Phi^T(t)+A_\Phi(t)\dot A_\Phi^T(t)=0.
+    \]
+    这即说明 \(\dot A_\Phi(t)A_\Phi^T(t)\) 是反对称的。我们由此给出角速度之定义：
+
+    由\hyperref[反对称矩阵空间]{Example~\ref{反对称矩阵空间}}知，反对称矩阵构成线性空间，其一组基为
+    \[
+        \tau_1=
+        \begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix},\quad
+        \tau_2=
+        \begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\quad
+        \tau_3=
+        \begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}.
+    \]
+    故可设
+    \[
+        \tilde A_\Phi(t):=\dot A_\Phi(t)A_\Phi^T(t)
+        =\omega_\Phi^1(t)\tau_1+\omega_\Phi^2(t)\tau_2+\omega_\Phi^3(t)\tau_3,
+    \]
+    其中 \((\omega_\Phi^1(t),\omega_\Phi^2(t),\omega_\Phi^3(t))^T\in\R^3\)。
+
+    由此可定义
+    \[
+        \omega_\Phi(t)=(\omega_\Phi^1(t),\omega_\Phi^2(t),\omega_\Phi^3(t))^T\in{}^3\R,
+        \qquad
+        \vec\omega(t)=\Phi\omega_\Phi(t).
+    \]
+    该 \(\omega_\Phi(t)\) 所对应的反对称矩阵即
+    \[
+        \tilde A_\Phi(t)=
+        \begin{pmatrix}
+            0 & -\omega_\Phi^3(t) & \omega_\Phi^2(t)\\
+            \omega_\Phi^3(t) & 0 & -\omega_\Phi^1(t)\\
+            -\omega_\Phi^2(t) & \omega_\Phi^1(t) & 0
+        \end{pmatrix}.
+    \]
+
+    由前知，\(a_\Phi(t)=A_\Phi(t)(a_0)_\Phi\)，将 \(a_\Phi(t)\) 写为
+    \[
+        a_\Phi(t)=(x_\Phi(t),y_\Phi(t),z_\Phi(t))^T.
+    \]
+    而
+    \[
+        \vec a(t)=\mathbb A(t)\vec a_0=\Phi\bigl(A_\Phi(t)(a_0)_\Phi\bigr),
+    \]
+    前式（※）即
+    \[
+        \dot{\vec a}(t)
+        =\Phi\bigl(\dot A_\Phi(t)A_\Phi^T(t)A_\Phi(t)(a_0)_\Phi\bigr)
+        =\Phi\bigl(\tilde A_\Phi(t)a_\Phi(t)\bigr).
+    \]
+    于是
+    \[
+        \begin{aligned}
+            \dot{\vec a}(t)
+            &=\Phi\begin{pmatrix}
+                -\omega_\Phi^3(t)y_\Phi(t)+\omega_\Phi^2(t)z_\Phi(t)\\
+                \omega_\Phi^3(t)x_\Phi(t)-\omega_\Phi^1(t)z_\Phi(t)\\
+                -\omega_\Phi^2(t)x_\Phi(t)+\omega_\Phi^1(t)y_\Phi(t)
+            \end{pmatrix}\\
+            &=\begin{vmatrix}
+                \Phi(1)&\Phi(2)&\Phi(3)\\
+                \omega_\Phi^1(t)&\omega_\Phi^2(t)&\omega_\Phi^3(t)\\
+                x_\Phi(t)&y_\Phi(t)&z_\Phi(t)
+            \end{vmatrix}
+            =\vec\omega(t)\times_\Phi\vec a(t).
+        \end{aligned}
+    \]
+    引理得证。作为特例，当 \(\vec a(t)\) 为随参考系一同转动的位矢 \(\vec r(t)\) 时，其速度
+    \[
+        \vec v(t)=\dot{\vec r}(t)=\vec\omega(t)\times_\Phi\vec r(t).
+    \]
+    下面给出 Coriolis Force 的推导。
+\end{proof}
+
+\begin{Remark}
+    这里 \(\omega_\Phi^1,\omega_\Phi^2,\omega_\Phi^3\) 的上标仅为指标，不是幂次（与\hyperref[对偶基与对偶空间]{Definition~\ref{对偶基与对偶空间}}中对偶基 \(v^1,\dots,v^n\) 的写法相同）。
+\end{Remark}
+
+\begin{Example}[]
+    设 \(\mathbb A(t)\ (t\in\R)\) 为 \({}^3\R\) 上正交变换，\(\forall\Phi\in O\)，\(A_\Phi(t)\) 对 \(t\) 可微；再假定角速度不随时间变化：
+    \[
+        \dot{\vec\omega}(t)=0,\qquad \vec\omega(t)=\vec\omega_\Phi.
+    \]
+    任取标架 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\in O\)，令
+    \[
+        \Phi(t)=\mathbb A(t)\Phi=(\vec e_1(t),\vec e_2(t),\vec e_3(t)).
+    \]
+    再任给位矢 \(\vec r(t)=\Phi(t)r_\Phi(t)=\sum_{i=1}^3x_i(t)\vec e_i(t)\)，则
+    \[
+        \begin{aligned}
+            \ddot{\vec r}(t)
+            &=\underbrace{\sum_{i=1}^3\ddot x_i(t)\vec e_i(t)}_{\text{参考系下的平动加速度}}
+             +\underbrace{2\vec\omega(t)\times_\Phi\sum_{i=1}^3\dot x_i(t)\vec e_i(t)}_{\text{Coriolis 加速度}}\\
+            &\quad+\underbrace{\vec\omega(t)\times_\Phi\bigl(\vec\omega(t)\times_\Phi\vec r(t)\bigr)}_{\text{向心加速度}}.
+        \end{aligned}
+    \]
+\end{Example}
+\begin{proof}
+    由引理，对坐标固定、随参考系转动的向量 \(\vec r(t)=\sum x_i(t)\vec e_i(t)\)，其“转动部分”满足
+    \[
+        \sum_{i=1}^3x_i(t)\dot{\vec e}_i(t)
+        =\vec\omega(t)\times_\Phi\sum_{i=1}^3x_i(t)\vec e_i(t)
+        =\vec\omega(t)\times_\Phi\vec r(t).
+    \]
+    于是
+    \[
+        \begin{aligned}
+            \vec v(t)=\dot{\vec r}(t)
+            &=\underbrace{\sum_{i=1}^3\dot x_i(t)\vec e_i(t)}_{\text{参考系下的平动}}
+             +\underbrace{\sum_{i=1}^3x_i(t)\dot{\vec e}_i(t)}_{\text{参考系本身转动}}\\
+            &=\sum_{i=1}^3\dot x_i(t)\vec e_i(t)+\vec\omega(t)\times_\Phi\vec r(t).
+        \end{aligned}
+    \]
+    并记 \(\vec v(t)\) 在 \(\Phi\) 下的坐标为 \(v_\Phi(t)\)，即
+    \[
+        \Phi(t)v_\Phi(t)=\sum_{i=1}^3v_i(t)\vec e_i(t).
+    \]
+    再对 \(\vec v(t)\) 求导；其中 \(\sum\dot x_i(t)\dot{\vec e}_i(t)\) 同样直接对向量 \(\sum\dot x_i(t)\vec e_i(t)\) 用引理，且由 \(\dot{\vec\omega}=0\)，得
+    \[
+        \begin{aligned}
+            \vec a(t)=\dot{\vec v}(t)
+            &=\underbrace{\sum_{i=1}^3\ddot x_i(t)\vec e_i(t)}_{\text{参考系下的平动加速度}}
+             +\underbrace{\sum_{i=1}^3\dot x_i(t)\dot{\vec e}_i(t)}_{\text{参考系本身转动}}
+             +\vec\omega(t)\times_\Phi\dot{\vec r}(t)\\
+            &=\sum_{i=1}^3\ddot x_i(t)\vec e_i(t)
+             +\vec\omega(t)\times_\Phi\sum_{i=1}^3\dot x_i(t)\vec e_i(t)
+             +\vec\omega(t)\times_\Phi\left(\sum_{i=1}^3\dot x_i(t)\vec e_i(t)+\vec\omega(t)\times_\Phi\vec r(t)\right)\\
+            &=\sum_{i=1}^3\ddot x_i(t)\vec e_i(t)
+             +2\vec\omega(t)\times_\Phi\sum_{i=1}^3\dot x_i(t)\vec e_i(t)
+             +\vec\omega(t)\times_\Phi\bigl(\vec\omega(t)\times_\Phi\vec r(t)\bigr).
+        \end{aligned}
+    \]
+    即得结论。
+\end{proof}
+
+上文涉及了一转动参考系，那么 \(\vec\omega\) 等于 \(\Phi\) 相关之量，在更换标架后会如何改变呢？
+
+\subsection{\({}^3\R\) 上的物理量}
+
+\begin{Definition}[\(k\) 维物理量]\label{物理量}
+    从标架集合 \(O\) 到 \({}^k\R\) 的映射，称为 \({}^3\R\) 上的 \(k\) 维物理量。
+\end{Definition}
+
+\begin{Example}[]
+    转动惯量 \(I\) 为 9 维物理量。
+\end{Example}
+\begin{proof}
+    \(I\) 一般写作 \(3\times3\) 实矩阵，即 \(I\in M_3(\R)\)，而 \(M_3(\R)\) 为 9 维。
+\end{proof}
+
+\begin{Convention}
+    设 \(\xi\) 为 \({}^3\R\) 上物理量。对任意 \(\Phi\in O\)，符号 \(\xi_\Phi\) 代表 \(\xi(\Phi)\)，即该物理量在 \(\Phi\) 下取值，称为 \(\xi\) 关联 \(\Phi\) 的取值。
+
+    符号 \(\vec\xi_\Phi\) 代表 \(\xi_\Phi\) 之抽象向量，而当 \(\vec\xi_\Phi\) 与 \(\Phi\) 无关时，则简记为 \(\vec\xi\)。
+\end{Convention}
+
+\begin{Example}[]
+    设 \(\vec a\in{}^3\R\)，令
+    \[
+        \xi:O\to{}^3\R,\qquad \Phi\mapsto a_\Phi,
+    \]
+    则 \(\xi\) 为 \({}^3\R\) 上 3 维物理量，满足 \(\vec\xi_\Phi=\vec a\)（与 \(\Phi\) 无关）。
+\end{Example}
+
+\begin{Example}[]
+    设 \(\vec p,\vec p'\in{}^3\R\)，\(\forall\Phi\in O\)，定义 \(\vec J\) 如下：
+    \[
+        \vec p\times_\Phi\vec p'=\Phi J_\Phi.
+    \]
+    则在另一标架 \(\Psi\) 下，有
+    \[
+        J_\Psi=\abs{T_{\Psi\Phi}}T_{\Psi\Phi}^{-1}J_\Phi.
+    \]
+\end{Example}
+\begin{proof}
+    由\hyperref[标架变换下的向量积]{Proposition~\ref{标架变换下的向量积}}，
+    \[
+        \vec p\times_\Psi\vec p'
+        =\abs{T_{\Psi\Phi}}\vec p\times_\Phi\vec p',
+    \]
+    故
+    \[
+        \Psi J_\Psi=\abs{T_{\Psi\Phi}}\Phi J_\Phi.
+    \]
+    再由\hyperref[过渡矩阵]{Definition~\ref{过渡矩阵}}，\(\Psi=\Phi T_{\Psi\Phi}\)，故上式即
+    \[
+        (\Phi T_{\Psi\Phi})J_\Psi=\abs{T_{\Psi\Phi}}\Phi J_\Phi,
+    \]
+    即
+    \[
+        \Phi\bigl(T_{\Psi\Phi}J_\Psi\bigr)
+        =\Phi\bigl(\abs{T_{\Psi\Phi}}J_\Phi\bigr).
+    \]
+    从而
+    \[
+        T_{\Psi\Phi}J_\Psi=\abs{T_{\Psi\Phi}}J_\Phi,
+    \]
+    故
+    \[
+        J_\Psi=\abs{T_{\Psi\Phi}}T_{\Psi\Phi}^{-1}J_\Phi.
+    \]
+\end{proof}
+
+\begin{Example}[]
+    设 \(\omega\) 为 \({}^3\R\) 上 3 维物理量，满足条件：
+    \[
+        \forall\vec r\in{}^3\R,\ \forall\Phi,\Psi\in O,\qquad
+        \vec\omega_\Phi\times_\Phi\vec r
+        =\vec\omega_\Psi\times_\Psi\vec r.
+    \]
+    则亦有
+    \[
+        \omega_\Psi=\abs{T_{\Psi\Phi}}T_{\Psi\Phi}^{-1}\omega_\Phi.
+    \]
+\end{Example}
+\begin{proof}
+    由\hyperref[标架变换下的向量积]{Proposition~\ref{标架变换下的向量积}}，
+    \[
+        \vec\omega_\Psi\times_\Psi\vec r
+        =\abs{T_{\Psi\Phi}}\vec\omega_\Psi\times_\Phi\vec r.
+    \]
+    从而对 \(\forall\vec r\in{}^3\R\)，有
+    \[
+        \vec\omega_\Phi\times_\Phi\vec r
+        =\vec\omega_\Psi\times_\Psi\vec r
+        =\abs{T_{\Psi\Phi}}\vec\omega_\Psi\times_\Phi\vec r,
+    \]
+    即
+    \[
+        \left(\vec\omega_\Phi-\abs{T_{\Psi\Phi}}\vec\omega_\Psi\right)\times_\Phi\vec r=0,
+        \qquad\forall\vec r\in{}^3\R.
+    \]
+    则只能有
+    \[
+        \vec\omega_\Phi=\abs{T_{\Psi\Phi}}\vec\omega_\Psi.
+    \]
+    又 \(\vec\omega_\Phi=\Phi\omega_\Phi\)，\(\vec\omega_\Psi=\Psi\omega_\Psi=\Phi T_{\Psi\Phi}\omega_\Psi\)，故
+    \[
+        \omega_\Phi=\abs{T_{\Psi\Phi}}T_{\Psi\Phi}\omega_\Psi,
+    \]
+    于是
+    \[
+        \omega_\Psi=\abs{T_{\Psi\Phi}}^{-1}T_{\Psi\Phi}^{-1}\omega_\Phi
+        =\frac{1}{\abs{T_{\Psi\Phi}}}T_{\Psi\Phi}^{-1}\omega_\Phi.
+    \]
+\end{proof}
+
+\begin{Definition}[极矢量与轴矢量]\label{极矢量与轴矢量}
+    设 \(\xi\) 为 \({}^3\R\) 上 3 维物理量。若
+    \[
+        \xi_\Psi=T_{\Psi\Phi}^{-1}\xi_\Phi,
+    \]
+    则称 \(\xi\) 为极矢量（真矢量）；若
+    \[
+        \xi_\Psi=\abs{T_{\Psi\Phi}}T_{\Psi\Phi}^{-1}\xi_\Phi,
+    \]
+    则称 \(\xi\) 为轴矢量（赝矢量）。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(\xi\) 为 \({}^3\R\) 上 3 维物理量，\(\Psi,\Phi\in O\)，则
+    \[
+        \xi\text{ 为极矢量}\iff\vec\xi_\Psi=\vec\xi_\Phi;\qquad
+        \xi\text{ 为轴矢量}\iff\vec\xi_\Psi=\abs{T_{\Psi\Phi}}\vec\xi_\Phi.
+    \]
+\end{Example}
+
+\begin{Example}[]
+    \({}^3\R\) 上旋转变换的角速度为轴矢量。
+\end{Example}
+
+\begin{Definition}[定点等距变换]\label{定点等距变换}
+    设 \(\varphi\) 为 \(\mathbb{E}_3\) 上等距变换。若有点 \(O\in\mathbb{E}_3\) 使 \(\varphi(O)=O\)，则称 \(\varphi\) 为定点等距变换。
+\end{Definition}
+
+\begin{Definition}[刚体]\label{刚体}
+    质点组中任意两质点间距离不随时间变化，则称该质点组为刚体。
+\end{Definition}
+
+\begin{Example}[]
+    设 \(P\) 为刚体 \(B_R\)（rigid body）中一质量为 \(1\) 的质点，其在时段 \([0,T]\) 的运动满足下述假设：\(P\) 的轨迹为
+    \[
+        \{\varphi(t)P\mid t\in[0,T]\},
+    \]
+    其中 \(\varphi(t)\) 为保持点 \(O\) 不动的定点等距变换，而 \(\varphi(t)\) 的伴随线性变换为 \({}^3\R\) 上可微旋转变换 \(\mathbb A(t)\)。试求 \(P\) 之动能与角动量。
+\end{Example}
+\begin{Solution}
+    任取 \({}^3\R\) 之右旋标架 \(\Phi=(\vec e_1,\vec e_2,\vec e_3)\) 建立坐标系 \((O;\Phi)\)。设 \(t=0\) 时，\(P\) 点在该坐标系下坐标为
+    \[
+        (x_\Phi,y_\Phi,z_\Phi)^T,
+    \]
+    即
+    \[
+        \overrightarrow{OP}=x_\Phi\vec e_1+y_\Phi\vec e_2+z_\Phi\vec e_3.
+    \]
+    则 \(P\) 之位矢
+    \[
+        \vec r(t)=\mathbb A(t)\overrightarrow{OP},
+    \]
+    而速度
+    \[
+        \vec v(t)=\dot{\vec r}(t)
+        =\dot{\mathbb A}(t)\overrightarrow{OP}
+        =\vec\omega_\Phi(t)\times_\Phi\vec r(t),
+    \]
+    其中 \(\vec\omega_\Phi(t)\) 为 \(\mathbb A(t)\) 之角速度。
+
+    于是
+    \[
+        \begin{aligned}
+            \vec v(t)\cdot\vec v(t)
+            &=\bigl(\vec\omega_\Phi(t)\times_\Phi\vec r(t)\bigr)
+              \cdot\bigl(\vec\omega_\Phi(t)\times_\Phi\vec r(t)\bigr)\\
+            &=\norm{\vec r(t)}^2\norm{\vec\omega_\Phi(t)}^2
+              -\norm{\vec r(t)\cdot\vec\omega_\Phi(t)}^2
+              \qquad(\text{由\hyperref[混合积展开]{Corollary~\ref{混合积展开}}}).
+        \end{aligned}
+    \]
+
+    上文以 \(\Phi\) 为静止标架，它带来诸多计算上的不便，因此改用活动标架（微分几何亦受此启发）。为将时间相关的量归入 \(\omega\) 中，令
+    \[
+        \Phi(t)=\mathbb A(t)\Phi
+        =\bigl(\mathbb A(t)\vec e_1,\mathbb A(t)\vec e_2,\mathbb A(t)\vec e_3\bigr)
+        =(\vec e_1(t),\vec e_2(t),\vec e_3(t)).
+    \]
+    由 \(\mathbb A\) 为旋转变换，故 \(\Phi(t)\) 始终右旋。
+
+    在此标架下，有
+    \[
+        \begin{aligned}
+            \vec r(t)=\mathbb A(t)\overrightarrow{OP}
+            &=x_\Phi\vec e_1(t)+y_\Phi\vec e_2(t)+z_\Phi\vec e_3(t)\\
+            &=\Phi(t)(x_\Phi,y_\Phi,z_\Phi)^T,
+        \end{aligned}
+    \]
+    以及
+    \[
+        \vec\omega_{\Phi(t)}=\Phi(t)\omega_{\Phi(t)}
+        =(\vec e_1(t),\vec e_2(t),\vec e_3(t))\omega_{\Phi(t)}.
+    \]
+    则
+    \[
+        \vec v(t)\cdot\vec v(t)
+        =\omega_{\Phi(t)}^T\omega_{\Phi(t)}(x_\Phi\ y_\Phi\ z_\Phi)
+        \begin{pmatrix}x_\Phi\\y_\Phi\\z_\Phi\end{pmatrix}
+        -\omega_{\Phi(t)}^T\begin{pmatrix}x_\Phi\\y_\Phi\\z_\Phi\end{pmatrix}
+        (x_\Phi\ y_\Phi\ z_\Phi)\omega_{\Phi(t)}.
+    \]
+    如此可写为 \(\omega_{\Phi(t)}^T[\ ]\omega_{\Phi(t)}\)（方括号内为矩阵），具体来说：
+    \[
+        \vec v(t)\cdot\vec v(t)
+        =\omega_{\Phi(t)}^T\left[
+        (x_\Phi\ y_\Phi\ z_\Phi)\begin{pmatrix}x_\Phi\\y_\Phi\\z_\Phi\end{pmatrix}I_3
+        -\begin{pmatrix}x_\Phi\\y_\Phi\\z_\Phi\end{pmatrix}(x_\Phi\ y_\Phi\ z_\Phi)
+        \right]\omega_{\Phi(t)}.
+    \]
+    记
+    \[
+        r_\Phi=(x_\Phi\ y_\Phi\ z_\Phi)^T,\qquad
+        I=(r_\Phi^Tr_\Phi)I_3-r_\Phi r_\Phi^T,
+    \]
+    则 \(t\) 时刻 \(P\) 处动能为
+    \[
+        T=\frac12\omega_{\Phi(t)}^TI\omega_{\Phi(t)}.
+    \]
+
+    \(t\) 时刻 \(P\) 之角动量 \(J_\Phi\) 关联 \(\Phi\) 之取值 \(J_\Phi(t)\) 由下式定义：
+    \[
+        \vec r(t)\times_\Phi\vec v(t)=\Phi J_\Phi(t).
+    \]
+    我们有
+    \[
+        \begin{aligned}
+            \vec r(t)\times_\Phi\vec v(t)
+            &=\vec r(t)\times_\Phi\bigl(\vec\omega_{\Phi(t)}\times_\Phi\vec r(t)\bigr)\\
+            &=(\vec r(t)\cdot\vec r(t))\vec\omega_{\Phi(t)}
+             -\vec r(t)\bigl(\vec\omega_{\Phi(t)}\cdot\vec r(t)\bigr)\\
+            &=\Phi(t)\Bigl[(r_\Phi^Tr_\Phi)\omega_{\Phi(t)}
+             -r_\Phi\bigl(\omega_{\Phi(t)}^Tr_\Phi\bigr)\Bigr]\\
+            &=\Phi(t)\left[
+            (x_\Phi\ y_\Phi\ z_\Phi)\begin{pmatrix}x_\Phi\\y_\Phi\\z_\Phi\end{pmatrix}I_3
+            -\begin{pmatrix}x_\Phi\\y_\Phi\\z_\Phi\end{pmatrix}(x_\Phi\ y_\Phi\ z_\Phi)
+            \right]\omega_{\Phi(t)}\\
+            &=\Phi(t)I\omega_{\Phi(t)}.
+        \end{aligned}
+    \]
+    故
+    \[
+        J_\Phi(t)=I\omega_{\Phi(t)}.
+    \]
+\end{Solution}
+
+\begin{Remark}
+    以上为运动学的分析；若讨论动力学变得很复杂：
+    \[
+        \frac{d}{dt}\bigl(\Phi(t)J(t)\bigr)=\vec M(t),
+    \]
+    但左侧两项耦合在一起。
+\end{Remark}
+
+\begin{Example}[]
+    （续上例）\(\forall\Phi,\Psi\in O\)，已知
+    \[
+        \omega_\Psi=T_{\Psi\Phi}^{-1}\abs{T_{\Psi\Phi}}\omega_\Phi.
+    \]
+    在活动标架下有
+    \[
+        \omega_{\Phi(t)}=T_{\Psi\Phi}^{-1}\abs{T_{\Psi\Phi}}\omega_\Phi
+    \]
+    （由 \(\mathbb A\) 与 \(A_\Phi\) 的正交性可证得）。
+\end{Example}
+
+\begin{Example}[]
+    （续上例）\(\forall\Phi,\Psi\in O\)，
+    \[
+        I_\Psi=T_{\Psi\Phi}^TI_\Phi T_{\Psi\Phi}.
+    \]
+\end{Example}
+\begin{proof}
+    动能不随参考系变化，故
+    \[
+        \omega_\Phi^TI_\Phi\omega_\Phi
+        =\omega_{\Phi(t)}^TI_{\Phi(t)}\omega_{\Phi(t)}.
+    \]
+    代入 \(\omega_{\Phi(t)}\) 与 \(\omega_\Phi\) 之关系，得
+    \[
+        \begin{aligned}
+            \omega_{\Phi(t)}^TI_{\Phi(t)}\omega_{\Phi(t)}
+            &=\bigl(T_{\Psi\Phi}^{-1}\abs{T_{\Psi\Phi}}\omega_\Phi\bigr)^T
+              I_{\Phi(t)}
+              \bigl(T_{\Psi\Phi}^{-1}\abs{T_{\Psi\Phi}}\omega_\Phi\bigr)\\
+            &=\omega_\Phi^T
+              \Bigl(T_{\Psi\Phi}I_{\Phi(t)}T_{\Psi\Phi}^T\Bigr)
+              \omega_\Phi.
+        \end{aligned}
+    \]
+    由于 \(T_{\Psi\Phi}\) 正交，上式成立。又 \(I_\Phi\) 与 \(T_{\Psi\Phi}I_{\Phi(t)}T_{\Psi\Phi}^T\) 均为对称矩阵，且上式对任意 \(\omega_\Phi\) 成立，故
+    \[
+        T_{\Psi\Phi}I_{\Phi(t)}T_{\Psi\Phi}^T=I_\Phi,
+    \]
+    即
+    \[
+        I_\Phi=T_{\Psi\Phi}I_{\Phi(t)}T_{\Psi\Phi}^T.
+    \]
+\end{proof}
+
+\begin{Remark}\label{张量}
+    实际上，我们就把满足式
+    \[
+        I_\Psi=T_{\Psi\Phi}^TI_\Phi T_{\Psi\Phi}
+    \]
+    的量称为张量。
+\end{Remark}
+
+\begin{Definition}\label{张量分量}
+    \(\forall\Phi\in O\)，定义 \(\Theta_\Phi\in\R^{N^2}\) 如下：
+    \[
+        \Theta_\Phi(ij)=I_\Phi(ij),\qquad
+        \forall ij\in N^2,\quad N=\{1,2,3\}.
+    \]
+    （\((\ )\) 为矩阵记号。）
+\end{Definition}
+
+\begin{Definition}
+    \({}^3\R\) 上 \(3\times3\) 维物理量 \(\Theta\) 为
+    \[
+        \Theta:O\to\R^{N^2},\qquad \Phi\mapsto\Theta_\Phi.
+    \]
+\end{Definition}
+
+\begin{Example}[]
+    记 \(T=T_{\Psi\Phi}\)，则
+    \[
+        \Theta_\Psi(ij)
+        =\sum_{k=1}^{3}\sum_{l=1}^{3}
+        T^{-1}(i,k)T^{-1}(j,l)\Theta_\Phi(kl).
+    \]
+    也就是对 \(\Theta=I\) 验证一下，这就是矩阵乘法：
+    \[
+        \begin{aligned}
+            I_\Psi(i,j)
+            &=\sum_{k=1}^{3}\sum_{l=1}^{3}
+              T^{-1}(i,k)I_\Phi(k,l)T^{-1}(j,l)\\
+            &=\Bigl(T^{-1}I_\Phi(T^{-1})^T\Bigr)(i,j)
+            =\Bigl(T^{-1}I_\Phi T\Bigr)(i,j),
+        \end{aligned}
+    \]
+    最后一步用了 \(T\) 正交（\(T^{-1}=T^T\)）；这与 \(I_\Psi=T_{\Psi\Phi}^TI_\Phi T_{\Psi\Phi}\) 一致。
+\end{Example}
+
+\begin{Definition}[\(k\) 阶张量]\label{张量的一般定义}
+    设 \(V\) 为 \(\K\) 上的线性空间，\(\mathcal F\) 为 \(V\) 上所有有序基所组成的集合。（\(\mathcal F\) 取自 frame。）
+
+    设
+    \[
+        \xi:\mathcal F\longrightarrow\K^{n^k}.
+    \]
+    对于 \(\forall\Phi\in\mathcal F\)，用 \(N\)（\(N=\{1,\dots,n\}\)）上的排列来标识 \(\xi(\Phi)\) 的分量。如果 \(\forall\Phi,\Psi\in\mathcal F\)，都有
+    \[
+        \bigl(\xi(\Psi)\bigr)(i_1i_2\cdots i_k)
+        =T_{\Psi\Phi}^{-1}(i_1j_1)T_{\Psi\Phi}^{-1}(i_2j_2)\cdots T_{\Psi\Phi}^{-1}(i_kj_k)
+         \bigl(\xi(\Phi)\bigr)(j_1j_2\cdots j_k),
+    \]
+    即
+    \[
+        \left(
+        \bigl(\xi(\Psi)\bigr)^{i_1i_2\cdots i_k}
+        =\bigl(T_{\Psi\Phi}^{-1}\bigr)^{i_1}_{j_1}
+         \bigl(T_{\Psi\Phi}^{-1}\bigr)^{i_2}_{j_2}\cdots
+         \bigl(T_{\Psi\Phi}^{-1}\bigr)^{i_k}_{j_k}
+         \bigl(\xi(\Phi)\bigr)^{j_1j_2\cdots j_k}
+        \right),
+    \]
+    则称 \(\xi\) 为 \(k\) 阶逆变（协变）张量，并记 \(\xi(\Psi)\) 为 \(\xi_\Psi\)（协变时记作 \(\xi^\Psi\)）；记 \(\xi(\Phi)(i_1\cdots i_k)\) 为 \(\xi_\Phi^{i_1\cdots i_k}\)（协变时为 \(\xi^\Phi_{i_1\cdots i_k}\)）。
+\end{Definition}

@@ -90,6 +90,43 @@
 
 \subsection{线性空间之例}
 
+\begin{Example}\label{反对称矩阵空间}
+    由\hyperref[矩阵线性空间]{Proposition~\ref{矩阵线性空间}}，\(M_3(\R)\) 为 \(\R\) 上的线性空间。记
+    \[
+        S=\{A\in M_3(\R)\mid A^T=-A\}.
+    \]
+    则 \(S\) 为 \(\R\) 上的线性空间，且
+    \[
+        \tau_1=
+        \begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix},\quad
+        \tau_2=
+        \begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\quad
+        \tau_3=
+        \begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}
+    \]
+    为 \(S\) 的一组基，\(\dim S=3\)。
+\end{Example}
+\begin{proof}
+    若 \(A,B\in S\)，\(k\in\R\)，则
+    \[
+        (A+B)^T=A^T+B^T=-(A+B),\qquad
+        (kA)^T=kA^T=-kA,
+    \]
+    故 \(S\) 对矩阵加法与数乘封闭；又 \(\bm0\in S\)。其余线性空间公理均继承自 \(M_3(\R)\)，故 \(S\) 为 \(\R\) 上的线性空间。
+
+    \(S\) 中的矩阵形如
+    \[
+        A=
+        \begin{pmatrix}
+            0 & -c & b\\
+            c & 0 & -a\\
+            -b & a & 0
+        \end{pmatrix},
+        \qquad a,b,c\in\R.
+    \]
+    因此 \(\tau_1,\tau_2,\tau_3\) 张成 \(S\)。又若 \(a\tau_1+b\tau_2+c\tau_3=\bm0\)，比较矩阵中 \(a,b,c\) 所在位置即得 \(a=b=c=0\)，故 \(\tau_1,\tau_2,\tau_3\) 线性无关，是 \(S\) 的一组基；从而 \(\dim S=3\)。
+\end{proof}
+
 \begin{Example}
     Fibonacci 数列 \((F_n)_{n=0}^\infty\) 定义如下：
     \[

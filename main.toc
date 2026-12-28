@@ -60,25 +60,27 @@
 \contentsline {subsection}{\numberline {6.6}现实空间}{110}{subsection.6.6}%
 \contentsline {subsection}{\numberline {6.7}代数观点下的 \(\mathbb {E}_3\)}{111}{subsection.6.7}%
 \contentsline {subsection}{\numberline {6.8}直线、平面与二次曲面}{114}{subsection.6.8}%
-\contentsline {subsection}{\numberline {6.9}标准欧几里德线性空间}{115}{subsection.6.9}%
-\contentsline {subsection}{\numberline {6.10}正交基与正交投影}{116}{subsection.6.10}%
+\contentsline {subsection}{\numberline {6.9}标准欧几里德线性空间}{116}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}正交基与正交投影}{117}{subsection.6.10}%
 \contentsline {subsection}{\numberline {6.11}酉矩阵与厄密（米）矩阵}{121}{subsection.6.11}%
-\contentsline {section}{\numberline {7}线性空间}{126}{section.7}%
-\contentsline {subsection}{\numberline {7.1}一般线性空间}{126}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}线性空间之例}{127}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}子空间}{132}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}向量的坐标表示}{136}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}基与坐标}{138}{subsection.7.5}%
-\contentsline {section}{\numberline {8}线性映射}{139}{section.8}%
-\contentsline {subsection}{\numberline {8.1}线性映射与同构定理}{143}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}线性子空间维数公式（直和）}{147}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}线性映射的空间与对偶空间}{151}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}线性映射的矩阵表示}{156}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}可对角化线性变换}{159}{subsection.8.5}%
-\contentsline {section}{\numberline {9}二次型}{163}{section.9}%
-\contentsline {subsection}{\numberline {9.1}双线性函数与二次型}{163}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}二次型的性质}{167}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}实二次型的规范形}{170}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}正定与半正定二次型}{173}{subsection.9.4}%
-\contentsline {section}{\numberline {10}拓展：线性代数在物理上的若干应用}{179}{section.10}%
-\contentsline {subsection}{\numberline {10.1}\({}^3\mathbb {R}\) 上向量积和张量}{179}{subsection.10.1}%
+\contentsline {section}{\numberline {7}线性空间}{127}{section.7}%
+\contentsline {subsection}{\numberline {7.1}一般线性空间}{127}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}线性空间之例}{128}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}子空间}{133}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}向量的坐标表示}{138}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}基与坐标}{139}{subsection.7.5}%
+\contentsline {section}{\numberline {8}线性映射}{140}{section.8}%
+\contentsline {subsection}{\numberline {8.1}线性映射与同构定理}{144}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}线性子空间维数公式（直和）}{148}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}线性映射的空间与对偶空间}{152}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}线性映射的矩阵表示}{157}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}可对角化线性变换}{160}{subsection.8.5}%
+\contentsline {section}{\numberline {9}二次型}{164}{section.9}%
+\contentsline {subsection}{\numberline {9.1}双线性函数与二次型}{164}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}二次型的性质}{168}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}实二次型的规范形}{171}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}正定与半正定二次型}{174}{subsection.9.4}%
+\contentsline {section}{\numberline {10}拓展：线性代数在物理上的若干应用}{180}{section.10}%
+\contentsline {subsection}{\numberline {10.1}\({}^3\mathbb {R}\) 上向量积和张量}{180}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}正交变换的基本性质}{190}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}\({}^3\mathbb {R}\) 上的物理量}{195}{subsection.10.3}%

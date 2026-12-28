@@ -926,6 +926,29 @@
     由此可证明，所有实正交矩阵在乘法下构成一个群。
 \end{Remark}
 
+\begin{Example}\label{正交分块上三角}
+    设
+    \[
+        A=\begin{pmatrix}
+            B & C\\
+            0 & D
+        \end{pmatrix}\in M_n(\R),
+    \]
+    其中 \(B\in M_p(\R)\)，\(D\in M_q(\R)\)，\(C\in M_{p\times q}(\R)\)，\(p+q=n\)。若 \(A\) 为正交矩阵，则 \(C=0\)，且 \(B,D\) 均为正交矩阵。
+\end{Example}
+\begin{proof}
+    由 \(A\) 正交，
+    \[
+        A^TA=
+        \begin{pmatrix}
+            B^TB & B^TC\\
+            C^TB & C^TC+D^TD
+        \end{pmatrix}
+        =I_n.
+    \]
+    由左下块 \(C^TB=0\)，转置得 \(B^TC=0\)。由左上块 \(B^TB=I_p\)，\(B\) 可逆，故 \(C=0\)。再由右下块 \(D^TD=I_q\)，知 \(D\) 为正交矩阵（从而 \(B,D\) 均为正交矩阵）。
+\end{proof}
+
 \begin{Definition}[实正交矩阵]\label{实正交矩阵}
     设 \(O\in M_3(\R)\)。若
     \[
